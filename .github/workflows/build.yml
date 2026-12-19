@@ -14,19 +14,26 @@ jobs:
         with: { distribution: temurin, java-version: '17' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.7' }
+      - name: Assinatura unica (keystore dos secrets, nunca no repo)
+        env:
+          KS_B64: ${{ secrets.NORTE_BANNERS_KEYSTORE_B64 }}
+        run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/norte-banners.p12"
       - name: Compilar APK
+        env:
+          NORTE_BANNERS_KEYSTORE: ${{ runner.temp }}/norte-banners.p12
+          NORTE_BANNERS_KEYSTORE_SENHA: ${{ secrets.NORTE_BANNERS_KEYSTORE_SENHA }}
         run: |
           printf 'org.gradle.daemon=false\nandroid.useAndroidX=true\n' > gradle.properties
           gradle assembleRelease --no-daemon --console=plain
-          cp app/build/outputs/apk/release/app-release.apk Norte-Banners-v1.0.6.apk
+          cp app/build/outputs/apk/release/app-release.apk Norte-Banners-${GITHUB_REF_NAME}.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Norte-Banners-v1.0.6, path: Norte-Banners-v1.0.6.apk }
+        with: { name: Norte-Banners-${{ github.ref_name }}, path: Norte-Banners-${{ github.ref_name }}.apk }
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: Norte-Banners-v1.0.6.apk
-          name: Norte Banners v1.0.6
+          files: Norte-Banners-${{ github.ref_name }}.apk
+          name: Norte Banners ${{ github.ref_name }}
           body: |
             Primeira versão para teste no aparelho.
             Banners de filmes e jogos, sinopse editável, compartilhar imagem+texto no WhatsApp, marca d'água do revendedor no plano pago, anúncios na versão grátis.

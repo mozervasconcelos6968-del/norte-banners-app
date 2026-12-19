@@ -184,6 +184,100 @@ public final class BannerRenderer {
         return bmp;
     }
 
+
+    /** Banner profissional de Jogos do Dia: estádio ao fundo, cartões de
+     *  vidro escuro com horário em selo dourado, times e campeonato.
+     *  jogos: cada linha "HHhMM|Mandante|Visitante|Campeonato". */
+    public static Bitmap renderJogos(Formato f, String titulo, String dataTxt,
+            java.util.List<String[]> jogos, String marcaNome, String marcaWhats,
+            Marca marca, Bitmap logo, Bitmap fundo, Bitmap estadio) {
+        Bitmap bmp = Bitmap.createBitmap(f.w, f.h, Bitmap.Config.ARGB_8888);
+        Canvas c = new Canvas(bmp);
+        Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
+        p.setShader(new LinearGradient(0,0,0,f.h,0xFF04101F,0xFF06351F,Shader.TileMode.CLAMP));
+        c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
+        Bitmap foto = fundo!=null ? fundo : estadio;
+        if (foto!=null) {
+            float escala=Math.max((float)f.w/foto.getWidth(),(float)f.h/foto.getHeight());
+            float dw=foto.getWidth()*escala, dh=foto.getHeight()*escala;
+            c.drawBitmap(foto,null,new RectF((f.w-dw)/2,(f.h-dh)/2,(f.w+dw)/2,(f.h+dh)/2),p);
+        }
+        // véu cinematográfico: topo e base escuros, meio respirando
+        p.setShader(new LinearGradient(0,0,0,f.h,new int[]{0xE604101F,0x5904101F,0xB304101F},
+            new float[]{0f,0.45f,1f},Shader.TileMode.CLAMP));
+        c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
+        float pad=f.w*0.07f;
+        // selo
+        float y=f.h*0.055f;
+        p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD));
+        p.setTextSize(f.w*0.040f);
+        String selo="⚽  JOGOS DO DIA";
+        float seloW=p.measureText(selo)+f.w*0.09f;
+        p.setColor(0xFFFFD54F);
+        c.drawRoundRect(new RectF(pad,y,pad+seloW,y+f.w*0.088f),f.w*0.044f,f.w*0.044f,p);
+        p.setColor(0xFF0B1F14); p.setTextAlign(Paint.Align.CENTER);
+        c.drawText(selo,pad+seloW/2,y+f.w*0.062f,p); p.setTextAlign(Paint.Align.LEFT);
+        y+=f.w*0.13f;
+        p.setColor(Color.WHITE); p.setTextSize(f.w*0.088f);
+        p.setShadowLayer(16,0,4,0xCC000000);
+        y=drawWrapped(c,p,titulo,pad,y,f.w-pad*2,f.w*0.105f,2);
+        p.clearShadowLayer();
+        if(dataTxt!=null && !dataTxt.trim().isEmpty()){
+            p.setColor(0xFF7CFC9B); p.setTextSize(f.w*0.048f);
+            p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD_ITALIC));
+            y+=f.w*0.065f; c.drawText(dataTxt.trim(),pad,y,p);
+        }
+        y+=f.w*0.055f;
+        int max=Math.min(jogos==null?0:jogos.size(), f==Formato.STATUS?7:5);
+        float area=f.h*0.90f-y;
+        float cardH=max>0?Math.min(f.w*0.185f, area/max - f.w*0.022f):0;
+        for(int i=0;i<max;i++){
+            String[] j=jogos.get(i);
+            String hora=j.length>0?j[0]:"", casa=j.length>1?j[1]:"", fora=j.length>2?j[2]:"", camp=j.length>3?j[3]:"";
+            // cartão de vidro
+            p.setColor(0xB30A1A2E);
+            c.drawRoundRect(new RectF(pad,y,f.w-pad,y+cardH),f.w*0.035f,f.w*0.035f,p);
+            p.setStyle(Paint.Style.STROKE); p.setStrokeWidth(2.5f); p.setColor(0x55FFD54F);
+            c.drawRoundRect(new RectF(pad,y,f.w-pad,y+cardH),f.w*0.035f,f.w*0.035f,p);
+            p.setStyle(Paint.Style.FILL);
+            // selo do horário
+            float hx=pad+f.w*0.035f, hy=y+cardH*0.20f, hw=f.w*0.155f, hh=cardH*0.60f;
+            p.setColor(0xFFFFD54F);
+            c.drawRoundRect(new RectF(hx,hy,hx+hw,hy+hh),hh/2,hh/2,p);
+            p.setColor(0xFF0B1F14); p.setTextAlign(Paint.Align.CENTER);
+            p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD));
+            p.setTextSize(Math.min(f.w*0.045f,hh*0.52f));
+            c.drawText(hora,hx+hw/2,hy+hh*0.68f,p); p.setTextAlign(Paint.Align.LEFT);
+            // times
+            float tx=hx+hw+f.w*0.04f;
+            p.setColor(Color.WHITE);
+            float fs=f.w*0.052f; p.setTextSize(fs);
+            String linha=casa+"  x  "+fora;
+            while(p.measureText(linha)>f.w-pad-tx-f.w*0.03f && fs>20){ fs-=2; p.setTextSize(fs); }
+            c.drawText(linha,tx,y+cardH*0.48f,p);
+            if(!camp.trim().isEmpty()){
+                p.setColor(0xFF9BE7B0); p.setTextSize(f.w*0.036f);
+                p.setTypeface(Typeface.DEFAULT);
+                c.drawText(camp.trim(),tx,y+cardH*0.78f,p);
+            }
+            y+=cardH+f.w*0.022f;
+        }
+        if(logo!=null){
+            float tam=f.w*0.18f, x=f.w-tam-f.w*0.05f, yLogo=f.h*0.035f;
+            p.setColor(0xFFFFFFFF);
+            c.drawRoundRect(new RectF(x-6,yLogo-6,x+tam+6,yLogo+tam+6),36,36,p);
+            c.save(); Path clip=new Path();
+            clip.addRoundRect(new RectF(x,yLogo,x+tam,yLogo+tam),32,32,Path.Direction.CW);
+            c.clipPath(clip);
+            float esc=Math.max(tam/logo.getWidth(),tam/logo.getHeight());
+            float dw=logo.getWidth()*esc, dh=logo.getHeight()*esc;
+            c.drawBitmap(logo,null,new RectF(x+(tam-dw)/2,yLogo+(tam-dh)/2,x+(tam+dw)/2,yLogo+(tam+dh)/2),p);
+            c.restore();
+        }
+        drawMarca(c,f,marcaNome,marcaWhats,marca,0xFFFFD54F);
+        return bmp;
+    }
+
     private static void drawMarca(Canvas c, Formato f, String nome, String whats, Marca marca, int destaque){
         Paint p=new Paint(Paint.ANTI_ALIAS_FLAG);
         String linha = nome + (whats!=null && !whats.trim().isEmpty() ? "  •  WhatsApp " + whats.trim() : "");

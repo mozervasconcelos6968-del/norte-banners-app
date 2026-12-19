@@ -1,5 +1,5 @@
 {
- "nota": "Catalogo real do Norte Banners (dez/2026): filmes/series reais com cartaz por URL publica estavel (imagem) e reserva embutida no app (reserva, assets/cartazes). Atualizar titulos/cartazes toda semana. Plataforma so em texto.",
+ "nota": "Catalogo do Norte Banners atualizado todo dia pela rotina das 07:00 (America/Belem): jogos reais do dia em 'jogos' + filmes/series em 'itens' com cartaz por URL publica e reserva embutida. O app le este arquivo ao abrir; se a rotina falhar, mostra o ultimo catalogo valido com a data. Plataforma so em texto.",
  "itens": [
   {
    "categoria": "Em alta",
@@ -171,6 +171,45 @@
    "tipo": "jogo",
    "imagem": "",
    "reserva": "arte-futebol"
+  }
+ ],
+ "atualizadoEm": "2026-12-18",
+ "jogos": [
+  {
+   "horario": "14h00",
+   "mandante": "Kasımpaşa",
+   "visitante": "Fenerbahçe",
+   "campeonato": "Campeonato Turco"
+  },
+  {
+   "horario": "14h30",
+   "mandante": "Frosinone",
+   "visitante": "Lazio",
+   "campeonato": "Serie A"
+  },
+  {
+   "horario": "16h30",
+   "mandante": "Bayern de Munique",
+   "visitante": "Werder Bremen",
+   "campeonato": "Bundesliga"
+  },
+  {
+   "horario": "16h45",
+   "mandante": "Lecce",
+   "visitante": "Inter de Milão",
+   "campeonato": "Serie A"
+  },
+  {
+   "horario": "17h00",
+   "mandante": "West Bromwich",
+   "visitante": "Sheffield United",
+   "campeonato": "Championship"
+  },
+  {
+   "horario": "23h00",
+   "mandante": "Vancouver Whitecaps",
+   "visitante": "New England",
+   "campeonato": "Final MLS"
   }
  ]
 }

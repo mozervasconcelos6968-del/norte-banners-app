@@ -6,10 +6,25 @@ android {
         applicationId "com.nortecoders.banners"
         minSdk 26
         targetSdk 34
-        versionCode 7
-        versionName "1.0.6"
+        versionCode 8
+        versionName "1.0.7"
     }
-    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    signingConfigs {
+        release {
+            // Assinatura UNICA e permanente (keystore fora do repo, via
+            // secrets do GitHub Actions): instala por cima mantendo dados.
+            def ks = System.getenv("NORTE_BANNERS_KEYSTORE")
+            if (ks) {
+                storeFile file(ks)
+                storePassword System.getenv("NORTE_BANNERS_KEYSTORE_SENHA")
+                keyAlias "norte-banners"
+                keyPassword System.getenv("NORTE_BANNERS_KEYSTORE_SENHA")
+                storeType "PKCS12"
+            }
+        }
+    }
+    buildTypes { release { minifyEnabled false
+        signingConfig System.getenv("NORTE_BANNERS_KEYSTORE") ? signingConfigs.release : signingConfigs.debug } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
 dependencies {

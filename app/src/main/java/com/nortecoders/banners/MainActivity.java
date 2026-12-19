@@ -23,8 +23,10 @@ public class MainActivity extends Activity {
     BannerRenderer.Modelo modelo = BannerRenderer.MODELOS[0];
     BannerRenderer.Formato formato = BannerRenderer.Formato.STATUS;
     BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
-    ImageView preview; TextView planoTxt; LinearLayout adBox, catalogBox;
-    JSONArray catalogo; String catalogFiltro="Todos";
+    ImageView preview; TextView planoTxt, dataTxt; Button updateBar; LinearLayout adBox, contentBox, detailBox, editorBox, chipsBox;
+    JSONArray catalogo; JSONArray jogosJson; String catalogData="";
+    String categoriaAtual="Em alta"; boolean detalheAberto=false, jogoMode=false;
+    java.util.List<String[]> jogosBanner=new ArrayList<>(); String jogosTitulo="Jogos de hoje", jogosData="";
     Bitmap logoBmp, fundoBmp;
     // Cartaz/arte automática do banner (filme real, série ou tema): nunca fundo vazio.
     Bitmap arteBmp; String arteChave="";
@@ -40,7 +42,52 @@ public class MainActivity extends Activity {
         {"Norte Painel","Gerencie seus clientes e aplicativos num painel simples e profissional. Chame no WhatsApp e saiba mais!","whats"}};
     final Handler handler = new Handler(Looper.getMainLooper());
 
-    boolean premium(){ return prefs.getLong("premiumUntil",0) > System.currentTimeMillis(); }
+    boolean dono(){ return prefs.getBoolean("modoDono",false); }
+    boolean premium(){ return dono() || prefs.getLong("premiumUntil",0) > System.currentTimeMillis(); }
+    // Codigo de dono: guardado so o resumo (hash), nunca o codigo no repo.
+    static final String DONO_HASH="93c627587e68a6e8c13860868b72a23b4a6b571b10cdef7eccc2f84822939a49";
+    String sha256(String t){
+        try{
+            byte[] d=java.security.MessageDigest.getInstance("SHA-256").digest(t.trim().toUpperCase().getBytes("UTF-8"));
+            StringBuilder sb=new StringBuilder();
+            for(byte b:d) sb.append(String.format("%02x",b));
+            return sb.toString();
+        }catch(Exception e){ return ""; }
+    }
+    int toquesTitulo=0;
+    void pedirCodigoDono(){
+        if(dono()){ toast("Modo dono já está ativo neste aparelho 👑"); return; }
+        Dialog d=new Dialog(this);
+        LinearLayout box=new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(22),dp(20),dp(22),dp(16));
+        box.setBackground(round(CARD,22,0xFF4C3D99));
+        box.addView(label("👑 Modo dono",20,TXT,true));
+        box.addView(label("Digite o código de dono para liberar tudo neste aparelho: sem propaganda, plano pago e sua logo já na marca d'água.",14,MUT,false));
+        EditText campo=field("Código de dono",""); box.addView(campo);
+        Button ok=btn("Liberar tudo",GOLD,0xFF111827);
+        ok.setOnClickListener(v->{
+            if(DONO_HASH.equals(sha256(campo.getText().toString()))){
+                prefs.edit().putBoolean("modoDono",true).apply();
+                if(logoBmp==null) logoBmp=loadLogoDono();
+                d.dismiss(); handler.removeCallbacks(rodizio); refresh(); renderConteudo();
+                toast("Modo dono ativado 👑 Tudo liberado!");
+            } else toast("Código errado. Confira e tente de novo.");
+        });
+        box.addView(ok);
+        Button cancelar=btn("Cancelar",0xFF2A2160,TXT);
+        cancelar.setOnClickListener(v->d.dismiss()); box.addView(cancelar);
+        d.setContentView(box);
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.9),-2);
+        }
+        d.show();
+    }
+    Bitmap loadLogoDono(){
+        try(InputStream in=getAssets().open("logo-dono.jpg")){
+            return BitmapFactory.decodeStream(in);
+        }catch(Exception e){ return null; }
+    }
     String deviceId(){
         String id = prefs.getString("deviceId",null);
         if (id==null){ id = UUID.randomUUID().toString(); prefs.edit().putString("deviceId",id).apply(); }
@@ -50,10 +97,11 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
         prefs = getSharedPreferences("banners", MODE_PRIVATE);
-        logoBmp=loadFoto("logo.png"); fundoBmp=loadFoto("fundo.png");
+        logoBmp=loadFoto("logo.png"); if(logoBmp==null && dono()) logoBmp=loadLogoDono(); fundoBmp=loadFoto("fundo.png");
         arteBmp=loadCartaz(modelo.cartaz); arteChave=modelo.cartaz;
         deviceId();
         MobileAds.initialize(this, s -> {});
+        carregarCatalogoCache();
         buildUi();
         refresh();
         if (!premium()){ loadAds(); handler.postDelayed(() -> {
@@ -108,86 +156,375 @@ public class MainActivity extends Activity {
         return row;
     }
 
+    static final String[] CATEGORIAS={"🔥 Em alta","🏆 Top 10","⭐ Top 5","⚽ Jogos do Dia",
+        "📺 Séries","🚀 Lançamentos","🍿 Netflix","🎬 Prime Video","✨ Disney+","🎥 Cinema","🎁 Promoção"};
+
     void buildUi(){
+        LinearLayout tela=new LinearLayout(this); tela.setOrientation(LinearLayout.VERTICAL);
+        tela.setBackgroundColor(BG);
+
+        // topo limpo: nome + plano + assinar
+        LinearLayout topo=new LinearLayout(this); topo.setOrientation(LinearLayout.VERTICAL);
+        topo.setPadding(dp(18),dp(16),dp(18),dp(4));
+        TextView tituloApp=label("Norte Banners",26,TXT,true);
+        tituloApp.setOnClickListener(v->{ if(++toquesTitulo>=5){ toquesTitulo=0; pedirCodigoDono(); } });
+        topo.addView(tituloApp);
+        topo.addView(label("Toque numa categoria e escolha o cartaz",13,MUT,false));
+        planoTxt=label("",13,GOLD,true);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(6),0,0);
+        planoTxt.setLayoutParams(lp); topo.addView(planoTxt);
+        Button bPlano=btn("⭐ Assinar e tirar os anúncios",GOLD,0xFF111827);
+        bPlano.setOnClickListener(v->showPlanos()); topo.addView(bPlano);
+        updateBar=btn("",0xFF25D366,0xFF06281A); updateBar.setVisibility(View.GONE);
+        topo.addView(updateBar);
+        tela.addView(topo);
+
+        // categorias fixas no topo (abas que rolam de lado)
+        HorizontalScrollView hs=new HorizontalScrollView(this); hs.setHorizontalScrollBarEnabled(false);
+        chipsBox=new LinearLayout(this); chipsBox.setOrientation(LinearLayout.HORIZONTAL);
+        chipsBox.setPadding(dp(12),dp(2),dp(12),dp(6));
+        hs.addView(chipsBox); tela.addView(hs);
+        buildChips();
+
+        dataTxt=label("",11,MUT,false);
+        dataTxt.setPadding(dp(18),0,dp(18),dp(2));
+        tela.addView(dataTxt);
+
+        // conteudo: grade da categoria OU detalhe do banner
         ScrollView scroll=new ScrollView(this); scroll.setBackgroundColor(BG);
         LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(dp(18),dp(20),dp(18),dp(24));
+        root.setPadding(dp(14),dp(4),dp(14),dp(24));
         scroll.addView(root);
+        contentBox=new LinearLayout(this); contentBox.setOrientation(LinearLayout.VERTICAL);
+        root.addView(contentBox);
 
-        root.addView(label("Norte Banners",28,TXT,true));
-        root.addView(label("Banners de filmes e jogos para divulgar no WhatsApp",14,MUT,false));
-        planoTxt=label("",14,GOLD,true);
-        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(10),0,dp(4));
-        planoTxt.setLayoutParams(lp); root.addView(planoTxt);
-        Button bPlano=btn("⭐ Assinar e tirar os anúncios",GOLD,0xFF111827);
-        bPlano.setOnClickListener(v->showPlanos()); root.addView(bPlano);
-
-        root.addView(label("1. Escolha o banner",17,TXT,true));
-        String[] nomes=new String[BannerRenderer.MODELOS.length];
-        for(int i=0;i<nomes.length;i++) nomes[i]=BannerRenderer.MODELOS[i].nome+(BannerRenderer.MODELOS[i].especial?" ⭐":"");
-        // grade 2 por linha
-        for(int i=0;i<nomes.length;i+=2){
-            int n=Math.min(2,nomes.length-i); String[] par=Arrays.copyOfRange(nomes,i,i+n);
-            final int base=i;
-            root.addView(rowBtns(par,idx->pickModelo(base+idx)));
-        }
-
-        root.addView(label("Catálogo — toque no que achar interessante",15,TXT,true));
-        catalogBox=new LinearLayout(this); catalogBox.setOrientation(LinearLayout.VERTICAL);
-        root.addView(catalogBox);
-        buildCatalogo();
-
+        detailBox=new LinearLayout(this); detailBox.setOrientation(LinearLayout.VERTICAL);
+        detailBox.setVisibility(View.GONE);
+        Button bVoltar=btn("← Voltar para as categorias",CARD,TXT);
+        bVoltar.setOnClickListener(v->voltar()); detailBox.addView(bVoltar);
         preview=new ImageView(this); preview.setAdjustViewBounds(true);
         preview.setBackground(round(CARD,18,0xFF342A6B));
-        LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(430)); pp.setMargins(0,dp(10),0,dp(10));
+        LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(430)); pp.setMargins(0,dp(8),0,dp(8));
         preview.setLayoutParams(pp); preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        root.addView(preview);
+        detailBox.addView(preview);
+        detailBox.addView(rowBtns(new String[]{"Status","Feed","Quadrado"},
+            i->{formato=BannerRenderer.Formato.values()[i];refreshPreview();}));
+        Button bShare=btn("📲 Compartilhar imagem + texto no WhatsApp",0xFF25D366,0xFF06281A);
+        bShare.setOnClickListener(v->withInterstitial(this::shareWhats)); detailBox.addView(bShare);
+        LinearLayout linhaAcoes=new LinearLayout(this); linhaAcoes.setOrientation(LinearLayout.HORIZONTAL);
+        Button bDown=btn("⬇ Baixar imagem",ACCENT,0xFF062A33);
+        bDown.setOnClickListener(v->withInterstitial(this::downloadPng));
+        Button bCopy=btn("📋 Copiar texto",CARD,TXT);
+        bCopy.setOnClickListener(v->copyLegenda());
+        for(Button b:new Button[]{bDown,bCopy}){
+            LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(0,-2,1f);
+            blp.setMargins(dp(3),dp(6),dp(3),dp(6)); b.setLayoutParams(blp); linhaAcoes.addView(b);
+        }
+        detailBox.addView(linhaAcoes);
+        Button bEditar=btn("✏️ Editar textos e marca (opcional)",CARD,GOLD);
+        bEditar.setOnClickListener(v->editorBox.setVisibility(
+            editorBox.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
+        detailBox.addView(bEditar);
 
-        root.addView(label("Formato",15,TXT,true));
-        root.addView(rowBtns(new String[]{"Status","Feed","Quadrado"},i->{formato=BannerRenderer.Formato.values()[i];refreshPreview();}));
-
-        root.addView(label("2. Edite os textos",17,TXT,true));
-        edTitulo=field("Título",modelo.titulo); root.addView(edTitulo);
-        edSub=field("Subtítulo",modelo.subtitulo); root.addView(edSub);
+        editorBox=new LinearLayout(this); editorBox.setOrientation(LinearLayout.VERTICAL);
+        editorBox.setVisibility(View.GONE);
+        edTitulo=field("Título",modelo.titulo); editorBox.addView(edTitulo);
+        edSub=field("Subtítulo",modelo.subtitulo); editorBox.addView(edSub);
         edSinopse=field("Sinopse (vai no texto do WhatsApp)",modelo.sinopse);
-        edSinopse.setMinLines(2); root.addView(edSinopse);
+        edSinopse.setMinLines(2); editorBox.addView(edSinopse);
         cbSinopseBanner=new CheckBox(this);
         cbSinopseBanner.setText("Mostrar a sinopse também escrita no banner");
         cbSinopseBanner.setTextColor(TXT);
         cbSinopseBanner.setOnCheckedChangeListener((v,c)->refreshPreview());
-        root.addView(cbSinopseBanner);
-        edPreco=field("Preço (opcional)",modelo.preco); root.addView(edPreco);
-
-        root.addView(label("3. Sua marca d'água",17,TXT,true));
+        editorBox.addView(cbSinopseBanner);
+        edPreco=field("Preço (opcional)",modelo.preco); editorBox.addView(edPreco);
+        editorBox.addView(label("Sua marca d'água",15,TXT,true));
         edNome=field("Seu nome ou nome da sua loja",prefs.getString("marcaNome",""));
         edWhats=field("Seu WhatsApp",prefs.getString("marcaWhats",""));
-        root.addView(edNome); root.addView(edWhats);
-        root.addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
+        editorBox.addView(edNome); editorBox.addView(edWhats);
+        editorBox.addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
             i->{marca=BannerRenderer.Marca.values()[i];refreshPreview();}));
         Button bLogo=btn("🖼 Adicionar foto da minha logo (plano pago)",CARD,GOLD);
-        bLogo.setOnClickListener(v->pickFoto(PICK_LOGO)); root.addView(bLogo);
+        bLogo.setOnClickListener(v->pickFoto(PICK_LOGO)); editorBox.addView(bLogo);
         Button bFundo=btn("🌄 Foto de fundo do banner (plano pago)",CARD,GOLD);
-        bFundo.setOnClickListener(v->pickFoto(PICK_FUNDO)); root.addView(bFundo);
+        bFundo.setOnClickListener(v->pickFoto(PICK_FUNDO)); editorBox.addView(bFundo);
+        detailBox.addView(editorBox);
+        root.addView(detailBox);
 
-        root.addView(label("4. Enviar",17,TXT,true));
-        Button bShare=btn("📲 Compartilhar imagem + texto no WhatsApp",0xFF25D366,0xFF06281A);
-        bShare.setOnClickListener(v->withInterstitial(this::shareWhats)); root.addView(bShare);
-        Button bDown=btn("⬇ Baixar imagem PNG (para status)",ACCENT,0xFF062A33);
-        bDown.setOnClickListener(v->withInterstitial(this::downloadPng)); root.addView(bDown);
-        Button bCopy=btn("📋 Copiar legenda com sinopse",CARD,TXT);
-        bCopy.setOnClickListener(v->copyLegenda()); root.addView(bCopy);
-
-        // Faixa de propaganda FIXA embaixo, fora da área que rola:
-        // na v1.0.2 ela ficava no fim do formulário e o dono não via.
+        // Faixa de propaganda FIXA embaixo, sempre visivel no gratis.
         adBox=new LinearLayout(this); adBox.setOrientation(LinearLayout.VERTICAL);
         adBox.setGravity(Gravity.CENTER);
         adBox.setBackgroundColor(0xFF171038);
         adBox.setPadding(dp(12),dp(8),dp(12),dp(8));
-        LinearLayout tela=new LinearLayout(this); tela.setOrientation(LinearLayout.VERTICAL);
-        tela.setBackgroundColor(BG);
         tela.addView(scroll,new LinearLayout.LayoutParams(-1,0,1f));
         tela.addView(adBox,new LinearLayout.LayoutParams(-1,-2));
         setContentView(tela);
+        renderConteudo();
+    }
+
+    void buildChips(){
+        if(chipsBox==null) return;
+        chipsBox.removeAllViews();
+        for(String cat: CATEGORIAS){
+            String nome=cat.substring(cat.indexOf(' ')+1);
+            boolean ativa=nome.equals(categoriaAtual);
+            Button chip=btn(cat,ativa?GOLD:CARD,ativa?0xFF111827:TXT);
+            LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-2,-2);
+            clp.setMargins(dp(3),dp(4),dp(3),dp(4)); chip.setLayoutParams(clp);
+            chip.setTextSize(13); chip.setPadding(dp(16),dp(10),dp(16),dp(10));
+            chip.setOnClickListener(v->{ categoriaAtual=nome; detalheAberto=false;
+                detailBox.setVisibility(View.GONE); contentBox.setVisibility(View.VISIBLE);
+                buildChips(); renderConteudo(); });
+            chipsBox.addView(chip);
+        }
+    }
+    void voltar(){
+        detalheAberto=false;
+        detailBox.setVisibility(View.GONE); contentBox.setVisibility(View.VISIBLE);
+        renderConteudo();
+    }
+    @Override public void onBackPressed(){
+        if(detalheAberto) voltar(); else super.onBackPressed();
+    }
+    void mostrarDetalhe(){
+        detalheAberto=true;
+        contentBox.setVisibility(View.GONE); detailBox.setVisibility(View.VISIBLE);
+        editorBox.setVisibility(View.GONE);
+        refreshPreview();
+    }
+
+    // Itens da categoria: Top 10/5 e Series sao os cartazes em ordem,
+    // com selo de posicao sobre a capa (nada de lista de texto).
+    java.util.List<JSONObject> itensDaCategoria(String cat){
+        java.util.List<JSONObject> out=new ArrayList<>();
+        if(catalogo==null) return out;
+        for(int i=0;i<catalogo.length();i++){
+            JSONObject it=catalogo.optJSONObject(i); if(it==null) continue;
+            String tipo=it.optString("tipo"), plat=it.optString("plataforma"), c=it.optString("categoria");
+            boolean entra=false;
+            switch(cat){
+                case "Em alta": entra=c.equals("Em alta"); break;
+                case "Top 10": case "Top 5": entra=tipo.equals("filme"); break;
+                case "Séries": entra=tipo.equals("serie"); break;
+                case "Lançamentos": entra=c.equals("Filmes no cinema")||c.equals("Chegou essa semana"); break;
+                case "Netflix": entra=plat.equals("Netflix"); break;
+                case "Prime Video": entra=plat.equals("Prime Video"); break;
+                case "Disney+": entra=plat.equals("Disney+"); break;
+                case "Cinema": entra=plat.equals("Cinema"); break;
+                default: entra=false;
+            }
+            if(entra) out.add(it);
+        }
+        if(cat.equals("Top 10") && out.size()>10) out=out.subList(0,10);
+        if(cat.equals("Top 5") && out.size()>5) out=out.subList(0,5);
+        return out;
+    }
+    boolean categoriaComRanking(String cat){
+        return cat.equals("Top 10")||cat.equals("Top 5")||cat.equals("Séries")||cat.equals("Em alta");
+    }
+
+    void renderConteudo(){
+        if(contentBox==null) return;
+        if(catalogo==null){
+            try{ JSONObject r=new JSONObject(CATALOGO_RESERVA);
+                catalogo=r.getJSONArray("itens"); jogosJson=r.optJSONArray("jogos");
+                catalogData=r.optString("atualizadoEm","");
+            }catch(Exception e){ catalogo=new JSONArray(); }
+        }
+        if(dataTxt!=null) dataTxt.setText(catalogData.isEmpty()?""
+            :"Catálogo e jogos atualizados em "+dataBonita(catalogData)+" • toque no cartaz para montar o banner");
+        contentBox.removeAllViews();
+        if(categoriaAtual.equals("Jogos do Dia")){ renderJogosGrade(); return; }
+        if(categoriaAtual.equals("Promoção")){ renderPromo(); return; }
+        java.util.List<JSONObject> itens=itensDaCategoria(categoriaAtual);
+        if(itens.isEmpty()){
+            contentBox.addView(label("Nada nesta categoria hoje. Volte amanhã que atualiza sozinho ✔",14,MUT,false));
+            return;
+        }
+        boolean ranking=categoriaComRanking(categoriaAtual);
+        for(int i=0;i<itens.size();i+=3){
+            LinearLayout linha=new LinearLayout(this); linha.setOrientation(LinearLayout.HORIZONTAL);
+            for(int k=0;k<3;k++){
+                int idx=i+k;
+                if(idx<itens.size()) linha.addView(cartazCard(itens.get(idx),ranking?idx+1:0));
+                else {
+                    View vazio=new View(this);
+                    vazio.setLayoutParams(new LinearLayout.LayoutParams(0,1,1f));
+                    linha.addView(vazio);
+                }
+            }
+            contentBox.addView(linha);
+        }
+    }
+    String dataBonita(String iso){
+        try{
+            String[] p=iso.split("-");
+            return p[2]+"/"+p[1]+"/"+p[0];
+        }catch(Exception e){ return iso; }
+    }
+    View cartazCard(JSONObject it,int posicao){
+        LinearLayout card=new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL);
+        LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(0,-2,1f);
+        clp.setMargins(dp(4),dp(4),dp(4),dp(8)); card.setLayoutParams(clp);
+        FrameLayout moldura=new FrameLayout(this);
+        ImageView img=new ImageView(this);
+        img.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        img.setBackground(round(CARD,14,0xFF342A6B));
+        img.setLayoutParams(new FrameLayout.LayoutParams(-1,dp(168)));
+        carregarCartaz(img,it);
+        moldura.addView(img);
+        if(posicao>0){
+            TextView selo=label(String.valueOf(posicao),15,0xFF111827,true);
+            selo.setGravity(Gravity.CENTER);
+            selo.setBackground(round(GOLD,20,0));
+            FrameLayout.LayoutParams slp=new FrameLayout.LayoutParams(dp(34),dp(34));
+            slp.setMargins(dp(6),dp(6),0,0); selo.setLayoutParams(slp);
+            moldura.addView(selo);
+        }
+        card.addView(moldura);
+        TextView nome=label(it.optString("titulo"),12,TXT,true);
+        nome.setMaxLines(2); nome.setEllipsize(android.text.TextUtils.TruncateAt.END);
+        card.addView(nome);
+        card.addView(label(it.optString("plataforma"),11,MUT,false));
+        card.setOnClickListener(v->abrirItem(it));
+        return card;
+    }
+    // Cartaz na grade: reserva/cache na hora, foto da URL em segundo plano.
+    void carregarCartaz(ImageView img,JSONObject it){
+        img.setImageBitmap(arteDoItem(it));
+        String url=it.optString("imagem");
+        if(url.isEmpty()) return;
+        File cache=new File(new File(getFilesDir(),"cartazes"),Math.abs(url.hashCode())+".jpg");
+        if(cache.exists()) return;
+        img.setTag(url);
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
+                c.setConnectTimeout(8000); c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent","Mozilla/5.0");
+                ByteArrayOutputStream bos=new ByteArrayOutputStream();
+                try(InputStream in=c.getInputStream()){
+                    byte[] buf=new byte[16384]; int n;
+                    while((n=in.read(buf))>0) bos.write(buf,0,n);
+                }
+                byte[] dados=bos.toByteArray();
+                Bitmap b=BitmapFactory.decodeByteArray(dados,0,dados.length);
+                if(b==null) return;
+                cache.getParentFile().mkdirs();
+                try(FileOutputStream o=new FileOutputStream(cache)){ o.write(dados); }
+                handler.post(()->{ if(url.equals(img.getTag())) img.setImageBitmap(b); });
+            }catch(Exception ignored){}
+        }).start();
+    }
+    void abrirItem(JSONObject it){
+        jogoMode=false;
+        String tipo=it.optString("tipo","filme");
+        String id=tipo.equals("serie")?"serielanc":"filmelanc";
+        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) modelo=m;
+        edTitulo.setText(it.optString("titulo"));
+        String plat=it.optString("plataforma");
+        edSub.setText(plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat);
+        edSinopse.setHint("Sinopse (vai no texto do WhatsApp)");
+        edSinopse.setText(it.optString("sinopse"));
+        edPreco.setText("");
+        aplicarArteCatalogo(it);
+        mostrarDetalhe();
+    }
+
+    // ---------- Jogos do Dia ----------
+    java.util.List<String[]> listaJogos(){
+        java.util.List<String[]> out=new ArrayList<>();
+        if(jogosJson!=null){
+            for(int i=0;i<jogosJson.length();i++){
+                JSONObject j=jogosJson.optJSONObject(i); if(j==null) continue;
+                out.add(new String[]{j.optString("horario"),j.optString("mandante"),
+                    j.optString("visitante"),j.optString("campeonato")});
+            }
+        }
+        if(out.isEmpty() && catalogo!=null){
+            for(int i=0;i<catalogo.length();i++){
+                JSONObject it=catalogo.optJSONObject(i);
+                if(it!=null && it.optString("tipo").equals("jogo")){
+                    for(String linha: it.optString("sinopse").split("\n")){
+                        String[] p=linha.split("—",2);
+                        if(p.length==2){
+                            String[] times=p[1].trim().split(" x ",2);
+                            if(times.length==2) out.add(new String[]{p[0].trim(),times[0].trim(),times[1].trim(),"Futebol"});
+                        }
+                    }
+                }
+            }
+        }
+        return out;
+    }
+    void renderJogosGrade(){
+        java.util.List<String[]> jogos=listaJogos();
+        // banner de todos os jogos, bonito, tocavel
+        ImageView capa=new ImageView(this); capa.setAdjustViewBounds(true);
+        capa.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        capa.setBackground(round(CARD,18,0xFF342A6B));
+        capa.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(430)));
+        Bitmap full=BannerRenderer.renderJogos(BannerRenderer.Formato.STATUS,
+            "Jogos de hoje",catalogData.isEmpty()?"":dataBonita(catalogData),jogos,
+            marcaNome(),marcaWhats(),marca,premium()?logoBmp:null,premium()?fundoBmp:null,
+            loadCartaz("arte-futebol"));
+        capa.setImageBitmap(Bitmap.createScaledBitmap(full,360,640,true));
+        capa.setOnClickListener(v->abrirJogos(jogos,"Jogos de hoje"));
+        contentBox.addView(capa);
+        Button bTodos=btn("📲 Compartilhar todos os jogos no WhatsApp",0xFF25D366,0xFF06281A);
+        bTodos.setOnClickListener(v->abrirJogos(jogos,"Jogos de hoje"));
+        contentBox.addView(bTodos);
+        contentBox.addView(label("Ou toque num jogo para o banner só dele:",13,MUT,false));
+        for(String[] j: jogos){
+            LinearLayout card=new LinearLayout(this); card.setOrientation(LinearLayout.HORIZONTAL);
+            card.setGravity(Gravity.CENTER_VERTICAL);
+            card.setBackground(round(0xFF0A1A2E,16,0xFF8A6D1F));
+            card.setPadding(dp(12),dp(12),dp(12),dp(12));
+            LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,-2);
+            clp.setMargins(0,dp(4),0,dp(4)); card.setLayoutParams(clp);
+            TextView hora=label(j[0],14,0xFF111827,true);
+            hora.setGravity(Gravity.CENTER); hora.setBackground(round(GOLD,20,0));
+            hora.setPadding(dp(12),dp(7),dp(12),dp(7));
+            card.addView(hora);
+            LinearLayout textos=new LinearLayout(this); textos.setOrientation(LinearLayout.VERTICAL);
+            textos.setPadding(dp(12),0,0,0);
+            textos.addView(label(j[1]+"  x  "+j[2],15,TXT,true));
+            if(j.length>3 && !j[3].isEmpty()) textos.addView(label(j[3],12,0xFF9BE7B0,false));
+            card.addView(textos);
+            final String[] jogo=j;
+            card.setOnClickListener(v->abrirJogos(
+                new ArrayList<>(java.util.Collections.singletonList(jogo)),"Dia de jogo"));
+            contentBox.addView(card);
+        }
+    }
+    void abrirJogos(java.util.List<String[]> jogos,String titulo){
+        jogoMode=true; jogosBanner=jogos; jogosTitulo=titulo;
+        jogosData=catalogData.isEmpty()?"":dataBonita(catalogData);
+        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals("jogosdia")) modelo=m;
+        arteBmp=loadCartaz("arte-futebol"); arteChave="arte-futebol";
+        mostrarDetalhe();
+    }
+    void renderPromo(){
+        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS){
+            if(!m.id.equals("promo") && !m.especial) continue;
+            ImageView capa=new ImageView(this); capa.setAdjustViewBounds(true);
+            capa.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            capa.setBackground(round(CARD,18,0xFF342A6B));
+            LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,dp(430));
+            clp.setMargins(0,dp(6),0,dp(6)); capa.setLayoutParams(clp);
+            Bitmap full=BannerRenderer.render(m,BannerRenderer.Formato.STATUS,
+                m.titulo,m.subtitulo,m.sinopse,m.preco,false,marcaNome(),marcaWhats(),marca,
+                premium()?logoBmp:null,premium()?fundoBmp:null,loadCartaz(m.cartaz));
+            capa.setImageBitmap(Bitmap.createScaledBitmap(full,360,640,true));
+            final BannerRenderer.Modelo mm=m;
+            capa.setOnClickListener(v->{
+                jogoMode=false;
+                for(int i=0;i<BannerRenderer.MODELOS.length;i++)
+                    if(BannerRenderer.MODELOS[i]==mm) pickModelo(i);
+            });
+            contentBox.addView(label(m.nome+(m.especial?" ⭐":""),15,TXT,true));
+            contentBox.addView(capa);
+        }
     }
 
     void pickModelo(int i){
@@ -201,15 +538,28 @@ public class MainActivity extends Activity {
         modelo=m;
         arteBmp=loadCartaz(m.cartaz); arteChave=m.cartaz;
         edSinopse.setHint(m.lista?"Lista do banner (um item por linha)":"Sinopse (vai no texto do WhatsApp)");
+        jogoMode=false;
         edTitulo.setText(m.titulo); edSub.setText(m.subtitulo);
         edSinopse.setText(m.sinopse); edPreco.setText(m.preco);
-        refreshPreview();
+        mostrarDetalhe();
     }
 
-    String marcaNome(){ return premium()? edNome.getText().toString().trim() : Config.MARCA_GRATIS; }
-    String marcaWhats(){ return premium()? edWhats.getText().toString().trim() : Config.WHATSAPP_GRATIS; }
+    String marcaNome(){
+        if(!premium()) return Config.MARCA_GRATIS;
+        String n=edNome.getText().toString().trim();
+        return n.isEmpty() && dono() ? "Norte Coders" : n;
+    }
+    String marcaWhats(){
+        if(!premium()) return Config.WHATSAPP_GRATIS;
+        String w=edWhats.getText().toString().trim();
+        return w.isEmpty() && dono() ? "93 99208-4808" : w;
+    }
 
     Bitmap currentBitmap(){
+        if(jogoMode) return BannerRenderer.renderJogos(formato,
+            edTitulo.getText().toString().trim().isEmpty()?jogosTitulo:edTitulo.getText().toString(),
+            jogosData,jogosBanner,marcaNome(),marcaWhats(),marca,
+            premium()?logoBmp:null,premium()?fundoBmp:null,loadCartaz("arte-futebol"));
         return BannerRenderer.render(modelo,formato,
             edTitulo.getText().toString(),edSub.getText().toString(),
             edSinopse.getText().toString(),edPreco.getText().toString(),
@@ -272,7 +622,9 @@ public class MainActivity extends Activity {
     }
     void refresh(){
         boolean p=premium();
-        if(p){
+        if(dono()){
+            planoTxt.setText("👑 Modo dono — tudo liberado, sem propaganda");
+        } else if(p){
             java.text.SimpleDateFormat df=new java.text.SimpleDateFormat("dd/MM/yyyy",new Locale("pt","BR"));
             planoTxt.setText("⭐ Plano ativo até "+df.format(new Date(prefs.getLong("premiumUntil",0)))+" — sem anúncios, marca sua");
         } else planoTxt.setText("Versão grátis com anúncios • marca "+Config.MARCA_GRATIS);
@@ -310,6 +662,19 @@ public class MainActivity extends Activity {
     };
 
     String legenda(){
+        if(jogoMode){
+            StringBuilder s=new StringBuilder();
+            s.append("⚽ *").append(jogosTitulo).append("*");
+            if(!jogosData.isEmpty()) s.append(" — ").append(jogosData);
+            s.append("\n");
+            for(String[] j: jogosBanner){
+                s.append("\n🕐 ").append(j[0]).append(" — ").append(j[1]).append(" x ").append(j[2]);
+                if(j.length>3 && !j[3].isEmpty()) s.append(" (").append(j[3]).append(")");
+            }
+            s.append("\n\n").append(marcaNome());
+            if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
+            return s.toString();
+        }
         StringBuilder s=new StringBuilder();
         s.append("🎬 *").append(edTitulo.getText().toString().trim()).append("*\n");
         if(!edSub.getText().toString().trim().isEmpty()) s.append(edSub.getText().toString().trim()).append("\n");
@@ -496,123 +861,22 @@ public class MainActivity extends Activity {
 
     // ---------- catálogo (filmes/séries/jogos para compartilhar) ----------
     static final String CATALOGO_RESERVA =
-        "{\"itens\":[{\"categoria\":\"Em alta\",\"titulo\":\"Vingadores: Doutor Destino\",\"sinopse\":\"Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg\",\"reserva\":\"vingadores\"},{\"categoria\":\"Em alta\",\"titulo\":\"Duna: Parte Três\",\"sinopse\":\"Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg\",\"reserva\":\"duna\"},{\"categoria\":\"Em alta\",\"titulo\":\"Homem-Aranha: Brand New Day\",\"sinopse\":\"Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg\",\"reserva\":\"homem-aranha\"},{\"categoria\":\"Em alta\",\"titulo\":\"Meu Malvado Favorito 4\",\"sinopse\":\"Gru, os Minions e a família em uma confusão atrás da outra para toda a família.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg\",\"reserva\":\"malvado-favorito\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Orgulho e Preconceito\",\"sinopse\":\"Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg\",\"reserva\":\"orgulho\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Ray Gunn\",\"sinopse\":\"Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp\",\"reserva\":\"ray-gunn\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Emily em Paris — 6ª temporada\",\"sinopse\":\"Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp\",\"reserva\":\"emily\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"As Novas Desventuras de Cliff Booth\",\"sinopse\":\"Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg\",\"reserva\":\"cliff-booth\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Patrulha Canina: O Filme\",\"sinopse\":\"Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/I/91NsI4pucIL.jpg\",\"reserva\":\"patrulha-canina\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Maxton Hall — 3ª temporada\",\"sinopse\":\"Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg\",\"reserva\":\"maxton-hall\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Missão Resgate de Natal\",\"sinopse\":\"Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg\",\"reserva\":\"missao-natal\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Beast Games — 3ª temporada\",\"sinopse\":\"MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp\",\"reserva\":\"beast-games\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"The Walking Dead: Dead City — 3ª temporada\",\"sinopse\":\"Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp\",\"reserva\":\"dead-city\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Only Murders in the Building — 6ª temporada\",\"sinopse\":\"O trio de detetives vai a Londres investigar um novo mistério, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg\",\"reserva\":\"only-murders\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Bad Monkey — 2ª temporada\",\"sinopse\":\"Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg\",\"reserva\":\"bad-monkey\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Jogos Vorazes: Amanhecer na Colheita\",\"sinopse\":\"A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg\",\"reserva\":\"jogos-vorazes\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Enfeitiçadas: Bem-Vindos a Hexe\",\"sinopse\":\"Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp\",\"reserva\":\"enfeiticadas\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"O Grinch\",\"sinopse\":\"O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg\",\"reserva\":\"grinch\"},{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogos de hoje — sexta, 18/12\",\"sinopse\":\"14h00 — Kasımpaşa x Fenerbahçe\\n14h30 — Frosinone x Lazio\\n16h30 — Bayern de Munique x Werder Bremen\\n16h45 — Lecce x Inter de Milão\\n17h00 — West Bromwich x Sheffield United\\n23h00 — Vancouver Whitecaps x New England (final MLS)\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\",\"imagem\":\"\",\"reserva\":\"arte-futebol\"}]}";
-    void buildCatalogo(){
-        if(catalogBox==null) return;
-        if(catalogo==null){
-            try{ catalogo=new JSONObject(CATALOGO_RESERVA).getJSONArray("itens"); }
-            catch(Exception e){ catalogo=new JSONArray(); }
-        }
-        catalogBox.removeAllViews();
-        // filtros por categoria
-        LinkedHashSet<String> cats=new LinkedHashSet<>(); cats.add("Todos");
-        for(int i=0;i<catalogo.length();i++) cats.add(catalogo.optJSONObject(i).optString("categoria","Em alta"));
-        HorizontalScrollView hs=new HorizontalScrollView(this); hs.setHorizontalScrollBarEnabled(false);
-        LinearLayout chips=new LinearLayout(this); chips.setOrientation(LinearLayout.HORIZONTAL);
-        for(String cat: cats){
-            Button chip=btn(cat,cat.equals(catalogFiltro)?GOLD:CARD,cat.equals(catalogFiltro)?0xFF111827:TXT);
-            chip.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
-            chip.setTextSize(12); chip.setPadding(dp(14),dp(8),dp(14),dp(8));
-            chip.setOnClickListener(v->{ catalogFiltro=cat; buildCatalogo(); });
-            chips.addView(chip);
-        }
-        hs.addView(chips); catalogBox.addView(hs);
-        // Banners AUTOMÁTICOS prontos: foto real + nome + sinopse já montados,
-        // com botões diretos. Editar é opcional (tocar na imagem abre no editor).
-        for(int i=0;i<catalogo.length();i++){
-            JSONObject it=catalogo.optJSONObject(i); if(it==null) continue;
-            if(!"Todos".equals(catalogFiltro) && !catalogFiltro.equals(it.optString("categoria"))) continue;
-            LinearLayout card=new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL);
-            card.setBackground(round(0xFF241A52,18,0xFF342A6B));
-            card.setPadding(dp(10),dp(10),dp(10),dp(10));
-            LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,-2);
-            clp.setMargins(0,dp(6),0,dp(6)); card.setLayoutParams(clp);
-            ImageView img=new ImageView(this); img.setAdjustViewBounds(true);
-            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
-            img.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(430)));
-            img.setImageBitmap(previewDoItem(it));
-            img.setOnClickListener(v->aplicarCatalogo(it));
-            card.addView(img);
-            TextView nome=label(it.optString("titulo")+"  •  "+it.optString("plataforma"),14,TXT,true);
-            card.addView(nome);
-            TextView sin=label(it.optString("sinopse"),12,MUT,false);
-            card.addView(sin);
-            LinearLayout botoes=new LinearLayout(this); botoes.setOrientation(LinearLayout.HORIZONTAL);
-            Button bWhats=btn("📲 WhatsApp",0xFF25D366,0xFF06281A);
-            Button bBaixar=btn("⬇ Baixar",ACCENT,0xFF062A33);
-            Button bCopiar=btn("📋 Texto",CARD,TXT);
-            for(Button b:new Button[]{bWhats,bBaixar,bCopiar}){
-                b.setTextSize(12);
-                LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(0,-2,1f);
-                blp.setMargins(dp(3),dp(6),dp(3),dp(2)); b.setLayoutParams(blp);
-                botoes.addView(b);
+        "{\"atualizadoEm\":\"2026-12-18\",\"jogos\":[{\"horario\":\"14h00\",\"mandante\":\"Kasımpaşa\",\"visitante\":\"Fenerbahçe\",\"campeonato\":\"Campeonato Turco\"},{\"horario\":\"14h30\",\"mandante\":\"Frosinone\",\"visitante\":\"Lazio\",\"campeonato\":\"Serie A\"},{\"horario\":\"16h30\",\"mandante\":\"Bayern de Munique\",\"visitante\":\"Werder Bremen\",\"campeonato\":\"Bundesliga\"},{\"horario\":\"16h45\",\"mandante\":\"Lecce\",\"visitante\":\"Inter de Milão\",\"campeonato\":\"Serie A\"},{\"horario\":\"17h00\",\"mandante\":\"West Bromwich\",\"visitante\":\"Sheffield United\",\"campeonato\":\"Championship\"},{\"horario\":\"23h00\",\"mandante\":\"Vancouver Whitecaps\",\"visitante\":\"New England\",\"campeonato\":\"Final MLS\"}],\"itens\":[{\"categoria\":\"Em alta\",\"titulo\":\"Vingadores: Doutor Destino\",\"sinopse\":\"Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg\",\"reserva\":\"vingadores\"},{\"categoria\":\"Em alta\",\"titulo\":\"Duna: Parte Três\",\"sinopse\":\"Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg\",\"reserva\":\"duna\"},{\"categoria\":\"Em alta\",\"titulo\":\"Homem-Aranha: Brand New Day\",\"sinopse\":\"Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg\",\"reserva\":\"homem-aranha\"},{\"categoria\":\"Em alta\",\"titulo\":\"Meu Malvado Favorito 4\",\"sinopse\":\"Gru, os Minions e a família em uma confusão atrás da outra para toda a família.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg\",\"reserva\":\"malvado-favorito\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Orgulho e Preconceito\",\"sinopse\":\"Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg\",\"reserva\":\"orgulho\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Ray Gunn\",\"sinopse\":\"Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp\",\"reserva\":\"ray-gunn\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Emily em Paris — 6ª temporada\",\"sinopse\":\"Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp\",\"reserva\":\"emily\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"As Novas Desventuras de Cliff Booth\",\"sinopse\":\"Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg\",\"reserva\":\"cliff-booth\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Patrulha Canina: O Filme\",\"sinopse\":\"Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/I/91NsI4pucIL.jpg\",\"reserva\":\"patrulha-canina\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Maxton Hall — 3ª temporada\",\"sinopse\":\"Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg\",\"reserva\":\"maxton-hall\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Missão Resgate de Natal\",\"sinopse\":\"Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg\",\"reserva\":\"missao-natal\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Beast Games — 3ª temporada\",\"sinopse\":\"MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp\",\"reserva\":\"beast-games\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"The Walking Dead: Dead City — 3ª temporada\",\"sinopse\":\"Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp\",\"reserva\":\"dead-city\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Only Murders in the Building — 6ª temporada\",\"sinopse\":\"O trio de detetives vai a Londres investigar um novo mistério, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg\",\"reserva\":\"only-murders\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Bad Monkey — 2ª temporada\",\"sinopse\":\"Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg\",\"reserva\":\"bad-monkey\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Jogos Vorazes: Amanhecer na Colheita\",\"sinopse\":\"A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg\",\"reserva\":\"jogos-vorazes\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Enfeitiçadas: Bem-Vindos a Hexe\",\"sinopse\":\"Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp\",\"reserva\":\"enfeiticadas\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"O Grinch\",\"sinopse\":\"O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg\",\"reserva\":\"grinch\"},{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogos de hoje — sexta, 18/12\",\"sinopse\":\"14h00 — Kasımpaşa x Fenerbahçe\\n14h30 — Frosinone x Lazio\\n16h30 — Bayern de Munique x Werder Bremen\\n16h45 — Lecce x Inter de Milão\\n17h00 — West Bromwich x Sheffield United\\n23h00 — Vancouver Whitecaps x New England (final MLS)\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\",\"imagem\":\"\",\"reserva\":\"arte-futebol\"}]}";
+    void carregarCatalogoCache(){
+        String raw=prefs.getString("catalogoCache","");
+        if(raw.isEmpty()) return;
+        try{
+            JSONObject j=new JSONObject(raw);
+            JSONArray itens=j.optJSONArray("itens");
+            if(itens!=null && itens.length()>0){
+                catalogo=itens; jogosJson=j.optJSONArray("jogos");
+                catalogData=j.optString("atualizadoEm","");
             }
-            bWhats.setOnClickListener(v->withInterstitial(()->shareBitmap(bitmapDoItem(it),legendaDoItem(it))));
-            bBaixar.setOnClickListener(v->withInterstitial(()->downloadBitmap(bitmapDoItem(it))));
-            bCopiar.setOnClickListener(v->copyText(legendaDoItem(it)));
-            card.addView(botoes);
-            catalogBox.addView(card);
-        }
+        }catch(Exception ignored){}
     }
-    BannerRenderer.Modelo modeloDoItem(JSONObject it){
-        String tipo=it.optString("tipo","filme");
-        String id=tipo.equals("serie")?"serielanc":tipo.equals("jogo")?"jogosdia":"filmelanc";
-        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) return m;
-        return modelo;
-    }
-    Bitmap arteDoItem(JSONObject it){
-        String url=it.optString("imagem");
-        if(!url.isEmpty()){
-            File cache=new File(new File(getFilesDir(),"cartazes"),Math.abs(url.hashCode())+".jpg");
-            if(cache.exists()){
-                Bitmap b=BitmapFactory.decodeFile(cache.getAbsolutePath());
-                if(b!=null) return b;
-            }
-        }
-        String reserva=it.optString("reserva");
-        return loadCartaz(reserva.isEmpty()?modeloDoItem(it).cartaz:reserva);
-    }
-    Bitmap bitmapDoItem(JSONObject it){
-        String plat=it.optString("plataforma");
-        String sub=plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat;
-        return BannerRenderer.render(modeloDoItem(it),BannerRenderer.Formato.STATUS,
-            it.optString("titulo"),sub,it.optString("sinopse"),"",false,
-            marcaNome(),marcaWhats(),marca,
-            premium()?logoBmp:null,premium()?fundoBmp:null,arteDoItem(it));
-    }
-    final java.util.Map<String,Bitmap> previewCache=new java.util.HashMap<>();
-    Bitmap previewDoItem(JSONObject it){
-        String chave=it.optString("titulo")+"|"+premium();
-        Bitmap b=previewCache.get(chave);
-        if(b==null){
-            Bitmap full=bitmapDoItem(it);
-            b=Bitmap.createScaledBitmap(full,360,640,true);
-            if(full!=b) full.recycle();
-            previewCache.put(chave,b);
-        }
-        return b;
-    }
-    String legendaDoItem(JSONObject it){
-        StringBuilder s=new StringBuilder();
-        s.append("🎬 *").append(it.optString("titulo")).append("*\n");
-        if(!it.optString("plataforma").isEmpty()) s.append(it.optString("categoria")).append(" • ").append(it.optString("plataforma")).append("\n");
-        if(!it.optString("sinopse").isEmpty()) s.append("\n*Sinopse:* ").append(it.optString("sinopse")).append("\n");
-        s.append("\n").append(marcaNome());
-        if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
-        return s.toString();
-    }
-    void aplicarCatalogo(JSONObject it){
-        String tipo=it.optString("tipo","filme");
-        String id=tipo.equals("serie")?"serielanc":tipo.equals("jogo")?"jogosdia":"filmelanc";
-        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) modelo=m;
-        edTitulo.setText(it.optString("titulo"));
-        String plat=it.optString("plataforma");
-        edSub.setText(plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat);
-        edSinopse.setText(it.optString("sinopse"));
-        aplicarArteCatalogo(it);
-        refreshPreview();
-        toast("Banner pronto: confira abaixo e compartilhe 📲");
-    }
+    // Catalogo remoto: a rotina diaria atualiza config/catalogo.json no
+    // repositorio (jogos reais do dia + chegadas). Se falhar, fica o ultimo
+    // catalogo valido guardado no aparelho, com a data dele.
     void fetchCatalogo(){
         new Thread(()->{
             try{
@@ -622,10 +886,15 @@ public class MainActivity extends Activity {
                 try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
                     String l; while((l=r.readLine())!=null) sb.append(l);
                 }
-                JSONArray itens=new JSONObject(sb.toString()).optJSONArray("itens");
-                if(itens!=null && itens.length()>0)
-                    handler.post(()->{ catalogo=itens; buildCatalogo(); });
-            }catch(Exception ignored){}
+                JSONObject j=new JSONObject(sb.toString());
+                JSONArray itens=j.optJSONArray("itens");
+                if(itens!=null && itens.length()>0){
+                    prefs.edit().putString("catalogoCache",sb.toString()).apply();
+                    handler.post(()->{ catalogo=itens; jogosJson=j.optJSONArray("jogos");
+                        catalogData=j.optString("atualizadoEm","");
+                        if(!detalheAberto) renderConteudo(); });
+                }
+            }catch(Exception ignored){ /* fica o ultimo catalogo valido */ }
         }).start();
     }
 
@@ -734,12 +1003,47 @@ public class MainActivity extends Activity {
                 JSONObject j=new JSONObject(s.toString());
                 int vc=j.optInt("versionCode",1);
                 String apk=j.optString("apkUrl","");
+                String nome=j.optString("versionName","");
                 int instalada=1; try{ instalada=(int)getPackageManager().getPackageInfo(getPackageName(),0).getLongVersionCode(); }catch(Exception ignored){}
-                if (vc>instalada && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
-                    j.optString("novidades","Nova versão do Norte Banners pronta para baixar."),
-                    "Baixar agora",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apk))),
-                    "Depois",null));
+                if (vc>instalada && !apk.isEmpty()) handler.post(()->{
+                    if(updateBar!=null){
+                        updateBar.setText("⬆ Nova versão "+nome+" disponível — tocar para atualizar");
+                        updateBar.setVisibility(View.VISIBLE);
+                        updateBar.setOnClickListener(v->baixarEInstalar(apk));
+                    }
+                    dialog("Atualização disponível",
+                        j.optString("novidades","Nova versão do Norte Banners pronta.")+"\n\nAtualiza aqui mesmo, sem caçar link, e mantém seus dados.",
+                        "Atualizar agora",()->baixarEInstalar(apk),"Depois",null);
+                });
             }catch(Exception ignored){}
+        }).start();
+    }
+    void baixarEInstalar(String apkUrl){
+        toast("Baixando a atualização... aguarde ✔");
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(apkUrl).openConnection();
+                c.setInstanceFollowRedirects(true);
+                File dirUpd=new File(getCacheDir(),"banners"); dirUpd.mkdirs();
+                File f=new File(dirUpd,"norte-banners-atualizacao.apk");
+                try(InputStream in=c.getInputStream(); FileOutputStream o=new FileOutputStream(f)){
+                    byte[] buf=new byte[32768]; int n;
+                    while((n=in.read(buf))>0) o.write(buf,0,n);
+                }
+                Uri uri=FileProvider.getUriForFile(this,"com.nortecoders.banners.fileprovider",f);
+                Intent i=new Intent(Intent.ACTION_VIEW);
+                i.setDataAndType(uri,"application/vnd.android.package-archive");
+                i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION|Intent.FLAG_ACTIVITY_NEW_TASK);
+                handler.post(()->{
+                    try{ startActivity(i); }
+                    catch(Exception e){
+                        try{ startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apkUrl))); }
+                        catch(Exception e2){ toast("Não consegui abrir a instalação. Tente de novo."); }
+                    }
+                });
+            }catch(Exception e){
+                handler.post(()->toast("Não consegui baixar a atualização. Confira a internet e tente de novo."));
+            }
         }).start();
     }
 
