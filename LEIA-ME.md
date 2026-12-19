@@ -33,3 +33,9 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 3. Baixar PNG e conferir na galeria (pasta NorteBanners) para postar no status.
 4. Tocar no banner especial ⭐ e testar o vídeo premiado (ID de teste).
 5. Assinar → simular pagamento (teste): anúncios somem e a marca d'água passa a ser a sua.
+
+## Decisão 18/12/2026 — lançamento sem Play Store
+- Sem Play Store por enquanto (conta de desenvolvedor US$ 25 fica para depois, com dinheiro das primeiras vendas). Lançamento direto por link/APK, plano pago com ativação automática no Pix.
+- Enquanto o AdMob não aprovar/vincular loja, o grátis mostra propaganda própria (house ads) do plano pago e da Norte Coders nos mesmos lugares: banner embaixo, tela cheia ao abrir/compartilhar/baixar e no lugar do vídeo premiado.
+- Troca automática para AdMob sem nova versão: editar `config/ads.json` no repositório mudando `"adsMode": "house"` para `"admob"`; o app lê ao abrir.
+- Atualização automática lê `config/versao.json` no repositório.

@@ -28,6 +28,11 @@ public class MainActivity extends Activity {
     CheckBox cbSinopseBanner;
     InterstitialAd interstitial; RewardedAd rewarded;
     long lastInterstitial = 0; boolean especialLiberado = false;
+    boolean houseAds = Config.ADS_HOUSE_DEFAULT; int houseIdx = 0;
+    static final String[][] HOUSE = {
+        {"⭐ Tire os anúncios","Assine o Norte Banners por R$ 9,90/mês: sua marca d'água, todos os banners e zero anúncio."},
+        {"Norte Coders","Criamos aplicativos sob medida para o seu negócio. Peça seu orçamento!"},
+        {"📲 Venda mais no WhatsApp","Banner profissional com sua marca vende por você no grupo e no status. Assine e libere sua marca."}};
     final Handler handler = new Handler(Looper.getMainLooper());
 
     boolean premium(){ return prefs.getLong("premiumUntil",0) > System.currentTimeMillis(); }
@@ -45,7 +50,7 @@ public class MainActivity extends Activity {
         buildUi();
         refresh();
         if (!premium()){ loadAds(); handler.postDelayed(() -> showInterstitial(null), 2500); }
-        checkUpdate();
+        checkUpdate(); fetchAdsConfig();
         checkPremiumBackend();
     }
 
@@ -193,9 +198,16 @@ public class MainActivity extends Activity {
         if(!p){ edNome.setHint("Sua marca (só no plano pago)"); }
         adBox.removeAllViews();
         if(!p){
-            AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
-            ad.setAdUnitId(Config.ADMOB_BANNER_ID);
-            ad.loadAd(new AdRequest.Builder().build()); adBox.addView(ad);
+            if(houseAds){
+                String[] h=HOUSE[houseIdx % HOUSE.length];
+                Button hb=btn(h[0]+" — toque para assinar",0xFF2A2160,GOLD);
+                hb.setTextSize(13); hb.setOnClickListener(v->showPlanos());
+                adBox.addView(hb);
+            } else {
+                AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
+                ad.setAdUnitId(Config.ADMOB_BANNER_ID);
+                ad.loadAd(new AdRequest.Builder().build()); adBox.addView(ad);
+            }
         }
         refreshPreview();
     }
@@ -266,13 +278,42 @@ public class MainActivity extends Activity {
             });
     }
     void withInterstitial(Runnable next){
-        if (premium() || interstitial==null){ next.run(); return; }
+        if (premium()){ next.run(); return; }
+        if (houseAds){
+            long now=System.currentTimeMillis();
+            if (now-lastInterstitial < Config.INTERSTITIAL_MIN_INTERVAL_MS){ next.run(); return; }
+            showHouseInterstitial(next); return;
+        }
+        if (interstitial==null){ next.run(); return; }
         long now=System.currentTimeMillis();
         if (now-lastInterstitial < Config.INTERSTITIAL_MIN_INTERVAL_MS){ next.run(); return; }
         showInterstitial(next);
     }
+    void showHouseInterstitial(Runnable next){
+        lastInterstitial=System.currentTimeMillis();
+        String[] h=HOUSE[houseIdx++ % HOUSE.length];
+        dialog(h[0],h[1],"⭐ Assinar agora",()->{ showPlanos(); if(next!=null) next.run(); },
+            "Continuar grátis",next);
+        refresh();
+    }
+    void fetchAdsConfig(){
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(Config.ADS_CONFIG_URL).openConnection();
+                c.setConnectTimeout(6000); c.setReadTimeout(6000);
+                StringBuilder sb=new StringBuilder();
+                try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
+                    String l; while((l=r.readLine())!=null) sb.append(l);
+                }
+                boolean house = !"admob".equals(new JSONObject(sb.toString()).optString("adsMode","house"));
+                handler.post(()->{ if(house!=houseAds){ houseAds=house; if(!house) loadAds(); refresh(); } });
+            }catch(Exception ignored){}
+        }).start();
+    }
     void showInterstitial(Runnable next){
-        if (premium() || interstitial==null){ if(next!=null) next.run(); return; }
+        if (premium()){ if(next!=null) next.run(); return; }
+        if (houseAds){ showHouseInterstitial(next); return; }
+        if (interstitial==null){ if(next!=null) next.run(); return; }
         InterstitialAd ad=interstitial; interstitial=null; lastInterstitial=System.currentTimeMillis();
         ad.setFullScreenContentCallback(new FullScreenContentCallback(){
             public void onAdDismissedFullScreenContent(){ loadAds(); if(next!=null) next.run(); }
@@ -281,6 +322,14 @@ public class MainActivity extends Activity {
         ad.show(this);
     }
     void showRewarded(){
+        if (houseAds){
+            String[] h=HOUSE[houseIdx++ % HOUSE.length];
+            dialog(h[0],h[1],"Liberar banner especial",()->{
+                especialLiberado=true; toast("Banner especial liberado ⭐");
+                pickModelo(BannerRenderer.MODELOS.length-1);
+            },"Agora não",null);
+            return;
+        }
         if (rewarded==null){ toast("Vídeo ainda carregando. Tente em alguns segundos."); loadAds(); return; }
         RewardedAd ad=rewarded; rewarded=null;
         ad.setFullScreenContentCallback(new FullScreenContentCallback(){
@@ -398,7 +447,7 @@ public class MainActivity extends Activity {
                 JSONObject j=new JSONObject(s.toString());
                 int vc=j.optInt("versionCode",1);
                 String apk=j.optString("apkUrl","");
-                if (vc>1 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
+                if (vc>2 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
                     j.optString("novidades","Nova versão do Norte Banners pronta para baixar."),
                     "Baixar agora",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apk))),
                     "Depois",null));

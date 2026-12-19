@@ -18,15 +18,15 @@ jobs:
         run: |
           printf 'org.gradle.daemon=false\nandroid.useAndroidX=true\n' > gradle.properties
           gradle assembleRelease --no-daemon --console=plain
-          cp app/build/outputs/apk/release/app-release.apk Norte-Banners-v1.0.0.apk
+          cp app/build/outputs/apk/release/app-release.apk Norte-Banners-v1.0.1.apk
       - uses: actions/upload-artifact@v4
-        with: { name: Norte-Banners-v1.0.0, path: Norte-Banners-v1.0.0.apk }
+        with: { name: Norte-Banners-v1.0.1, path: Norte-Banners-v1.0.1.apk }
       - name: Publicar release
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
         with:
-          files: Norte-Banners-v1.0.0.apk
-          name: Norte Banners v1.0.0
+          files: Norte-Banners-v1.0.1.apk
+          name: Norte Banners v1.0.1
           body: |
             Primeira versão para teste no aparelho.
             Banners de filmes e jogos, sinopse editável, compartilhar imagem+texto no WhatsApp, marca d'água do revendedor no plano pago, anúncios na versão grátis.

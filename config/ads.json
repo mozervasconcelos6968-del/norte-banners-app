@@ -1,0 +1,4 @@
+{
+  "adsMode": "house",
+  "nota": "Trocar adsMode para admob quando o AdMob aprovar/vincular a loja. O app lê este arquivo ao abrir, sem precisar de nova versão."
+}

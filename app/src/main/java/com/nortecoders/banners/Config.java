@@ -26,7 +26,16 @@ public final class Config {
     public static final String BACKEND_ANON_KEY = "";
 
     // Atualização automática: JSON {versionCode, versionName, apkUrl, novidades}.
-    public static final String UPDATE_JSON_URL = "";
+    public static final String UPDATE_JSON_URL =
+        "https://raw.githubusercontent.com/mozervasconcelos6968-del/norte-banners-app/main/config/versao.json";
+
+    // Propaganda própria (house ads) enquanto o AdMob não aprovar/vincular
+    // a loja (decisão do dono 18/12/2026: sem Play Store por enquanto).
+    // Troca automática sem nova versão: editar config/ads.json no repositório
+    // mudando "adsMode" de "house" para "admob".
+    public static final String ADS_CONFIG_URL =
+        "https://raw.githubusercontent.com/mozervasconcelos6968-del/norte-banners-app/main/config/ads.json";
+    public static final boolean ADS_HOUSE_DEFAULT = true;
 
     public static final String MARCA_GRATIS = "Norte Banners";
     public static final String WHATSAPP_GRATIS = "";
