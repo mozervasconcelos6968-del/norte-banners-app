@@ -39,6 +39,24 @@
   },
   {
    "categoria": "Chegou essa semana",
+   "titulo": "Um Natal Quase Perfeito",
+   "sinopse": "Chegou hoje, 19 de dezembro, à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
+   "plataforma": "Netflix",
+   "tipo": "filme",
+   "imagem": "",
+   "reserva": "grinch"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Operação Natal",
+   "sinopse": "Chegou hoje, 19 de dezembro, ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
+   "plataforma": "Prime Video",
+   "tipo": "filme",
+   "imagem": "https://i0.wp.com/wp.trecobox.com.br/wp-content/uploads/2026/12/Operacao-Natal-Prime-Video.jpg?resize=1280%2C720&ssl=1",
+   "reserva": "missao-natal"
+  },
+  {
+   "categoria": "Chegou essa semana",
    "titulo": "Orgulho e Preconceito",
    "sinopse": "Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.",
    "plataforma": "Netflix",
@@ -49,7 +67,7 @@
   {
    "categoria": "Chegou essa semana",
    "titulo": "Ray Gunn",
-   "sinopse": "Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.",
+   "sinopse": "Animação de espionagem retrô que estreou em 18 de dezembro na Netflix.",
    "plataforma": "Netflix",
    "tipo": "filme",
    "imagem": "https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp",
@@ -165,8 +183,8 @@
   },
   {
    "categoria": "Jogos do dia",
-   "titulo": "Jogos de hoje — sexta, 18/12",
-   "sinopse": "14h00 — Kasımpaşa x Fenerbahçe • 📺 Disney+ Premium\n14h30 — Frosinone x Lazio • 📺 ESPN e Disney+ Premium\n16h30 — Bayern de Munique x Werder Bremen • 📺 SporTV, Xsports e CazéTV (YouTube)\n16h45 — Lecce x Inter de Milão • 📺 ESPN e Disney+ Premium\n17h00 — West Bromwich x Sheffield United • 📺 ESPN 4 e Disney+ Premium\n23h00 — Vancouver Whitecaps x New England • 📺 Apple TV",
+   "titulo": "Jogos de hoje — sábado, 19/12",
+   "sinopse": "11h30 — Bayer Leverkusen x Eintracht Frankfurt • 📺 SporTV, SportyNet e SportyNet (YouTube)\n12h00 — Manchester City x Hull City • 📺 CazéTV (YouTube) e Disney+\n14h00 — Milan x Como • 📺 CazéTV (YouTube) e Disney+\n14h30 — Liverpool x Tottenham • 📺 ESPN e Disney+\n14h30 — RB Leipzig x Borussia Dortmund • 📺 XSports, SportyNet e Romário TV (YouTube)\n16h45 — Roma x Juventus • 📺 ESPN e Disney+\n17h00 — Barcelona x Real Sociedad • 📺 CazéTV (YouTube)",
    "plataforma": "Futebol",
    "tipo": "jogo",
    "imagem": "",
@@ -209,49 +227,56 @@
    "reserva": "arte-minecraft"
   }
  ],
- "atualizadoEm": "2026-12-18",
+ "atualizadoEm": "2026-12-19",
  "jogos": [
   {
+   "horario": "11h30",
+   "mandante": "Bayer Leverkusen",
+   "visitante": "Eintracht Frankfurt",
+   "campeonato": "Bundesliga",
+   "canal": "SporTV, SportyNet e SportyNet (YouTube)"
+  },
+  {
+   "horario": "12h00",
+   "mandante": "Manchester City",
+   "visitante": "Hull City",
+   "campeonato": "Premier League",
+   "canal": "CazéTV (YouTube) e Disney+"
+  },
+  {
    "horario": "14h00",
-   "mandante": "Kasımpaşa",
-   "visitante": "Fenerbahçe",
-   "campeonato": "Campeonato Turco",
-   "canal": "Disney+ Premium"
+   "mandante": "Milan",
+   "visitante": "Como",
+   "campeonato": "Serie A",
+   "canal": "CazéTV (YouTube) e Disney+"
   },
   {
    "horario": "14h30",
-   "mandante": "Frosinone",
-   "visitante": "Lazio",
-   "campeonato": "Serie A",
-   "canal": "ESPN e Disney+ Premium"
+   "mandante": "Liverpool",
+   "visitante": "Tottenham",
+   "campeonato": "Premier League",
+   "canal": "ESPN e Disney+"
   },
   {
-   "horario": "16h30",
-   "mandante": "Bayern de Munique",
-   "visitante": "Werder Bremen",
+   "horario": "14h30",
+   "mandante": "RB Leipzig",
+   "visitante": "Borussia Dortmund",
    "campeonato": "Bundesliga",
-   "canal": "SporTV, Xsports e CazéTV (YouTube)"
+   "canal": "XSports, SportyNet e Romário TV (YouTube)"
   },
   {
    "horario": "16h45",
-   "mandante": "Lecce",
-   "visitante": "Inter de Milão",
+   "mandante": "Roma",
+   "visitante": "Juventus",
    "campeonato": "Serie A",
-   "canal": "ESPN e Disney+ Premium"
+   "canal": "ESPN e Disney+"
   },
   {
    "horario": "17h00",
-   "mandante": "West Bromwich",
-   "visitante": "Sheffield United",
-   "campeonato": "Championship",
-   "canal": "ESPN 4 e Disney+ Premium"
-  },
-  {
-   "horario": "23h00",
-   "mandante": "Vancouver Whitecaps",
-   "visitante": "New England",
-   "campeonato": "Final MLS",
-   "canal": "Apple TV"
+   "mandante": "Barcelona",
+   "visitante": "Real Sociedad",
+   "campeonato": "La Liga",
+   "canal": "CazéTV (YouTube)"
   }
  ]
 }
