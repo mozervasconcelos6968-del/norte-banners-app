@@ -35,7 +35,7 @@ public class MainActivity extends Activity {
     long lastInterstitial = 0; boolean especialLiberado = false;
     boolean houseAds = Config.ADS_HOUSE_DEFAULT; int houseIdx = 0;
     static final String[][] HOUSE = {
-        {"⭐ Tire os anúncios","Assine o Norte Banners por R$ 9,90/mês: sua marca d'água com seu nome e WhatsApp, todos os banners e zero anúncio.","planos"},
+        {"⭐ Tire os anúncios","Assine o Norte Banners por R$ 9,90/mês ou R$ 49,90/ano: sua marca d'água, todos os banners e zero anúncio. No anual, você ainda ganha 3 meses de Norte Gestor grátis — resgate pelo WhatsApp 93 99208-4808.","planos"},
         {"Norte Gestor","Organize suas cobranças e clientes num aplicativo só, com lembrete automático no WhatsApp. Chame e peça uma demonstração!","whats"},
         {"Norte Painel","Gerencie seus clientes e aplicativos num painel simples e profissional. Chame no WhatsApp e saiba mais!","whats"}};
     final Handler handler = new Handler(Looper.getMainLooper());
@@ -329,18 +329,23 @@ public class MainActivity extends Activity {
             .putString("marcaWhats",edWhats.getText().toString()).apply();
         return f;
     }
-    void shareWhats(){
+    void shareWhats(){ shareBitmap(currentBitmap(),legenda()); }
+    void shareBitmap(Bitmap bmp,String texto){
         try{
-            Uri uri=FileProvider.getUriForFile(this,"com.nortecoders.banners.fileprovider",saveCachePng());
+            File dir=new File(getCacheDir(),"banners"); dir.mkdirs();
+            File f=new File(dir,"banner-"+System.currentTimeMillis()+".png");
+            try(FileOutputStream o=new FileOutputStream(f)){ bmp.compress(Bitmap.CompressFormat.PNG,100,o); }
+            Uri uri=FileProvider.getUriForFile(this,"com.nortecoders.banners.fileprovider",f);
             Intent i=new Intent(Intent.ACTION_SEND);
             i.setType("image/png"); i.putExtra(Intent.EXTRA_STREAM,uri);
-            i.putExtra(Intent.EXTRA_TEXT,legenda());
+            i.putExtra(Intent.EXTRA_TEXT,texto);
             i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
             try{ i.setPackage("com.whatsapp"); startActivity(i); }
             catch(Exception e){ i.setPackage(null); startActivity(Intent.createChooser(i,"Enviar banner")); }
         }catch(Exception e){ toast("Não consegui preparar a imagem. Tente de novo."); }
     }
-    void downloadPng(){
+    void downloadPng(){ downloadBitmap(currentBitmap()); }
+    void downloadBitmap(Bitmap bmp){
         try{
             ContentValues v=new ContentValues();
             v.put(MediaStore.Images.Media.DISPLAY_NAME,"norte-banner-"+System.currentTimeMillis()+".png");
@@ -348,14 +353,15 @@ public class MainActivity extends Activity {
             v.put(MediaStore.Images.Media.RELATIVE_PATH,"Pictures/NorteBanners");
             Uri uri=getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,v);
             try(OutputStream o=getContentResolver().openOutputStream(uri)){
-                currentBitmap().compress(Bitmap.CompressFormat.PNG,100,o);
+                bmp.compress(Bitmap.CompressFormat.PNG,100,o);
             }
             toast("Imagem salva na galeria, pasta NorteBanners ✔");
         }catch(Exception e){ toast("Não consegui salvar a imagem. Tente de novo."); }
     }
-    void copyLegenda(){
+    void copyLegenda(){ copyText(legenda()); }
+    void copyText(String texto){
         ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
-        cm.setPrimaryClip(ClipData.newPlainText("legenda",legenda()));
+        cm.setPrimaryClip(ClipData.newPlainText("legenda",texto));
         toast("Legenda copiada ✔");
     }
 
@@ -511,16 +517,89 @@ public class MainActivity extends Activity {
             chips.addView(chip);
         }
         hs.addView(chips); catalogBox.addView(hs);
-        // itens
+        // Banners AUTOMÁTICOS prontos: foto real + nome + sinopse já montados,
+        // com botões diretos. Editar é opcional (tocar na imagem abre no editor).
         for(int i=0;i<catalogo.length();i++){
             JSONObject it=catalogo.optJSONObject(i); if(it==null) continue;
             if(!"Todos".equals(catalogFiltro) && !catalogFiltro.equals(it.optString("categoria"))) continue;
-            String titulo=it.optString("titulo"), plat=it.optString("plataforma");
-            Button b=btn("🎬 "+titulo+(plat.isEmpty()?"":"  •  "+plat),0xFF241A52,TXT);
-            b.setTextSize(13); b.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL);
-            b.setOnClickListener(v->aplicarCatalogo(it));
-            catalogBox.addView(b);
+            LinearLayout card=new LinearLayout(this); card.setOrientation(LinearLayout.VERTICAL);
+            card.setBackground(round(0xFF241A52,18,0xFF342A6B));
+            card.setPadding(dp(10),dp(10),dp(10),dp(10));
+            LinearLayout.LayoutParams clp=new LinearLayout.LayoutParams(-1,-2);
+            clp.setMargins(0,dp(6),0,dp(6)); card.setLayoutParams(clp);
+            ImageView img=new ImageView(this); img.setAdjustViewBounds(true);
+            img.setScaleType(ImageView.ScaleType.FIT_CENTER);
+            img.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(430)));
+            img.setImageBitmap(previewDoItem(it));
+            img.setOnClickListener(v->aplicarCatalogo(it));
+            card.addView(img);
+            TextView nome=label(it.optString("titulo")+"  •  "+it.optString("plataforma"),14,TXT,true);
+            card.addView(nome);
+            TextView sin=label(it.optString("sinopse"),12,MUT,false);
+            card.addView(sin);
+            LinearLayout botoes=new LinearLayout(this); botoes.setOrientation(LinearLayout.HORIZONTAL);
+            Button bWhats=btn("📲 WhatsApp",0xFF25D366,0xFF06281A);
+            Button bBaixar=btn("⬇ Baixar",ACCENT,0xFF062A33);
+            Button bCopiar=btn("📋 Texto",CARD,TXT);
+            for(Button b:new Button[]{bWhats,bBaixar,bCopiar}){
+                b.setTextSize(12);
+                LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(0,-2,1f);
+                blp.setMargins(dp(3),dp(6),dp(3),dp(2)); b.setLayoutParams(blp);
+                botoes.addView(b);
+            }
+            bWhats.setOnClickListener(v->withInterstitial(()->shareBitmap(bitmapDoItem(it),legendaDoItem(it))));
+            bBaixar.setOnClickListener(v->withInterstitial(()->downloadBitmap(bitmapDoItem(it))));
+            bCopiar.setOnClickListener(v->copyText(legendaDoItem(it)));
+            card.addView(botoes);
+            catalogBox.addView(card);
         }
+    }
+    BannerRenderer.Modelo modeloDoItem(JSONObject it){
+        String tipo=it.optString("tipo","filme");
+        String id=tipo.equals("serie")?"serielanc":tipo.equals("jogo")?"jogosdia":"filmelanc";
+        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) return m;
+        return modelo;
+    }
+    Bitmap arteDoItem(JSONObject it){
+        String url=it.optString("imagem");
+        if(!url.isEmpty()){
+            File cache=new File(new File(getFilesDir(),"cartazes"),Math.abs(url.hashCode())+".jpg");
+            if(cache.exists()){
+                Bitmap b=BitmapFactory.decodeFile(cache.getAbsolutePath());
+                if(b!=null) return b;
+            }
+        }
+        String reserva=it.optString("reserva");
+        return loadCartaz(reserva.isEmpty()?modeloDoItem(it).cartaz:reserva);
+    }
+    Bitmap bitmapDoItem(JSONObject it){
+        String plat=it.optString("plataforma");
+        String sub=plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat;
+        return BannerRenderer.render(modeloDoItem(it),BannerRenderer.Formato.STATUS,
+            it.optString("titulo"),sub,it.optString("sinopse"),"",false,
+            marcaNome(),marcaWhats(),marca,
+            premium()?logoBmp:null,premium()?fundoBmp:null,arteDoItem(it));
+    }
+    final java.util.Map<String,Bitmap> previewCache=new java.util.HashMap<>();
+    Bitmap previewDoItem(JSONObject it){
+        String chave=it.optString("titulo")+"|"+premium();
+        Bitmap b=previewCache.get(chave);
+        if(b==null){
+            Bitmap full=bitmapDoItem(it);
+            b=Bitmap.createScaledBitmap(full,360,640,true);
+            if(full!=b) full.recycle();
+            previewCache.put(chave,b);
+        }
+        return b;
+    }
+    String legendaDoItem(JSONObject it){
+        StringBuilder s=new StringBuilder();
+        s.append("🎬 *").append(it.optString("titulo")).append("*\n");
+        if(!it.optString("plataforma").isEmpty()) s.append(it.optString("categoria")).append(" • ").append(it.optString("plataforma")).append("\n");
+        if(!it.optString("sinopse").isEmpty()) s.append("\n*Sinopse:* ").append(it.optString("sinopse")).append("\n");
+        s.append("\n").append(marcaNome());
+        if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
+        return s.toString();
     }
     void aplicarCatalogo(JSONObject it){
         String tipo=it.optString("tipo","filme");
@@ -554,7 +633,7 @@ public class MainActivity extends Activity {
     void showPlanos(){
         String msg="Sem anúncios, sua marca d'água com seu nome e WhatsApp, sinopse e todos os banners liberados.\n\n"
             +"• Mensal: R$ "+fmt(Config.PRECO_MENSAL)+"\n"
-            +"• Anual: R$ "+fmt(Config.PRECO_ANUAL)+"\n\n"
+            +"• Anual: R$ "+fmt(Config.PRECO_ANUAL)+" 🎁 + 3 meses de Norte Gestor GRÁTIS (resgate pelo WhatsApp 93 99208-4808)\n\n"
             +"Pagou no Pix, ativou sozinho. Venceu e não pagou, volta para o grátis sozinho.";
         dialog("⭐ Plano Norte Banners",msg,
             "Mensal R$ "+fmt(Config.PRECO_MENSAL),()->assinar("mensal"),
