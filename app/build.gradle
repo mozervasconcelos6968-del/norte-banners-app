@@ -1,0 +1,20 @@
+plugins { id "com.android.application" }
+android {
+    namespace "com.nortecoders.banners"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.nortecoders.banners"
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName "1.0.0"
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.debug } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies {
+    implementation "androidx.core:core:1.13.1"
+    // Google AdMob. Mediação Meta Audience Network + AppLovin entra depois
+    // pelos adaptadores oficiais, sem mudar as telas (ver AdsManager).
+    implementation "com.google.android.gms:play-services-ads:23.6.0"
+}

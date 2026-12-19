@@ -1,0 +1,35 @@
+# Norte Banners v1.0.0 — para teste no aparelho
+
+Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV).
+
+## O que entrou
+- 6 banners: filme mais assistido, dia de jogo, maratona de séries, família/kids, promoção e lançamento especial (⭐).
+- Textos editáveis: título, subtítulo, sinopse (vai no texto do WhatsApp e, se marcar, também escrita no banner) e preço.
+- Formatos Status (1080x1920), Feed (1080x1350) e Quadrado (1080x1080), PNG em alta resolução.
+- Compartilhar imagem + texto juntos no WhatsApp (grupo/status), baixar PNG para a galeria e copiar legenda com sinopse.
+- Marca d'água: rodapé, diagonal, canto ou rodapé+diagonal.
+- **Grátis:** anúncio fixo embaixo, tela cheia ao abrir/compartilhar/baixar (limite de 1 por minuto, política do AdMob), vídeo premiado libera o banner especial, marca fixa "Norte Banners".
+- **Pago mensal/anual:** sem anúncios, marca com nome e WhatsApp do revendedor, todos os banners.
+- Janelas no estilo do aplicativo, mensagens em português simples.
+- Atualização automática preparada (Config.UPDATE_JSON_URL), falta hospedar o JSON.
+
+## Anúncios (AdMob)
+- Conta criada em 18/12/2026 na conta Google principal do dono. App "Banners Filmes e Jogos".
+- IDs reais em `Config.java` (único lugar): aplicativo, banner inferior e intersticial.
+- Unidade de vídeo premiado ainda NÃO criada no painel: código usa ID de teste oficial até criar e trocar em Config.java.
+- AdMob marcou "Requer revisão": anúncios reais só veiculam após vincular o app à app store e aprovação; conta em verificação (~24h).
+- Mediação Meta Audience Network + AppLovin: estrutura pronta (adaptadores entram no build.gradle e configuração no painel AdMob), ainda não ligada.
+- Política de privacidade pronta em `site/politica-privacidade.html`, para publicar em nortecoders.com.br (ainda NÃO publicada).
+
+## Pagamento automático (preparado, não ligado)
+- Backend em `backend/`: migração Supabase `banners_assinaturas` + Edge Function `banners-pagamento` (Pix Asaas, webhook ativa sozinho, venceu volta pro grátis).
+- Ainda não publicado: falta aplicar migração + publicar função num projeto Supabase existente, cadastrar secrets (ASAAS_API_KEY, ASAAS_ENV, ASAAS_WEBHOOK_TOKEN), configurar webhook no Asaas e preencher BACKEND_URL/BACKEND_ANON_KEY em Config.java.
+- Enquanto isso, o app está em modo teste: "Simular pagamento (teste)" ativa o plano no aparelho para testar o fluxo. Ninguém é cobrado.
+- Preços configuráveis em Config.java: mensal R$ 9,90; anual R$ 79,90 (anual ainda a confirmar pelo dono).
+
+## Teste do dono no celular
+1. Instalar o APK e abrir: conferir se aparece anúncio (pode não veicular até o AdMob aprovar).
+2. Escolher um banner, editar título/sinopse e tocar em compartilhar: deve abrir o WhatsApp com imagem + texto.
+3. Baixar PNG e conferir na galeria (pasta NorteBanners) para postar no status.
+4. Tocar no banner especial ⭐ e testar o vídeo premiado (ID de teste).
+5. Assinar → simular pagamento (teste): anúncios somem e a marca d'água passa a ser a sua.

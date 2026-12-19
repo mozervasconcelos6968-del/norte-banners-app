@@ -1,0 +1,435 @@
+package com.nortecoders.banners;
+
+import android.app.*;
+import android.content.*;
+import android.graphics.*;
+import android.net.Uri;
+import android.os.*;
+import android.provider.MediaStore;
+import android.view.*;
+import android.widget.*;
+import androidx.core.content.FileProvider;
+import com.google.android.gms.ads.*;
+import com.google.android.gms.ads.interstitial.*;
+import com.google.android.gms.ads.rewarded.*;
+import org.json.JSONObject;
+import java.io.*;
+import java.net.*;
+import java.util.*;
+
+public class MainActivity extends Activity {
+    static final int BG=0xFF0B0820, CARD=0xFF1B1440, ACCENT=0xFF00E5FF, GOLD=0xFFFFD54F, TXT=0xFFF5F3FF, MUT=0xFFB8B2D9;
+    SharedPreferences prefs;
+    BannerRenderer.Modelo modelo = BannerRenderer.MODELOS[0];
+    BannerRenderer.Formato formato = BannerRenderer.Formato.STATUS;
+    BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
+    ImageView preview; TextView planoTxt; LinearLayout adBox;
+    EditText edTitulo, edSub, edSinopse, edPreco, edNome, edWhats;
+    CheckBox cbSinopseBanner;
+    InterstitialAd interstitial; RewardedAd rewarded;
+    long lastInterstitial = 0; boolean especialLiberado = false;
+    final Handler handler = new Handler(Looper.getMainLooper());
+
+    boolean premium(){ return prefs.getLong("premiumUntil",0) > System.currentTimeMillis(); }
+    String deviceId(){
+        String id = prefs.getString("deviceId",null);
+        if (id==null){ id = UUID.randomUUID().toString(); prefs.edit().putString("deviceId",id).apply(); }
+        return id;
+    }
+
+    @Override protected void onCreate(Bundle b){
+        super.onCreate(b);
+        prefs = getSharedPreferences("banners", MODE_PRIVATE);
+        deviceId();
+        MobileAds.initialize(this, s -> {});
+        buildUi();
+        refresh();
+        if (!premium()){ loadAds(); handler.postDelayed(() -> showInterstitial(null), 2500); }
+        checkUpdate();
+        checkPremiumBackend();
+    }
+
+    // ---------- interface ----------
+    int dp(int v){ return (int)(v*getResources().getDisplayMetrics().density); }
+    TextView label(String t,int size,int color,boolean bold){
+        TextView v=new TextView(this); v.setText(t); v.setTextSize(size); v.setTextColor(color);
+        if(bold) v.setTypeface(Typeface.DEFAULT,Typeface.BOLD); return v;
+    }
+    EditText field(String hint,String value){
+        EditText e=new EditText(this); e.setHint(hint); e.setText(value);
+        e.setTextColor(TXT); e.setHintTextColor(MUT); e.setTextSize(15);
+        e.setBackground(round(CARD,14,0xFF342A6B)); e.setPadding(dp(14),dp(12),dp(14),dp(12));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(6),0,dp(6));
+        e.setLayoutParams(lp);
+        e.addTextChangedListener(new android.text.TextWatcher(){
+            public void beforeTextChanged(CharSequence s,int a,int c,int d){}
+            public void onTextChanged(CharSequence s,int a,int c,int d){ refreshPreview(); }
+            public void afterTextChanged(android.text.Editable s){}
+        });
+        return e;
+    }
+    android.graphics.drawable.GradientDrawable round(int color,int radius,int stroke){
+        android.graphics.drawable.GradientDrawable g=new android.graphics.drawable.GradientDrawable();
+        g.setColor(color); g.setCornerRadius(dp(radius));
+        if(stroke!=0) g.setStroke(dp(1),stroke);
+        return g;
+    }
+    Button btn(String t,int bg,int fg){
+        Button v=new Button(this); v.setText(t); v.setTextColor(fg); v.setTextSize(15);
+        v.setTypeface(Typeface.DEFAULT,Typeface.BOLD); v.setAllCaps(false);
+        v.setBackground(round(bg,16,0)); v.setPadding(dp(10),dp(13),dp(10),dp(13));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(6),0,dp(6));
+        v.setLayoutParams(lp); return v;
+    }
+    LinearLayout rowBtns(String[] names, java.util.function.IntConsumer onPick){
+        LinearLayout row=new LinearLayout(this); row.setOrientation(LinearLayout.HORIZONTAL);
+        for(int i=0;i<names.length;i++){
+            final int idx=i;
+            Button bt=btn(names[i],CARD,TXT);
+            LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1f); lp.setMargins(dp(3),dp(6),dp(3),dp(6));
+            bt.setLayoutParams(lp); bt.setTextSize(13);
+            bt.setOnClickListener(v->onPick.accept(idx));
+            row.addView(bt);
+        }
+        return row;
+    }
+
+    void buildUi(){
+        ScrollView scroll=new ScrollView(this); scroll.setBackgroundColor(BG);
+        LinearLayout root=new LinearLayout(this); root.setOrientation(LinearLayout.VERTICAL);
+        root.setPadding(dp(18),dp(20),dp(18),dp(24));
+        scroll.addView(root);
+
+        root.addView(label("Norte Banners",28,TXT,true));
+        root.addView(label("Banners de filmes e jogos para divulgar no WhatsApp",14,MUT,false));
+        planoTxt=label("",14,GOLD,true);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(10),0,dp(4));
+        planoTxt.setLayoutParams(lp); root.addView(planoTxt);
+        Button bPlano=btn("⭐ Assinar e tirar os anúncios",GOLD,0xFF111827);
+        bPlano.setOnClickListener(v->showPlanos()); root.addView(bPlano);
+
+        root.addView(label("1. Escolha o banner",17,TXT,true));
+        String[] nomes=new String[BannerRenderer.MODELOS.length];
+        for(int i=0;i<nomes.length;i++) nomes[i]=BannerRenderer.MODELOS[i].nome+(BannerRenderer.MODELOS[i].especial?" ⭐":"");
+        // grade 2 por linha
+        for(int i=0;i<nomes.length;i+=2){
+            int n=Math.min(2,nomes.length-i); String[] par=Arrays.copyOfRange(nomes,i,i+n);
+            final int base=i;
+            root.addView(rowBtns(par,idx->pickModelo(base+idx)));
+        }
+
+        preview=new ImageView(this); preview.setAdjustViewBounds(true);
+        preview.setBackground(round(CARD,18,0xFF342A6B));
+        LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(430)); pp.setMargins(0,dp(10),0,dp(10));
+        preview.setLayoutParams(pp); preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        root.addView(preview);
+
+        root.addView(label("Formato",15,TXT,true));
+        root.addView(rowBtns(new String[]{"Status","Feed","Quadrado"},i->{formato=BannerRenderer.Formato.values()[i];refreshPreview();}));
+
+        root.addView(label("2. Edite os textos",17,TXT,true));
+        edTitulo=field("Título",modelo.titulo); root.addView(edTitulo);
+        edSub=field("Subtítulo",modelo.subtitulo); root.addView(edSub);
+        edSinopse=field("Sinopse (vai no texto do WhatsApp)",modelo.sinopse);
+        edSinopse.setMinLines(2); root.addView(edSinopse);
+        cbSinopseBanner=new CheckBox(this);
+        cbSinopseBanner.setText("Mostrar a sinopse também escrita no banner");
+        cbSinopseBanner.setTextColor(TXT);
+        cbSinopseBanner.setOnCheckedChangeListener((v,c)->refreshPreview());
+        root.addView(cbSinopseBanner);
+        edPreco=field("Preço (opcional)",modelo.preco); root.addView(edPreco);
+
+        root.addView(label("3. Sua marca d'água",17,TXT,true));
+        edNome=field("Seu nome ou nome da sua loja",prefs.getString("marcaNome",""));
+        edWhats=field("Seu WhatsApp",prefs.getString("marcaWhats",""));
+        root.addView(edNome); root.addView(edWhats);
+        root.addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
+            i->{marca=BannerRenderer.Marca.values()[i];refreshPreview();}));
+
+        root.addView(label("4. Enviar",17,TXT,true));
+        Button bShare=btn("📲 Compartilhar imagem + texto no WhatsApp",0xFF25D366,0xFF06281A);
+        bShare.setOnClickListener(v->withInterstitial(this::shareWhats)); root.addView(bShare);
+        Button bDown=btn("⬇ Baixar imagem PNG (para status)",ACCENT,0xFF062A33);
+        bDown.setOnClickListener(v->withInterstitial(this::downloadPng)); root.addView(bDown);
+        Button bCopy=btn("📋 Copiar legenda com sinopse",CARD,TXT);
+        bCopy.setOnClickListener(v->copyLegenda()); root.addView(bCopy);
+
+        adBox=new LinearLayout(this); adBox.setGravity(Gravity.CENTER);
+        root.addView(adBox);
+        setContentView(scroll);
+    }
+
+    void pickModelo(int i){
+        BannerRenderer.Modelo m=BannerRenderer.MODELOS[i];
+        if (m.especial && !premium() && !especialLiberado){
+            dialog("Banner especial ⭐",
+                "Este banner é especial. Assista a um vídeo curto para liberar, ou assine o plano e libere tudo sem anúncios.",
+                "Assistir vídeo", this::showRewarded, "Ver planos", this::showPlanos);
+            return;
+        }
+        modelo=m;
+        edTitulo.setText(m.titulo); edSub.setText(m.subtitulo);
+        edSinopse.setText(m.sinopse); edPreco.setText(m.preco);
+        refreshPreview();
+    }
+
+    String marcaNome(){ return premium()? edNome.getText().toString().trim() : Config.MARCA_GRATIS; }
+    String marcaWhats(){ return premium()? edWhats.getText().toString().trim() : Config.WHATSAPP_GRATIS; }
+
+    Bitmap currentBitmap(){
+        return BannerRenderer.render(modelo,formato,
+            edTitulo.getText().toString(),edSub.getText().toString(),
+            edSinopse.getText().toString(),edPreco.getText().toString(),
+            cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca);
+    }
+    void refreshPreview(){ if(preview!=null) preview.setImageBitmap(currentBitmap()); }
+    void refresh(){
+        boolean p=premium();
+        if(p){
+            java.text.SimpleDateFormat df=new java.text.SimpleDateFormat("dd/MM/yyyy",new Locale("pt","BR"));
+            planoTxt.setText("⭐ Plano ativo até "+df.format(new Date(prefs.getLong("premiumUntil",0)))+" — sem anúncios, marca sua");
+        } else planoTxt.setText("Versão grátis com anúncios • marca "+Config.MARCA_GRATIS);
+        edNome.setEnabled(p); edWhats.setEnabled(p);
+        if(!p){ edNome.setHint("Sua marca (só no plano pago)"); }
+        adBox.removeAllViews();
+        if(!p){
+            AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
+            ad.setAdUnitId(Config.ADMOB_BANNER_ID);
+            ad.loadAd(new AdRequest.Builder().build()); adBox.addView(ad);
+        }
+        refreshPreview();
+    }
+
+    String legenda(){
+        StringBuilder s=new StringBuilder();
+        s.append("🎬 *").append(edTitulo.getText().toString().trim()).append("*\n");
+        if(!edSub.getText().toString().trim().isEmpty()) s.append(edSub.getText().toString().trim()).append("\n");
+        if(!edSinopse.getText().toString().trim().isEmpty())
+            s.append("\n*Sinopse:* ").append(edSinopse.getText().toString().trim()).append("\n");
+        if(!edPreco.getText().toString().trim().isEmpty())
+            s.append("\n💰 ").append(edPreco.getText().toString().trim()).append("\n");
+        s.append("\n").append(marcaNome());
+        if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
+        return s.toString();
+    }
+    File saveCachePng() throws Exception {
+        File dir=new File(getCacheDir(),"banners"); dir.mkdirs();
+        File f=new File(dir,"banner-"+System.currentTimeMillis()+".png");
+        try(FileOutputStream o=new FileOutputStream(f)){ currentBitmap().compress(Bitmap.CompressFormat.PNG,100,o); }
+        prefs.edit().putString("marcaNome",edNome.getText().toString())
+            .putString("marcaWhats",edWhats.getText().toString()).apply();
+        return f;
+    }
+    void shareWhats(){
+        try{
+            Uri uri=FileProvider.getUriForFile(this,"com.nortecoders.banners.fileprovider",saveCachePng());
+            Intent i=new Intent(Intent.ACTION_SEND);
+            i.setType("image/png"); i.putExtra(Intent.EXTRA_STREAM,uri);
+            i.putExtra(Intent.EXTRA_TEXT,legenda());
+            i.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            try{ i.setPackage("com.whatsapp"); startActivity(i); }
+            catch(Exception e){ i.setPackage(null); startActivity(Intent.createChooser(i,"Enviar banner")); }
+        }catch(Exception e){ toast("Não consegui preparar a imagem. Tente de novo."); }
+    }
+    void downloadPng(){
+        try{
+            ContentValues v=new ContentValues();
+            v.put(MediaStore.Images.Media.DISPLAY_NAME,"norte-banner-"+System.currentTimeMillis()+".png");
+            v.put(MediaStore.Images.Media.MIME_TYPE,"image/png");
+            v.put(MediaStore.Images.Media.RELATIVE_PATH,"Pictures/NorteBanners");
+            Uri uri=getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI,v);
+            try(OutputStream o=getContentResolver().openOutputStream(uri)){
+                currentBitmap().compress(Bitmap.CompressFormat.PNG,100,o);
+            }
+            toast("Imagem salva na galeria, pasta NorteBanners ✔");
+        }catch(Exception e){ toast("Não consegui salvar a imagem. Tente de novo."); }
+    }
+    void copyLegenda(){
+        ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+        cm.setPrimaryClip(ClipData.newPlainText("legenda",legenda()));
+        toast("Legenda copiada ✔");
+    }
+
+    // ---------- anúncios (grátis) ----------
+    // Mediação Meta Audience Network + AppLovin: adicionar os adaptadores
+    // oficiais no build.gradle e configurar no painel AdMob; as telas não mudam.
+    void loadAds(){
+        InterstitialAd.load(this,Config.ADMOB_INTERSTITIAL_ID,new AdRequest.Builder().build(),
+            new InterstitialAdLoadCallback(){
+                public void onAdLoaded(InterstitialAd ad){ interstitial=ad; }
+                public void onAdFailedToLoad(LoadAdError e){ interstitial=null; }
+            });
+        RewardedAd.load(this,Config.ADMOB_REWARDED_ID,new AdRequest.Builder().build(),
+            new RewardedAdLoadCallback(){
+                public void onAdLoaded(RewardedAd ad){ rewarded=ad; }
+                public void onAdFailedToLoad(LoadAdError e){ rewarded=null; }
+            });
+    }
+    void withInterstitial(Runnable next){
+        if (premium() || interstitial==null){ next.run(); return; }
+        long now=System.currentTimeMillis();
+        if (now-lastInterstitial < Config.INTERSTITIAL_MIN_INTERVAL_MS){ next.run(); return; }
+        showInterstitial(next);
+    }
+    void showInterstitial(Runnable next){
+        if (premium() || interstitial==null){ if(next!=null) next.run(); return; }
+        InterstitialAd ad=interstitial; interstitial=null; lastInterstitial=System.currentTimeMillis();
+        ad.setFullScreenContentCallback(new FullScreenContentCallback(){
+            public void onAdDismissedFullScreenContent(){ loadAds(); if(next!=null) next.run(); }
+            public void onAdFailedToShowFullScreenContent(AdError e){ loadAds(); if(next!=null) next.run(); }
+        });
+        ad.show(this);
+    }
+    void showRewarded(){
+        if (rewarded==null){ toast("Vídeo ainda carregando. Tente em alguns segundos."); loadAds(); return; }
+        RewardedAd ad=rewarded; rewarded=null;
+        ad.setFullScreenContentCallback(new FullScreenContentCallback(){
+            public void onAdDismissedFullScreenContent(){ loadAds(); }
+        });
+        ad.show(this,item->{
+            especialLiberado=true;
+            toast("Banner especial liberado ⭐");
+            pickModelo(BannerRenderer.MODELOS.length-1);
+        });
+    }
+
+    // ---------- planos / ativação automática ----------
+    void showPlanos(){
+        String msg="Sem anúncios, sua marca d'água com seu nome e WhatsApp, sinopse e todos os banners liberados.\n\n"
+            +"• Mensal: R$ "+fmt(Config.PRECO_MENSAL)+"\n"
+            +"• Anual: R$ "+fmt(Config.PRECO_ANUAL)+"\n\n"
+            +"Pagou no Pix, ativou sozinho. Venceu e não pagou, volta para o grátis sozinho.";
+        dialog("⭐ Plano Norte Banners",msg,
+            "Mensal R$ "+fmt(Config.PRECO_MENSAL),()->assinar("mensal"),
+            "Anual R$ "+fmt(Config.PRECO_ANUAL),()->assinar("anual"));
+    }
+    String fmt(double v){ return String.format(new Locale("pt","BR"),"%.2f",v); }
+
+    void assinar(String plano){
+        if (Config.BACKEND_URL.isEmpty()){
+            // Modo teste: backend ainda não publicado. Simula a confirmação
+            // do Pix para o dono testar o fluxo completo no aparelho.
+            dialog("Modo teste",
+                "O pagamento automático ainda está em preparação. Toque em simular para testar como fica o plano ativo.",
+                "Simular pagamento (teste)",()->ativar(plano.equals("anual")?365:30),
+                "Voltar",null);
+            return;
+        }
+        toast("Gerando Pix...");
+        new Thread(()->{
+            try{
+                JSONObject r=postBackend(new JSONObject()
+                    .put("action","create_pix").put("plano",plano).put("device_id",deviceId()));
+                String copiaCola=r.optString("pix_copia_cola","");
+                String paymentId=r.optString("payment_id","");
+                handler.post(()->{
+                    ClipboardManager cm=(ClipboardManager)getSystemService(CLIPBOARD_SERVICE);
+                    cm.setPrimaryClip(ClipData.newPlainText("pix",copiaCola));
+                    dialog("Pix gerado ✔",
+                        "O código Pix foi copiado. Pague no seu banco e volte aqui: a ativação é automática.",
+                        "Já paguei",()->checkPayment(paymentId),"Fechar",null);
+                });
+            }catch(Exception e){
+                handler.post(()->toast("Não consegui gerar o Pix agora. Tente de novo em instantes."));
+            }
+        }).start();
+    }
+    void checkPayment(String paymentId){
+        new Thread(()->{
+            try{
+                JSONObject r=postBackend(new JSONObject()
+                    .put("action","check").put("payment_id",paymentId).put("device_id",deviceId()));
+                handler.post(()->applyPremiumUntil(r.optLong("premium_until",0)));
+            }catch(Exception e){
+                handler.post(()->toast("Ainda não confirmei o pagamento. Aguarde um minuto e tente de novo."));
+            }
+        }).start();
+    }
+    void checkPremiumBackend(){
+        if (Config.BACKEND_URL.isEmpty()) return;
+        new Thread(()->{
+            try{
+                JSONObject r=postBackend(new JSONObject()
+                    .put("action","status").put("device_id",deviceId()));
+                handler.post(()->applyPremiumUntil(r.optLong("premium_until",0)));
+            }catch(Exception ignored){}
+        }).start();
+    }
+    void applyPremiumUntil(long untilMs){
+        if (untilMs>System.currentTimeMillis()){
+            prefs.edit().putLong("premiumUntil",untilMs).apply();
+            toast("Plano ativado ⭐ Obrigado!"); refresh();
+        } else if (premium()){
+            // venceu e não pagou: volta pro grátis sozinho
+            prefs.edit().putLong("premiumUntil",0).apply(); refresh(); loadAds();
+        } else toast("Pagamento ainda não confirmado.");
+    }
+    void ativar(int dias){
+        long base=Math.max(System.currentTimeMillis(),prefs.getLong("premiumUntil",0));
+        prefs.edit().putLong("premiumUntil",base+dias*86400000L).apply();
+        toast("Plano ativado ⭐"); refresh();
+    }
+    JSONObject postBackend(JSONObject body) throws Exception {
+        HttpURLConnection c=(HttpURLConnection)new URL(Config.BACKEND_URL).openConnection();
+        c.setRequestMethod("POST"); c.setDoOutput(true);
+        c.setRequestProperty("Content-Type","application/json");
+        if(!Config.BACKEND_ANON_KEY.isEmpty()){
+            c.setRequestProperty("apikey",Config.BACKEND_ANON_KEY);
+            c.setRequestProperty("Authorization","Bearer "+Config.BACKEND_ANON_KEY);
+        }
+        try(OutputStream o=c.getOutputStream()){ o.write(body.toString().getBytes("UTF-8")); }
+        StringBuilder s=new StringBuilder();
+        try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
+            String l; while((l=r.readLine())!=null) s.append(l);
+        }
+        return new JSONObject(s.toString());
+    }
+
+    // ---------- atualização automática ----------
+    void checkUpdate(){
+        if (Config.UPDATE_JSON_URL.isEmpty()) return;
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(Config.UPDATE_JSON_URL).openConnection();
+                StringBuilder s=new StringBuilder();
+                try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
+                    String l; while((l=r.readLine())!=null) s.append(l);
+                }
+                JSONObject j=new JSONObject(s.toString());
+                int vc=j.optInt("versionCode",1);
+                String apk=j.optString("apkUrl","");
+                if (vc>1 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
+                    j.optString("novidades","Nova versão do Norte Banners pronta para baixar."),
+                    "Baixar agora",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apk))),
+                    "Depois",null));
+            }catch(Exception ignored){}
+        }).start();
+    }
+
+    // ---------- janelas no estilo do aplicativo ----------
+    void dialog(String titulo,String msg,String b1,Runnable a1,String b2,Runnable a2){
+        Dialog d=new Dialog(this);
+        LinearLayout box=new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
+        box.setPadding(dp(22),dp(20),dp(22),dp(16));
+        box.setBackground(round(CARD,22,0xFF4C3D99));
+        box.addView(label(titulo,20,TXT,true));
+        TextView m=label(msg,15,MUT,false);
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(-1,-2); lp.setMargins(0,dp(10),0,dp(12));
+        m.setLayoutParams(lp); box.addView(m);
+        Button btn1=btn(b1,GOLD,0xFF111827);
+        btn1.setOnClickListener(v->{ d.dismiss(); if(a1!=null) a1.run(); });
+        box.addView(btn1);
+        if(b2!=null){
+            Button btn2=btn(b2,0xFF2A2160,TXT);
+            btn2.setOnClickListener(v->{ d.dismiss(); if(a2!=null) a2.run(); });
+            box.addView(btn2);
+        }
+        d.setContentView(box);
+        if(d.getWindow()!=null){
+            d.getWindow().setBackgroundDrawable(new android.graphics.drawable.ColorDrawable(Color.TRANSPARENT));
+            d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.9),-2);
+        }
+        d.show();
+    }
+    void toast(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
+}
