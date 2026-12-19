@@ -8,47 +8,60 @@ public final class BannerRenderer {
     public static final class Modelo {
         public final String id, nome, selo, titulo, subtitulo, sinopse, preco;
         public final int cor1, cor2, destaque; public final boolean especial; public final boolean lista;
+        /** Cartaz/arte embutida em assets/cartazes/<cartaz>.jpg: o banner já
+         *  nasce com a foto do filme/série/jogo, sem fundo vazio. */
+        public final String cartaz;
         Modelo(String id,String nome,String selo,String t,String s,String sin,String p,int c1,int c2,int d,boolean esp){
             this(id,nome,selo,t,s,sin,p,c1,c2,d,esp,false);}
         Modelo(String id,String nome,String selo,String t,String s,String sin,String p,int c1,int c2,int d,boolean esp,boolean lista){
-            this.id=id;this.nome=nome;this.selo=selo;titulo=t;subtitulo=s;sinopse=sin;preco=p;cor1=c1;cor2=c2;destaque=d;especial=esp;this.lista=lista;}
+            this.id=id;this.nome=nome;this.selo=selo;titulo=t;subtitulo=s;sinopse=sin;preco=p;cor1=c1;cor2=c2;destaque=d;especial=esp;this.lista=lista;
+            this.cartaz=CARTAZES.getOrDefault(id,"arte-promo");}
+    }
+    static final java.util.Map<String,String> CARTAZES = new java.util.HashMap<>();
+    static {
+        CARTAZES.put("filme","vingadores"); CARTAZES.put("jogo","arte-futebol");
+        CARTAZES.put("series","emily"); CARTAZES.put("familia","patrulha-canina");
+        CARTAZES.put("promo","arte-promo"); CARTAZES.put("lancamento","duna");
+        CARTAZES.put("top10","vingadores"); CARTAZES.put("top5","duna");
+        CARTAZES.put("jogosdia","arte-futebol"); CARTAZES.put("seriestop","only-murders");
+        CARTAZES.put("serielanc","only-murders"); CARTAZES.put("filmelanc","ray-gunn");
     }
     public static final Modelo[] MODELOS = {
-        new Modelo("filme","Filme mais assistido","MAIS ASSISTIDO","Filme em destaque","Assista hoje com a família",
-            "Uma história emocionante que todo mundo está comentando. Prepare a pipoca e aperte o play!","",
+        new Modelo("filme","Filme mais assistido","MAIS ASSISTIDO","Vingadores: Doutor Destino","O filme mais assistido da semana",
+            "Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas. Prepare a pipoca e aperte o play!","",
             0xFF1A0533,0xFF6A00F4,0xFFFFD54F,false),
-        new Modelo("jogo","Dia de jogo","DIA DE JOGO","Hoje tem jogo!","Ao vivo, sem travar",
+        new Modelo("jogo","Dia de jogo","DIA DE JOGO","Bayern de Munique x Werder Bremen","Hoje, 16h30 — Bundesliga",
             "Reúna a torcida, vista a camisa e acompanhe cada lance em alta qualidade.","",
             0xFF022C22,0xFF059669,0xFFFDE68A,false),
-        new Modelo("series","Maratona de séries","MARATONA","Séries para maratonar","Temporadas completas",
-            "Todos os episódios para assistir um atrás do outro, quando e onde quiser.","",
+        new Modelo("series","Maratona de séries","MARATONA","Emily em Paris — 6ª temporada","Estreia 24 de dezembro na Netflix",
+            "Emily volta com novos romances, moda e confusões em Paris. Maratone todos os episódios!","",
             0xFF0F172A,0xFF2563EB,0xFF7DD3FC,false),
-        new Modelo("familia","Família e kids","PARA A FAMÍLIA","Diversão para as crianças","Desenhos e filmes infantis",
-            "Conteúdo para a criançada se divertir com segurança, o dia todo.","",
+        new Modelo("familia","Família e kids","PARA A FAMÍLIA","Patrulha Canina: O Filme","Diversão para as crianças",
+            "Ryder e os filhotes em uma missão cheia de aventura para a criançada se divertir.","",
             0xFF831843,0xFFEC4899,0xFFFDE68A,false),
         new Modelo("promo","Promoção","PROMOÇÃO","Oferta especial","Só esta semana",
             "Aproveite o preço especial e garanta já o seu plano completo.","R$ 25/mês",
             0xFF7F1D1D,0xFFDC2626,0xFFFFD54F,false),
-        new Modelo("lancamento","Lançamento especial","LANÇAMENTO","Acabou de chegar","Novidade imperdível",
-            "O lançamento mais esperado já está disponível. Não fique de fora!","",
+        new Modelo("lancamento","Lançamento especial","LANÇAMENTO","Duna: Parte Três","A conclusão épica — já nos cinemas",
+            "Paul Atreides volta a Arrakis na conclusão da trilogia. O lançamento mais esperado do ano!","",
             0xFF111827,0xFFB45309,0xFFFFE082,true),
         new Modelo("top10","Top 10 Filmes","TOP 10","Top 10 filmes da semana","Os mais assistidos",
-            "1. Filme um\n2. Filme dois\n3. Filme três\n4. Filme quatro\n5. Filme cinco\n6. Filme seis\n7. Filme sete\n8. Filme oito\n9. Filme nove\n10. Filme dez","",
+            "1. Vingadores: Doutor Destino\n2. Duna: Parte Três\n3. Homem-Aranha: Brand New Day\n4. Jogos Vorazes: Amanhecer na Colheita\n5. Enfeitiçadas: Bem-Vindos a Hexe\n6. Ray Gunn\n7. Missão Resgate de Natal\n8. Meu Malvado Favorito 4\n9. Patrulha Canina: O Filme\n10. O Grinch","",
             0xFF1E1B4B,0xFF7C3AED,0xFFFFD54F,false,true),
         new Modelo("top5","Top 5 Filmes","TOP 5","Top 5 filmes da semana","Só os melhores",
-            "1. Filme um\n2. Filme dois\n3. Filme três\n4. Filme quatro\n5. Filme cinco","",
+            "1. Vingadores: Doutor Destino\n2. Duna: Parte Três\n3. Homem-Aranha: Brand New Day\n4. Ray Gunn\n5. Missão Resgate de Natal","",
             0xFF082F49,0xFF0284C7,0xFFFDE68A,false,true),
         new Modelo("jogosdia","Jogos do Dia","JOGOS DO DIA","Jogos de hoje","Confira os horários",
-            "16h00 — Time A x Time B\n18h30 — Time C x Time D\n21h00 — Time E x Time F","",
+            "14h00 — Kasımpaşa x Fenerbahçe\n14h30 — Frosinone x Lazio\n16h30 — Bayern de Munique x Werder Bremen\n16h45 — Lecce x Inter de Milão\n17h00 — West Bromwich x Sheffield United\n23h00 — Vancouver Whitecaps x New England (final MLS)","",
             0xFF052E16,0xFF16A34A,0xFFFDE68A,false,true),
         new Modelo("seriestop","Séries Mais Assistidas","MAIS ASSISTIDAS","Séries mais assistidas","Todo mundo maratonando",
-            "1. Série um\n2. Série dois\n3. Série três\n4. Série quatro\n5. Série cinco","",
+            "1. Emily em Paris — 6ª temporada\n2. Only Murders in the Building — 6ª temporada\n3. Maxton Hall — 3ª temporada\n4. Orgulho e Preconceito\n5. The Walking Dead: Dead City — 3ª temporada","",
             0xFF111827,0xFFDB2777,0xFF7DD3FC,false,true),
-        new Modelo("serielanc","Lançamento de Série","NOVA SÉRIE","Nova série chegou","Estreia imperdível",
-            "A série que todo mundo vai comentar já estreou. Comece hoje mesmo!","",
+        new Modelo("serielanc","Lançamento de Série","NOVA SÉRIE","Only Murders in the Building — 6ª temporada","Nova temporada no Disney+",
+            "O trio de detetives vai a Londres investigar um novo mistério. Comece hoje mesmo!","",
             0xFF312E81,0xFF9333EA,0xFFFFE082,false),
-        new Modelo("filmelanc","Lançamento de Filme","NOVO FILME","Filme novo chegou","Acabou de estrear",
-            "O filme mais esperado já está disponível. Prepare a pipoca!","",
+        new Modelo("filmelanc","Lançamento de Filme","NOVO FILME","Ray Gunn","Acabou de estrear na Netflix",
+            "Animação de espionagem retrô dos criadores de Os Incríveis. Prepare a pipoca!","",
             0xFF450A0A,0xFFEA580C,0xFFFFE082,false),
     };
 
@@ -60,23 +73,36 @@ public final class BannerRenderer {
     public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
             String sinopse, String preco, boolean sinopseNoBanner,
             String marcaNome, String marcaWhats, Marca marca) {
-        return render(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,null,null);
+        return render(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,null,null,null);
     }
     public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
             String sinopse, String preco, boolean sinopseNoBanner,
             String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo) {
+        return render(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,logo,fundo,null);
+    }
+    /** arte = cartaz do filme/série ou arte do tema (automática, embutida ou
+     *  baixada do catálogo). Foto de fundo do plano pago substitui a arte. */
+    public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
+            String sinopse, String preco, boolean sinopseNoBanner,
+            String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo, Bitmap arte) {
         Bitmap bmp = Bitmap.createBitmap(f.w, f.h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setShader(new LinearGradient(0,0,f.w,f.h,m.cor1,m.cor2,Shader.TileMode.CLAMP));
         c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
-        // foto de fundo (só plano pago): cobre o banner com véu escuro p/ leitura
-        if (fundo!=null) {
-            float escala=Math.max((float)f.w/fundo.getWidth(),(float)f.h/fundo.getHeight());
-            float dw=fundo.getWidth()*escala, dh=fundo.getHeight()*escala;
-            c.drawBitmap(fundo,null,new RectF((f.w-dw)/2,(f.h-dh)/2,(f.w+dw)/2,(f.h+dh)/2),p);
-            p.setColor(0x99000000); c.drawRect(0,0,f.w,f.h,p);
-            p.setShader(new LinearGradient(0,f.h*0.55f,0,f.h,0x00000000,0xCC000000,Shader.TileMode.CLAMP));
+        // Fundo com foto: foto do plano pago ou cartaz/arte automática do tema.
+        Bitmap foto = fundo!=null ? fundo : arte;
+        if (foto!=null) {
+            float escala=Math.max((float)f.w/foto.getWidth(),(float)f.h/foto.getHeight());
+            float dw=foto.getWidth()*escala, dh=foto.getHeight()*escala;
+            // cartaz ancorado no topo: o rosto/título do cartaz fica visível
+            float topo = fundo!=null ? (f.h-dh)/2 : Math.min(0,(f.h-dh)*0.25f);
+            c.drawBitmap(foto,null,new RectF((f.w-dw)/2,topo,(f.w+dw)/2,topo+dh),p);
+            // véu para leitura sem esconder a foto: escurece topo e base
+            p.setColor(fundo!=null?0x99000000:0x38000000); c.drawRect(0,0,f.w,f.h,p);
+            p.setShader(new LinearGradient(0,0,0,f.h*0.52f,0xB3000000,0x00000000,Shader.TileMode.CLAMP));
+            c.drawRect(0,0,f.w,f.h,p);
+            p.setShader(new LinearGradient(0,f.h*0.45f,0,f.h,0x00000000,0xD9000000,Shader.TileMode.CLAMP));
             c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
         }
         // brilhos decorativos
@@ -97,12 +123,14 @@ public final class BannerRenderer {
         y += f.h*0.11f;
         // título
         p.setColor(Color.WHITE); p.setTextSize(f.w*0.105f);
+        p.setShadowLayer(14,0,4,0xCC000000);
         y = drawWrapped(c,p,titulo,pad,y,f.w-pad*2,f.w*0.125f,3);
         // subtítulo
         p.setColor(m.destaque); p.setTextSize(f.w*0.055f);
         p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD_ITALIC));
         y += f.w*0.02f;
         y = drawWrapped(c,p,subtitulo,pad,y,f.w-pad*2,f.w*0.07f,2);
+        p.clearShadowLayer();
         // lista (top 10, top 5, jogos do dia, séries): sempre no banner
         if (m.lista && sinopse!=null && !sinopse.trim().isEmpty()) {
             y += f.w*0.05f;

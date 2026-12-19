@@ -15,7 +15,7 @@ const ENV = Deno.env.get('ASAAS_ENV') || 'sandbox'
 const WEBHOOK_TOKEN = Deno.env.get('ASAAS_WEBHOOK_TOKEN') || ''
 const PRECOS: Record<string, { valor: number; dias: number }> = {
   mensal: { valor: Number(Deno.env.get('BANNERS_PRECO_MENSAL') || '9.90'), dias: 30 },
-  anual: { valor: Number(Deno.env.get('BANNERS_PRECO_ANUAL') || '79.90'), dias: 365 },
+  anual: { valor: Number(Deno.env.get('BANNERS_PRECO_ANUAL') || '49.90'), dias: 365 },
 }
 const base = ENV === 'production' ? 'https://api.asaas.com/v3' : 'https://sandbox.asaas.com/api/v3'
 const cors = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type, asaas-access-token', 'Access-Control-Allow-Methods': 'POST, OPTIONS' }

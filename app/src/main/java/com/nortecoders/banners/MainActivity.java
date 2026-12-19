@@ -25,7 +25,10 @@ public class MainActivity extends Activity {
     BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
     ImageView preview; TextView planoTxt; LinearLayout adBox, catalogBox;
     JSONArray catalogo; String catalogFiltro="Todos";
-    Bitmap logoBmp, fundoBmp; static final int PICK_LOGO=41, PICK_FUNDO=42;
+    Bitmap logoBmp, fundoBmp;
+    // Cartaz/arte automática do banner (filme real, série ou tema): nunca fundo vazio.
+    Bitmap arteBmp; String arteChave="";
+    static final int PICK_LOGO=41, PICK_FUNDO=42;
     EditText edTitulo, edSub, edSinopse, edPreco, edNome, edWhats;
     CheckBox cbSinopseBanner;
     InterstitialAd interstitial; RewardedAd rewarded;
@@ -48,6 +51,7 @@ public class MainActivity extends Activity {
         super.onCreate(b);
         prefs = getSharedPreferences("banners", MODE_PRIVATE);
         logoBmp=loadFoto("logo.png"); fundoBmp=loadFoto("fundo.png");
+        arteBmp=loadCartaz(modelo.cartaz); arteChave=modelo.cartaz;
         deviceId();
         MobileAds.initialize(this, s -> {});
         buildUi();
@@ -195,6 +199,7 @@ public class MainActivity extends Activity {
             return;
         }
         modelo=m;
+        arteBmp=loadCartaz(m.cartaz); arteChave=m.cartaz;
         edSinopse.setHint(m.lista?"Lista do banner (um item por linha)":"Sinopse (vai no texto do WhatsApp)");
         edTitulo.setText(m.titulo); edSub.setText(m.subtitulo);
         edSinopse.setText(m.sinopse); edPreco.setText(m.preco);
@@ -209,9 +214,62 @@ public class MainActivity extends Activity {
             edTitulo.getText().toString(),edSub.getText().toString(),
             edSinopse.getText().toString(),edPreco.getText().toString(),
             cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca,
-            premium()?logoBmp:null,premium()?fundoBmp:null);
+            premium()?logoBmp:null,premium()?fundoBmp:null,arteBmp);
     }
-    void refreshPreview(){ if(preview!=null) preview.setImageBitmap(currentBitmap()); }
+    void refreshPreview(){
+        if(preview==null) return;
+        preview.setImageBitmap(currentBitmap());
+        preview.post(()->{
+            int w=preview.getWidth(); if(w<=0) return;
+            int h=Math.min(dp(620),(int)((float)w*formato.h/formato.w));
+            LinearLayout.LayoutParams pp=(LinearLayout.LayoutParams)preview.getLayoutParams();
+            if(pp.height!=h){ pp.height=h; preview.setLayoutParams(pp); }
+        });
+    }
+    // Cartaz embutido (reserva offline) em assets/cartazes/<nome>.jpg
+    Bitmap loadCartaz(String nome){
+        if(nome==null||nome.isEmpty()) nome="arte-promo";
+        try(InputStream in=getAssets().open("cartazes/"+nome+".jpg")){
+            Bitmap b=BitmapFactory.decodeStream(in);
+            if(b!=null) return b;
+        }catch(Exception ignored){}
+        try(InputStream in=getAssets().open("cartazes/arte-promo.jpg")){
+            return BitmapFactory.decodeStream(in);
+        }catch(Exception e){ return null; }
+    }
+    // Cartaz do catálogo: usa cache/reserva na hora e baixa a foto da URL
+    // pública em segundo plano, guardando em cache para as próximas vezes.
+    void aplicarArteCatalogo(JSONObject it){
+        String reserva=it.optString("reserva"), url=it.optString("imagem");
+        String chave=url.isEmpty()?reserva:url;
+        arteChave=chave;
+        File cache=new File(new File(getFilesDir(),"cartazes"),Math.abs(chave.hashCode())+".jpg");
+        if(cache.exists()){
+            Bitmap b=BitmapFactory.decodeFile(cache.getAbsolutePath());
+            if(b!=null){ arteBmp=b; return; }
+        }
+        arteBmp=loadCartaz(reserva.isEmpty()?modelo.cartaz:reserva);
+        if(url.isEmpty()) return;
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(url).openConnection();
+                c.setConnectTimeout(8000); c.setReadTimeout(12000);
+                c.setRequestProperty("User-Agent","Mozilla/5.0");
+                byte[] dados;
+                try(InputStream in=c.getInputStream()){
+                    ByteArrayOutputStream bos=new ByteArrayOutputStream();
+                    byte[] buf=new byte[16384]; int n;
+                    while((n=in.read(buf))>0) bos.write(buf,0,n);
+                    dados=bos.toByteArray();
+                }
+                Bitmap b=BitmapFactory.decodeByteArray(dados,0,dados.length);
+                if(b==null) return;
+                cache.getParentFile().mkdirs();
+                try(FileOutputStream o=new FileOutputStream(cache)){ o.write(dados); }
+                handler.post(()->{ if(chave.equals(arteChave)){ arteBmp=b; refreshPreview(); } });
+            }catch(Exception ignored){ /* fica a reserva embutida */ }
+        }).start();
+    }
     void refresh(){
         boolean p=premium();
         if(p){
@@ -432,13 +490,7 @@ public class MainActivity extends Activity {
 
     // ---------- catálogo (filmes/séries/jogos para compartilhar) ----------
     static final String CATALOGO_RESERVA =
-        "{\"itens\":["
-        +"{\"categoria\":\"Em alta\",\"titulo\":\"Filme em alta da semana\",\"sinopse\":\"O filme que todo mundo está comentando. Prepare a pipoca e aperte o play!\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\"},"
-        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade da Netflix\",\"sinopse\":\"Chegou essa semana na Netflix: estreia para assistir hoje mesmo.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\"},"
-        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade do Prime Video\",\"sinopse\":\"Chegou essa semana no Prime Video: filme novo para a família toda.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\"},"
-        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade do Disney+\",\"sinopse\":\"Chegou essa semana no Disney+: diversão para crianças e adultos.\",\"plataforma\":\"Disney+\",\"tipo\":\"filme\"},"
-        +"{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Estreia no cinema\",\"sinopse\":\"O filme que está lotando as salas de cinema. Não fique de fora!\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\"},"
-        +"{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogo de hoje\",\"sinopse\":\"Hoje tem jogo! Reúna a torcida e acompanhe cada lance.\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\"}]}";
+        "{\"itens\":[{\"categoria\":\"Em alta\",\"titulo\":\"Vingadores: Doutor Destino\",\"sinopse\":\"Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg\",\"reserva\":\"vingadores\"},{\"categoria\":\"Em alta\",\"titulo\":\"Duna: Parte Três\",\"sinopse\":\"Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg\",\"reserva\":\"duna\"},{\"categoria\":\"Em alta\",\"titulo\":\"Homem-Aranha: Brand New Day\",\"sinopse\":\"Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg\",\"reserva\":\"homem-aranha\"},{\"categoria\":\"Em alta\",\"titulo\":\"Meu Malvado Favorito 4\",\"sinopse\":\"Gru, os Minions e a família em uma confusão atrás da outra para toda a família.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg\",\"reserva\":\"malvado-favorito\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Orgulho e Preconceito\",\"sinopse\":\"Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg\",\"reserva\":\"orgulho\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Ray Gunn\",\"sinopse\":\"Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp\",\"reserva\":\"ray-gunn\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Emily em Paris — 6ª temporada\",\"sinopse\":\"Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp\",\"reserva\":\"emily\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"As Novas Desventuras de Cliff Booth\",\"sinopse\":\"Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg\",\"reserva\":\"cliff-booth\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Patrulha Canina: O Filme\",\"sinopse\":\"Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/I/91NsI4pucIL.jpg\",\"reserva\":\"patrulha-canina\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Maxton Hall — 3ª temporada\",\"sinopse\":\"Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg\",\"reserva\":\"maxton-hall\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Missão Resgate de Natal\",\"sinopse\":\"Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg\",\"reserva\":\"missao-natal\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Beast Games — 3ª temporada\",\"sinopse\":\"MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp\",\"reserva\":\"beast-games\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"The Walking Dead: Dead City — 3ª temporada\",\"sinopse\":\"Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp\",\"reserva\":\"dead-city\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Only Murders in the Building — 6ª temporada\",\"sinopse\":\"O trio de detetives vai a Londres investigar um novo mistério, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg\",\"reserva\":\"only-murders\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Bad Monkey — 2ª temporada\",\"sinopse\":\"Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg\",\"reserva\":\"bad-monkey\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Jogos Vorazes: Amanhecer na Colheita\",\"sinopse\":\"A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg\",\"reserva\":\"jogos-vorazes\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Enfeitiçadas: Bem-Vindos a Hexe\",\"sinopse\":\"Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp\",\"reserva\":\"enfeiticadas\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"O Grinch\",\"sinopse\":\"O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg\",\"reserva\":\"grinch\"},{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogos de hoje — sexta, 18/12\",\"sinopse\":\"14h00 — Kasımpaşa x Fenerbahçe\\n14h30 — Frosinone x Lazio\\n16h30 — Bayern de Munique x Werder Bremen\\n16h45 — Lecce x Inter de Milão\\n17h00 — West Bromwich x Sheffield United\\n23h00 — Vancouver Whitecaps x New England (final MLS)\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\",\"imagem\":\"\",\"reserva\":\"arte-futebol\"}]}";
     void buildCatalogo(){
         if(catalogBox==null) return;
         if(catalogo==null){
@@ -478,6 +530,7 @@ public class MainActivity extends Activity {
         String plat=it.optString("plataforma");
         edSub.setText(plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat);
         edSinopse.setText(it.optString("sinopse"));
+        aplicarArteCatalogo(it);
         refreshPreview();
         toast("Banner pronto: confira abaixo e compartilhe 📲");
     }

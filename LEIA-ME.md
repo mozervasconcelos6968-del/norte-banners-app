@@ -25,7 +25,7 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - Backend em `backend/`: migração Supabase `banners_assinaturas` + Edge Function `banners-pagamento` (Pix Asaas, webhook ativa sozinho, venceu volta pro grátis).
 - Ainda não publicado: falta aplicar migração + publicar função num projeto Supabase existente, cadastrar secrets (ASAAS_API_KEY, ASAAS_ENV, ASAAS_WEBHOOK_TOKEN), configurar webhook no Asaas e preencher BACKEND_URL/BACKEND_ANON_KEY em Config.java.
 - Enquanto isso, o app está em modo teste: "Simular pagamento (teste)" ativa o plano no aparelho para testar o fluxo. Ninguém é cobrado.
-- Preços configuráveis em Config.java: mensal R$ 9,90; anual R$ 79,90 (anual ainda a confirmar pelo dono).
+- Preços configuráveis em Config.java: mensal R$ 9,90; anual R$ 49,90 (confirmado pelo dono em 18/12/2026).
 
 ## Teste do dono no celular
 1. Instalar o APK e abrir: conferir se aparece anúncio (pode não veicular até o AdMob aprovar).
@@ -54,3 +54,5 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - Catálogo remoto editável em `config/catalogo.json` (atualizar títulos/sinopses toda semana, sinopses próprias); sem internet, usa reserva embutida. Sem prometer conteúdo nem lista de reprodução.
 - Nota: a build v1.0.3 (só correção da propaganda) terminou antes de os pedidos de categorias/catálogo chegarem; a v1.0.4 junta tudo numa build só. Aguardando reteste do dono no aparelho.
 - Plano pago: foto da logo do revendedor (galeria, canto do banner) e foto de fundo do banner (galeria), junto com nome/WhatsApp editáveis e sem propaganda. No grátis, tocar nesses botões mostra os planos e a marca continua fixa Norte Banners com propaganda.
+
+- v1.0.5 (18/12/2026): banner nasce com cartaz/foto real do filme ou série (catálogo real de dez/2026: Vingadores: Doutor Destino, Duna: Parte Três, Emily em Paris T6, Orgulho e Preconceito, Ray Gunn, Maxton Hall T3, Only Murders T6 etc.), imagem por URL pública em config/catalogo.json com cache no aparelho e reserva embutida em assets/cartazes (offline nunca fica fundo vazio). Jogos do dia com jogos reais de 18/12/2026 e horários. Plano anual corrigido para R$ 49,90 (mensal R$ 9,90).

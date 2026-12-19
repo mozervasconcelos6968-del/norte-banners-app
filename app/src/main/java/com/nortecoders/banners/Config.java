@@ -16,9 +16,9 @@ public final class Config {
     public static final String ADMOB_REWARDED_ID   = "ca-app-pub-3940256099942544/5224354917";
     public static final boolean ADS_TEST_MODE = false;
 
-    // Planos (preço anual ainda a confirmar pelo dono).
+    // Planos (anual confirmado pelo dono em 18/12/2026).
     public static final double PRECO_MENSAL = 9.90;
-    public static final double PRECO_ANUAL  = 79.90;
+    public static final double PRECO_ANUAL  = 49.90;
 
     // Backend de ativação automática (Supabase Edge Function banners-pagamento).
     // Preencher após publicar a função; vazio = modo teste local.
