@@ -47,3 +47,9 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - No pago, faixa e tela cheia somem. Troca remota house->admob em `config/ads.json` continua igual; IDs reais do AdMob em `Config.java`.
 - Atualização automática agora compara com a versão instalada (antes era número fixo).
 - Aguardando reteste do dono no aparelho; não afirmar que funciona lá antes disso.
+
+## v1.0.4 (18/12/2026) — mais categorias + catálogo
+- Novos modelos editáveis (12 no total): Top 10 Filmes e Top 5 Filmes (lista numerada, um item por linha), Jogos do Dia (jogos com horário), Séries Mais Assistidas (lista), Lançamento de Série e Lançamento de Filme, além dos 6 originais. Lista aparece desenhada no banner e vai no texto do WhatsApp.
+- Catálogo dentro do aplicativo: seções Em alta, Chegou essa semana (Netflix, Prime Video, Disney+ — nomes só em texto, sem logos), Filmes no cinema e Jogos do dia. Tocar num item preenche título, subtítulo e sinopse do banner, pronto para compartilhar.
+- Catálogo remoto editável em `config/catalogo.json` (atualizar títulos/sinopses toda semana, sinopses próprias); sem internet, usa reserva embutida. Sem prometer conteúdo nem lista de reprodução.
+- Nota: a build v1.0.3 (só correção da propaganda) terminou antes de os pedidos de categorias/catálogo chegarem; a v1.0.4 junta tudo numa build só. Aguardando reteste do dono no aparelho.

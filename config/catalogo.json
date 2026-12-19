@@ -1,0 +1,82 @@
+{
+ "nota": "Catalogo editavel do Norte Banners: atualizar titulos/sinopses toda semana. Categorias: Em alta, Chegou essa semana, Filmes no cinema, Jogos do dia. Plataforma so em texto, sem logos.",
+ "itens": [
+  {
+   "categoria": "Em alta",
+   "titulo": "Filme em alta da semana",
+   "sinopse": "O filme que todo mundo está comentando. Prepare a pipoca e aperte o play!",
+   "plataforma": "Em alta",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Em alta",
+   "titulo": "Série em alta da semana",
+   "sinopse": "A série do momento, para maratonar episódio atrás de episódio.",
+   "plataforma": "Em alta",
+   "tipo": "serie"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Novidade da Netflix",
+   "sinopse": "Chegou essa semana na Netflix: estreia para assistir hoje mesmo.",
+   "plataforma": "Netflix",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Nova série da Netflix",
+   "sinopse": "Temporada nova chegando para maratonar no fim de semana.",
+   "plataforma": "Netflix",
+   "tipo": "serie"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Novidade do Prime Video",
+   "sinopse": "Chegou essa semana no Prime Video: filme novo para a família toda.",
+   "plataforma": "Prime Video",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Nova série do Prime Video",
+   "sinopse": "Série nova estreando, daquelas que prendem do primeiro episódio.",
+   "plataforma": "Prime Video",
+   "tipo": "serie"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Novidade do Disney+",
+   "sinopse": "Chegou essa semana no Disney+: diversão para crianças e adultos.",
+   "plataforma": "Disney+",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Nova série do Disney+",
+   "sinopse": "Aventura nova para assistir junto com a família.",
+   "plataforma": "Disney+",
+   "tipo": "serie"
+  },
+  {
+   "categoria": "Filmes no cinema",
+   "titulo": "Estreia no cinema",
+   "sinopse": "O filme que está lotando as salas de cinema. Não fique de fora!",
+   "plataforma": "Cinema",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Filmes no cinema",
+   "titulo": "Blockbuster da semana",
+   "sinopse": "Ação e emoção na telona: o sucesso de bilheteria da semana.",
+   "plataforma": "Cinema",
+   "tipo": "filme"
+  },
+  {
+   "categoria": "Jogos do dia",
+   "titulo": "Jogo de hoje",
+   "sinopse": "Hoje tem jogo! Reúna a torcida e acompanhe cada lance.",
+   "plataforma": "Futebol",
+   "tipo": "jogo"
+  }
+ ]
+}

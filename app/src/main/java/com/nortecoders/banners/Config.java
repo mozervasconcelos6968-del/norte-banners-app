@@ -37,6 +37,11 @@ public final class Config {
         "https://raw.githubusercontent.com/mozervasconcelos6968-del/norte-banners-app/main/config/ads.json";
     public static final boolean ADS_HOUSE_DEFAULT = true;
 
+    // Catálogo de filmes/séries/jogos: editar config/catalogo.json no
+    // repositório toda semana; o app lê ao abrir, com reserva embutida.
+    public static final String CATALOGO_URL =
+        "https://raw.githubusercontent.com/mozervasconcelos6968-del/norte-banners-app/main/config/catalogo.json";
+
     public static final String MARCA_GRATIS = "Norte Banners";
     public static final String WHATSAPP_GRATIS = "";
 

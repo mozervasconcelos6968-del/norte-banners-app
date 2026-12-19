@@ -7,9 +7,11 @@ import java.util.*;
 public final class BannerRenderer {
     public static final class Modelo {
         public final String id, nome, selo, titulo, subtitulo, sinopse, preco;
-        public final int cor1, cor2, destaque; public final boolean especial;
+        public final int cor1, cor2, destaque; public final boolean especial; public final boolean lista;
         Modelo(String id,String nome,String selo,String t,String s,String sin,String p,int c1,int c2,int d,boolean esp){
-            this.id=id;this.nome=nome;this.selo=selo;titulo=t;subtitulo=s;sinopse=sin;preco=p;cor1=c1;cor2=c2;destaque=d;especial=esp;}
+            this(id,nome,selo,t,s,sin,p,c1,c2,d,esp,false);}
+        Modelo(String id,String nome,String selo,String t,String s,String sin,String p,int c1,int c2,int d,boolean esp,boolean lista){
+            this.id=id;this.nome=nome;this.selo=selo;titulo=t;subtitulo=s;sinopse=sin;preco=p;cor1=c1;cor2=c2;destaque=d;especial=esp;this.lista=lista;}
     }
     public static final Modelo[] MODELOS = {
         new Modelo("filme","Filme mais assistido","MAIS ASSISTIDO","Filme em destaque","Assista hoje com a família",
@@ -30,6 +32,24 @@ public final class BannerRenderer {
         new Modelo("lancamento","Lançamento especial","LANÇAMENTO","Acabou de chegar","Novidade imperdível",
             "O lançamento mais esperado já está disponível. Não fique de fora!","",
             0xFF111827,0xFFB45309,0xFFFFE082,true),
+        new Modelo("top10","Top 10 Filmes","TOP 10","Top 10 filmes da semana","Os mais assistidos",
+            "1. Filme um\n2. Filme dois\n3. Filme três\n4. Filme quatro\n5. Filme cinco\n6. Filme seis\n7. Filme sete\n8. Filme oito\n9. Filme nove\n10. Filme dez","",
+            0xFF1E1B4B,0xFF7C3AED,0xFFFFD54F,false,true),
+        new Modelo("top5","Top 5 Filmes","TOP 5","Top 5 filmes da semana","Só os melhores",
+            "1. Filme um\n2. Filme dois\n3. Filme três\n4. Filme quatro\n5. Filme cinco","",
+            0xFF082F49,0xFF0284C7,0xFFFDE68A,false,true),
+        new Modelo("jogosdia","Jogos do Dia","JOGOS DO DIA","Jogos de hoje","Confira os horários",
+            "16h00 — Time A x Time B\n18h30 — Time C x Time D\n21h00 — Time E x Time F","",
+            0xFF052E16,0xFF16A34A,0xFFFDE68A,false,true),
+        new Modelo("seriestop","Séries Mais Assistidas","MAIS ASSISTIDAS","Séries mais assistidas","Todo mundo maratonando",
+            "1. Série um\n2. Série dois\n3. Série três\n4. Série quatro\n5. Série cinco","",
+            0xFF111827,0xFFDB2777,0xFF7DD3FC,false,true),
+        new Modelo("serielanc","Lançamento de Série","NOVA SÉRIE","Nova série chegou","Estreia imperdível",
+            "A série que todo mundo vai comentar já estreou. Comece hoje mesmo!","",
+            0xFF312E81,0xFF9333EA,0xFFFFE082,false),
+        new Modelo("filmelanc","Lançamento de Filme","NOVO FILME","Filme novo chegou","Acabou de estrear",
+            "O filme mais esperado já está disponível. Prepare a pipoca!","",
+            0xFF450A0A,0xFFEA580C,0xFFFFE082,false),
     };
 
     public enum Formato { STATUS(1080,1920,"Status"), FEED(1080,1350,"Feed"), QUADRADO(1080,1080,"Quadrado");
@@ -69,8 +89,22 @@ public final class BannerRenderer {
         p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD_ITALIC));
         y += f.w*0.02f;
         y = drawWrapped(c,p,subtitulo,pad,y,f.w-pad*2,f.w*0.07f,2);
+        // lista (top 10, top 5, jogos do dia, séries): sempre no banner
+        if (m.lista && sinopse!=null && !sinopse.trim().isEmpty()) {
+            y += f.w*0.05f;
+            String[] linhas = sinopse.trim().split("\n");
+            float fs = linhas.length>7 ? f.w*0.042f : f.w*0.052f;
+            float lh = fs*1.45f, boxH = lh*linhas.length + f.w*0.07f;
+            p.setColor(0x55000000);
+            c.drawRoundRect(new RectF(pad,y,f.w-pad,y+boxH),28,28,p);
+            p.setColor(Color.WHITE); p.setTextSize(fs);
+            p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD));
+            float ly=y+f.w*0.035f;
+            for (String linha: linhas){ ly+=lh; c.drawText(linha.trim(),pad+f.w*0.05f,ly,p); }
+            y += boxH;
+        }
         // sinopse no banner
-        if (sinopseNoBanner && sinopse!=null && !sinopse.trim().isEmpty()) {
+        if (!m.lista && sinopseNoBanner && sinopse!=null && !sinopse.trim().isEmpty()) {
             y += f.w*0.05f;
             p.setColor(0x33000000);
             float boxH = f.w*0.30f;

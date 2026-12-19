@@ -12,7 +12,7 @@ import androidx.core.content.FileProvider;
 import com.google.android.gms.ads.*;
 import com.google.android.gms.ads.interstitial.*;
 import com.google.android.gms.ads.rewarded.*;
-import org.json.JSONObject;
+import org.json.*;
 import java.io.*;
 import java.net.*;
 import java.util.*;
@@ -23,7 +23,8 @@ public class MainActivity extends Activity {
     BannerRenderer.Modelo modelo = BannerRenderer.MODELOS[0];
     BannerRenderer.Formato formato = BannerRenderer.Formato.STATUS;
     BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
-    ImageView preview; TextView planoTxt; LinearLayout adBox;
+    ImageView preview; TextView planoTxt; LinearLayout adBox, catalogBox;
+    JSONArray catalogo; String catalogFiltro="Todos";
     EditText edTitulo, edSub, edSinopse, edPreco, edNome, edWhats;
     CheckBox cbSinopseBanner;
     InterstitialAd interstitial; RewardedAd rewarded;
@@ -52,7 +53,7 @@ public class MainActivity extends Activity {
         if (!premium()){ loadAds(); handler.postDelayed(() -> {
             if(!isFinishing() && !isDestroyed() && !premium()) showInterstitial(null);
         }, 1500); }
-        checkUpdate(); fetchAdsConfig();
+        checkUpdate(); fetchAdsConfig(); fetchCatalogo();
         checkPremiumBackend();
     }
 
@@ -125,6 +126,11 @@ public class MainActivity extends Activity {
             root.addView(rowBtns(par,idx->pickModelo(base+idx)));
         }
 
+        root.addView(label("Catálogo — toque no que achar interessante",15,TXT,true));
+        catalogBox=new LinearLayout(this); catalogBox.setOrientation(LinearLayout.VERTICAL);
+        root.addView(catalogBox);
+        buildCatalogo();
+
         preview=new ImageView(this); preview.setAdjustViewBounds(true);
         preview.setBackground(round(CARD,18,0xFF342A6B));
         LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(430)); pp.setMargins(0,dp(10),0,dp(10));
@@ -183,6 +189,7 @@ public class MainActivity extends Activity {
             return;
         }
         modelo=m;
+        edSinopse.setHint(m.lista?"Lista do banner (um item por linha)":"Sinopse (vai no texto do WhatsApp)");
         edTitulo.setText(m.titulo); edSub.setText(m.subtitulo);
         edSinopse.setText(m.sinopse); edPreco.setText(m.preco);
         refreshPreview();
@@ -242,7 +249,7 @@ public class MainActivity extends Activity {
         s.append("🎬 *").append(edTitulo.getText().toString().trim()).append("*\n");
         if(!edSub.getText().toString().trim().isEmpty()) s.append(edSub.getText().toString().trim()).append("\n");
         if(!edSinopse.getText().toString().trim().isEmpty())
-            s.append("\n*Sinopse:* ").append(edSinopse.getText().toString().trim()).append("\n");
+            s.append(modelo.lista?"\n📋 ":"\n*Sinopse:* ").append(edSinopse.getText().toString().trim()).append("\n");
         if(!edPreco.getText().toString().trim().isEmpty())
             s.append("\n💰 ").append(edPreco.getText().toString().trim()).append("\n");
         s.append("\n").append(marcaNome());
@@ -358,7 +365,7 @@ public class MainActivity extends Activity {
             String[] h=HOUSE[houseIdx++ % HOUSE.length];
             dialog(h[0],h[1],"Liberar banner especial",()->{
                 especialLiberado=true; toast("Banner especial liberado ⭐");
-                pickModelo(BannerRenderer.MODELOS.length-1);
+                for(int i=0;i<BannerRenderer.MODELOS.length;i++) if(BannerRenderer.MODELOS[i].especial) pickModelo(i);
             },"Agora não",null);
             return;
         }
@@ -370,8 +377,76 @@ public class MainActivity extends Activity {
         ad.show(this,item->{
             especialLiberado=true;
             toast("Banner especial liberado ⭐");
-            pickModelo(BannerRenderer.MODELOS.length-1);
+            for(int i=0;i<BannerRenderer.MODELOS.length;i++) if(BannerRenderer.MODELOS[i].especial) pickModelo(i);
         });
+    }
+
+
+    // ---------- catálogo (filmes/séries/jogos para compartilhar) ----------
+    static final String CATALOGO_RESERVA =
+        "{\"itens\":["
+        +"{\"categoria\":\"Em alta\",\"titulo\":\"Filme em alta da semana\",\"sinopse\":\"O filme que todo mundo está comentando. Prepare a pipoca e aperte o play!\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\"},"
+        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade da Netflix\",\"sinopse\":\"Chegou essa semana na Netflix: estreia para assistir hoje mesmo.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\"},"
+        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade do Prime Video\",\"sinopse\":\"Chegou essa semana no Prime Video: filme novo para a família toda.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\"},"
+        +"{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Novidade do Disney+\",\"sinopse\":\"Chegou essa semana no Disney+: diversão para crianças e adultos.\",\"plataforma\":\"Disney+\",\"tipo\":\"filme\"},"
+        +"{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Estreia no cinema\",\"sinopse\":\"O filme que está lotando as salas de cinema. Não fique de fora!\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\"},"
+        +"{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogo de hoje\",\"sinopse\":\"Hoje tem jogo! Reúna a torcida e acompanhe cada lance.\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\"}]}";
+    void buildCatalogo(){
+        if(catalogBox==null) return;
+        if(catalogo==null){
+            try{ catalogo=new JSONObject(CATALOGO_RESERVA).getJSONArray("itens"); }
+            catch(Exception e){ catalogo=new JSONArray(); }
+        }
+        catalogBox.removeAllViews();
+        // filtros por categoria
+        LinkedHashSet<String> cats=new LinkedHashSet<>(); cats.add("Todos");
+        for(int i=0;i<catalogo.length();i++) cats.add(catalogo.optJSONObject(i).optString("categoria","Em alta"));
+        HorizontalScrollView hs=new HorizontalScrollView(this); hs.setHorizontalScrollBarEnabled(false);
+        LinearLayout chips=new LinearLayout(this); chips.setOrientation(LinearLayout.HORIZONTAL);
+        for(String cat: cats){
+            Button chip=btn(cat,cat.equals(catalogFiltro)?GOLD:CARD,cat.equals(catalogFiltro)?0xFF111827:TXT);
+            chip.setLayoutParams(new LinearLayout.LayoutParams(-2,-2));
+            chip.setTextSize(12); chip.setPadding(dp(14),dp(8),dp(14),dp(8));
+            chip.setOnClickListener(v->{ catalogFiltro=cat; buildCatalogo(); });
+            chips.addView(chip);
+        }
+        hs.addView(chips); catalogBox.addView(hs);
+        // itens
+        for(int i=0;i<catalogo.length();i++){
+            JSONObject it=catalogo.optJSONObject(i); if(it==null) continue;
+            if(!"Todos".equals(catalogFiltro) && !catalogFiltro.equals(it.optString("categoria"))) continue;
+            String titulo=it.optString("titulo"), plat=it.optString("plataforma");
+            Button b=btn("🎬 "+titulo+(plat.isEmpty()?"":"  •  "+plat),0xFF241A52,TXT);
+            b.setTextSize(13); b.setGravity(Gravity.LEFT|Gravity.CENTER_VERTICAL);
+            b.setOnClickListener(v->aplicarCatalogo(it));
+            catalogBox.addView(b);
+        }
+    }
+    void aplicarCatalogo(JSONObject it){
+        String tipo=it.optString("tipo","filme");
+        String id=tipo.equals("serie")?"serielanc":tipo.equals("jogo")?"jogosdia":"filmelanc";
+        for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) modelo=m;
+        edTitulo.setText(it.optString("titulo"));
+        String plat=it.optString("plataforma");
+        edSub.setText(plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat);
+        edSinopse.setText(it.optString("sinopse"));
+        refreshPreview();
+        toast("Banner pronto: confira abaixo e compartilhe 📲");
+    }
+    void fetchCatalogo(){
+        new Thread(()->{
+            try{
+                HttpURLConnection c=(HttpURLConnection)new URL(Config.CATALOGO_URL).openConnection();
+                c.setConnectTimeout(6000); c.setReadTimeout(6000);
+                StringBuilder sb=new StringBuilder();
+                try(BufferedReader r=new BufferedReader(new InputStreamReader(c.getInputStream(),"UTF-8"))){
+                    String l; while((l=r.readLine())!=null) sb.append(l);
+                }
+                JSONArray itens=new JSONObject(sb.toString()).optJSONArray("itens");
+                if(itens!=null && itens.length()>0)
+                    handler.post(()->{ catalogo=itens; buildCatalogo(); });
+            }catch(Exception ignored){}
+        }).start();
     }
 
     // ---------- planos / ativação automática ----------
