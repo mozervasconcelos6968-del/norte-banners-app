@@ -60,11 +60,25 @@ public final class BannerRenderer {
     public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
             String sinopse, String preco, boolean sinopseNoBanner,
             String marcaNome, String marcaWhats, Marca marca) {
+        return render(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,null,null);
+    }
+    public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
+            String sinopse, String preco, boolean sinopseNoBanner,
+            String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo) {
         Bitmap bmp = Bitmap.createBitmap(f.w, f.h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
         p.setShader(new LinearGradient(0,0,f.w,f.h,m.cor1,m.cor2,Shader.TileMode.CLAMP));
         c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
+        // foto de fundo (só plano pago): cobre o banner com véu escuro p/ leitura
+        if (fundo!=null) {
+            float escala=Math.max((float)f.w/fundo.getWidth(),(float)f.h/fundo.getHeight());
+            float dw=fundo.getWidth()*escala, dh=fundo.getHeight()*escala;
+            c.drawBitmap(fundo,null,new RectF((f.w-dw)/2,(f.h-dh)/2,(f.w+dw)/2,(f.h+dh)/2),p);
+            p.setColor(0x99000000); c.drawRect(0,0,f.w,f.h,p);
+            p.setShader(new LinearGradient(0,f.h*0.55f,0,f.h,0x00000000,0xCC000000,Shader.TileMode.CLAMP));
+            c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
+        }
         // brilhos decorativos
         p.setColor(0x22FFFFFF);
         c.drawCircle(f.w*0.88f,f.h*0.10f,f.w*0.34f,p);
@@ -123,6 +137,20 @@ public final class BannerRenderer {
             c.drawRoundRect(new RectF(pad,y,pad+w,y+f.w*0.115f),f.w*0.06f,f.w*0.06f,p);
             p.setColor(0xFF111827); p.setTextAlign(Paint.Align.CENTER);
             c.drawText(preco.trim(),pad+w/2,y+f.w*0.082f,p); p.setTextAlign(Paint.Align.LEFT);
+        }
+        // logo do revendedor (só plano pago): canto superior direito
+        if (logo!=null) {
+            float tam=f.w*0.20f, x=f.w-tam-f.w*0.05f, yLogo=f.h*0.035f;
+            p.setColor(0xFFFFFFFF);
+            c.drawRoundRect(new RectF(x-6,yLogo-6,x+tam+6,yLogo+tam+6),36,36,p);
+            c.save();
+            Path clip=new Path();
+            clip.addRoundRect(new RectF(x,yLogo,x+tam,yLogo+tam),32,32,Path.Direction.CW);
+            c.clipPath(clip);
+            float esc=Math.max(tam/logo.getWidth(),tam/logo.getHeight());
+            float dw=logo.getWidth()*esc, dh=logo.getHeight()*esc;
+            c.drawBitmap(logo,null,new RectF(x+(tam-dw)/2,yLogo+(tam-dh)/2,x+(tam+dw)/2,yLogo+(tam+dh)/2),p);
+            c.restore();
         }
         drawMarca(c,f,marcaNome,marcaWhats,marca,m.destaque);
         return bmp;

@@ -25,6 +25,7 @@ public class MainActivity extends Activity {
     BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
     ImageView preview; TextView planoTxt; LinearLayout adBox, catalogBox;
     JSONArray catalogo; String catalogFiltro="Todos";
+    Bitmap logoBmp, fundoBmp; static final int PICK_LOGO=41, PICK_FUNDO=42;
     EditText edTitulo, edSub, edSinopse, edPreco, edNome, edWhats;
     CheckBox cbSinopseBanner;
     InterstitialAd interstitial; RewardedAd rewarded;
@@ -46,6 +47,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
         prefs = getSharedPreferences("banners", MODE_PRIVATE);
+        logoBmp=loadFoto("logo.png"); fundoBmp=loadFoto("fundo.png");
         deviceId();
         MobileAds.initialize(this, s -> {});
         buildUi();
@@ -158,6 +160,10 @@ public class MainActivity extends Activity {
         root.addView(edNome); root.addView(edWhats);
         root.addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
             i->{marca=BannerRenderer.Marca.values()[i];refreshPreview();}));
+        Button bLogo=btn("🖼 Adicionar foto da minha logo (plano pago)",CARD,GOLD);
+        bLogo.setOnClickListener(v->pickFoto(PICK_LOGO)); root.addView(bLogo);
+        Button bFundo=btn("🌄 Foto de fundo do banner (plano pago)",CARD,GOLD);
+        bFundo.setOnClickListener(v->pickFoto(PICK_FUNDO)); root.addView(bFundo);
 
         root.addView(label("4. Enviar",17,TXT,true));
         Button bShare=btn("📲 Compartilhar imagem + texto no WhatsApp",0xFF25D366,0xFF06281A);
@@ -202,7 +208,8 @@ public class MainActivity extends Activity {
         return BannerRenderer.render(modelo,formato,
             edTitulo.getText().toString(),edSub.getText().toString(),
             edSinopse.getText().toString(),edPreco.getText().toString(),
-            cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca);
+            cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca,
+            premium()?logoBmp:null,premium()?fundoBmp:null);
     }
     void refreshPreview(){ if(preview!=null) preview.setImageBitmap(currentBitmap()); }
     void refresh(){
@@ -381,6 +388,47 @@ public class MainActivity extends Activity {
         });
     }
 
+
+    // ---------- logo e foto de fundo (só plano pago) ----------
+    void pickFoto(int req){
+        if(!premium()){
+            dialog("Recurso do plano pago ⭐",
+                "No plano pago você coloca a foto da sua logo e foto de fundo nos banners, sem propaganda. No grátis, a marca é Norte Banners.",
+                "Ver planos",this::showPlanos,"Continuar grátis",null);
+            return;
+        }
+        Intent i=new Intent(Intent.ACTION_GET_CONTENT); i.setType("image/*");
+        try{ startActivityForResult(Intent.createChooser(i,"Escolha a foto"),req); }
+        catch(Exception e){ toast("Não consegui abrir a galeria."); }
+    }
+    @Override protected void onActivityResult(int req,int res,Intent data){
+        super.onActivityResult(req,res,data);
+        if(res!=RESULT_OK || data==null || data.getData()==null) return;
+        try{
+            Bitmap bmp;
+            try(InputStream in=getContentResolver().openInputStream(data.getData())){
+                bmp=BitmapFactory.decodeStream(in);
+            }
+            if(bmp==null){ toast("Não consegui ler essa foto."); return; }
+            int max=1024;
+            if(bmp.getWidth()>max || bmp.getHeight()>max){
+                float esc=(float)max/Math.max(bmp.getWidth(),bmp.getHeight());
+                bmp=Bitmap.createScaledBitmap(bmp,(int)(bmp.getWidth()*esc),(int)(bmp.getHeight()*esc),true);
+            }
+            String nome=req==PICK_LOGO?"logo.png":"fundo.png";
+            try(FileOutputStream o=new FileOutputStream(new File(getFilesDir(),nome))){
+                bmp.compress(Bitmap.CompressFormat.PNG,100,o);
+            }
+            if(req==PICK_LOGO) logoBmp=bmp; else fundoBmp=bmp;
+            refreshPreview();
+            toast(req==PICK_LOGO?"Logo adicionada ao banner ✔":"Foto de fundo adicionada ✔");
+        }catch(Exception e){ toast("Não consegui usar essa foto. Tente outra."); }
+    }
+    Bitmap loadFoto(String nome){
+        try{ File f=new File(getFilesDir(),nome);
+            return f.exists()?BitmapFactory.decodeFile(f.getAbsolutePath()):null;
+        }catch(Exception e){ return null; }
+    }
 
     // ---------- catálogo (filmes/séries/jogos para compartilhar) ----------
     static final String CATALOGO_RESERVA =
