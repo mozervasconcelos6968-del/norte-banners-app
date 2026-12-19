@@ -39,3 +39,4 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - Enquanto o AdMob não aprovar/vincular loja, o grátis mostra propaganda própria (house ads) do plano pago e da Norte Coders nos mesmos lugares: banner embaixo, tela cheia ao abrir/compartilhar/baixar e no lugar do vídeo premiado.
 - Troca automática para AdMob sem nova versão: editar `config/ads.json` no repositório mudando `"adsMode": "house"` para `"admob"`; o app lê ao abrir.
 - Atualização automática lê `config/versao.json` no repositório.
+- House ads em rodízio: plano pago do Norte Banners, Norte Gestor e Norte Painel, com botão para o WhatsApp 93 99208-4808. Sem mencionar IPTV.

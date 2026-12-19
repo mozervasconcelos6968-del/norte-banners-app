@@ -30,9 +30,9 @@ public class MainActivity extends Activity {
     long lastInterstitial = 0; boolean especialLiberado = false;
     boolean houseAds = Config.ADS_HOUSE_DEFAULT; int houseIdx = 0;
     static final String[][] HOUSE = {
-        {"⭐ Tire os anúncios","Assine o Norte Banners por R$ 9,90/mês: sua marca d'água, todos os banners e zero anúncio."},
-        {"Norte Coders","Criamos aplicativos sob medida para o seu negócio. Peça seu orçamento!"},
-        {"📲 Venda mais no WhatsApp","Banner profissional com sua marca vende por você no grupo e no status. Assine e libere sua marca."}};
+        {"⭐ Tire os anúncios","Assine o Norte Banners por R$ 9,90/mês: sua marca d'água com seu nome e WhatsApp, todos os banners e zero anúncio.","planos"},
+        {"Norte Gestor","Organize suas cobranças e clientes num aplicativo só, com lembrete automático no WhatsApp. Chame e peça uma demonstração!","whats"},
+        {"Norte Painel","Gerencie seus clientes e aplicativos num painel simples e profissional. Chame no WhatsApp e saiba mais!","whats"}};
     final Handler handler = new Handler(Looper.getMainLooper());
 
     boolean premium(){ return prefs.getLong("premiumUntil",0) > System.currentTimeMillis(); }
@@ -200,8 +200,8 @@ public class MainActivity extends Activity {
         if(!p){
             if(houseAds){
                 String[] h=HOUSE[houseIdx % HOUSE.length];
-                Button hb=btn(h[0]+" — toque para assinar",0xFF2A2160,GOLD);
-                hb.setTextSize(13); hb.setOnClickListener(v->showPlanos());
+                Button hb=btn(h[0]+("whats".equals(h[2])?" — chamar no WhatsApp":" — toque para assinar"),0xFF2A2160,GOLD);
+                hb.setTextSize(13); hb.setOnClickListener(v->{ if("whats".equals(h[2])) openWhats(); else showPlanos(); });
                 adBox.addView(hb);
             } else {
                 AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
@@ -292,9 +292,15 @@ public class MainActivity extends Activity {
     void showHouseInterstitial(Runnable next){
         lastInterstitial=System.currentTimeMillis();
         String[] h=HOUSE[houseIdx++ % HOUSE.length];
-        dialog(h[0],h[1],"⭐ Assinar agora",()->{ showPlanos(); if(next!=null) next.run(); },
+        dialog(h[0],h[1],"whats".equals(h[2])?"📲 Chamar no WhatsApp":"⭐ Assinar agora",
+            ()->{ if("whats".equals(h[2])) openWhats(); else showPlanos(); if(next!=null) next.run(); },
             "Continuar grátis",next);
         refresh();
+    }
+    void openWhats(){
+        try{ startActivity(new Intent(Intent.ACTION_VIEW,
+            Uri.parse("https://wa.me/5593992084808?text="+Uri.encode("Olá! Quero saber mais sobre os aplicativos da Norte Coders.")))); }
+        catch(Exception e){ toast("WhatsApp: 93 99208-4808"); }
     }
     void fetchAdsConfig(){
         new Thread(()->{
@@ -447,7 +453,7 @@ public class MainActivity extends Activity {
                 JSONObject j=new JSONObject(s.toString());
                 int vc=j.optInt("versionCode",1);
                 String apk=j.optString("apkUrl","");
-                if (vc>2 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
+                if (vc>3 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
                     j.optString("novidades","Nova versão do Norte Banners pronta para baixar."),
                     "Baixar agora",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apk))),
                     "Depois",null));
