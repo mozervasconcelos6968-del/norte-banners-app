@@ -17,10 +17,11 @@ jobs:
       - name: Assinatura unica (keystore dos secrets, nunca no repo)
         env:
           KS_B64: ${{ secrets.NORTE_BANNERS_KEYSTORE_B64 }}
-        run: echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/norte-banners.p12"
+        run: |
+          echo "$KS_B64" | base64 -d > "$RUNNER_TEMP/norte-banners.p12"
+          echo "NORTE_BANNERS_KEYSTORE=$RUNNER_TEMP/norte-banners.p12" >> "$GITHUB_ENV"
       - name: Compilar APK
         env:
-          NORTE_BANNERS_KEYSTORE: ${{ runner.temp }}/norte-banners.p12
           NORTE_BANNERS_KEYSTORE_SENHA: ${{ secrets.NORTE_BANNERS_KEYSTORE_SENHA }}
         run: |
           printf 'org.gradle.daemon=false\nandroid.useAndroidX=true\n' > gradle.properties
