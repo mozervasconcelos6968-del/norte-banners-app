@@ -27,7 +27,7 @@ public class MainActivity extends Activity {
     JSONArray catalogo; JSONArray jogosJson; String catalogData="";
     String categoriaAtual="Em alta"; boolean detalheAberto=false, jogoMode=false;
     java.util.List<String[]> jogosBanner=new ArrayList<>(); String jogosTitulo="Jogos de hoje", jogosData="";
-    Bitmap logoBmp, fundoBmp;
+    Bitmap logoBmp, fundoBmp, logoPadraoBmp;
     // Cartaz/arte automática do banner (filme real, série ou tema): nunca fundo vazio.
     Bitmap arteBmp; String arteChave="";
     static final int PICK_LOGO=41, PICK_FUNDO=42;
@@ -68,7 +68,7 @@ public class MainActivity extends Activity {
         ok.setOnClickListener(v->{
             if(DONO_HASH.equals(sha256(campo.getText().toString()))){
                 prefs.edit().putBoolean("modoDono",true).apply();
-                if(logoBmp==null) logoBmp=loadLogoDono();
+                refreshPreview();
                 d.dismiss(); handler.removeCallbacks(rodizio); refresh(); renderConteudo();
                 toast("Modo dono ativado 👑 Tudo liberado!");
             } else toast("Código errado. Confira e tente de novo.");
@@ -88,6 +88,15 @@ public class MainActivity extends Activity {
             return BitmapFactory.decodeStream(in);
         }catch(Exception e){ return null; }
     }
+    // Logo do dono (Norte TV) ja aplicada por padrao em todo banner,
+    // sem ativar nada nem adicionar foto. No plano pago, a foto da logo
+    // do revendedor substitui a padrao; pago sem logo propria fica sem
+    // a logo do dono (a marca e a dele, nome/WhatsApp editaveis).
+    Bitmap logoEfetiva(){
+        if(logoBmp!=null) return logoBmp;
+        if(premium() && !dono()) return null;
+        return logoPadraoBmp;
+    }
     String deviceId(){
         String id = prefs.getString("deviceId",null);
         if (id==null){ id = UUID.randomUUID().toString(); prefs.edit().putString("deviceId",id).apply(); }
@@ -97,7 +106,7 @@ public class MainActivity extends Activity {
     @Override protected void onCreate(Bundle b){
         super.onCreate(b);
         prefs = getSharedPreferences("banners", MODE_PRIVATE);
-        logoBmp=loadFoto("logo.png"); if(logoBmp==null && dono()) logoBmp=loadLogoDono(); fundoBmp=loadFoto("fundo.png");
+        logoBmp=loadFoto("logo.png"); logoPadraoBmp=loadLogoDono(); fundoBmp=loadFoto("fundo.png");
         arteBmp=loadCartaz(modelo.cartaz); arteChave=modelo.cartaz;
         deviceId();
         MobileAds.initialize(this, s -> {});
@@ -156,7 +165,7 @@ public class MainActivity extends Activity {
         return row;
     }
 
-    static final String[] CATEGORIAS={"🔥 Em alta","🏆 Top 10","⭐ Top 5","⚽ Jogos do Dia",
+    static final String[] CATEGORIAS={"🔥 Em alta","🏆 Top 10","⭐ Top 5","⚽ Jogos do Dia","🎮 Games",
         "📺 Séries","🚀 Lançamentos","🍿 Netflix","🎬 Prime Video","✨ Disney+","🎥 Cinema","🎁 Promoção"};
 
     void buildUi(){
@@ -306,6 +315,7 @@ public class MainActivity extends Activity {
                 case "Em alta": entra=c.equals("Em alta"); break;
                 case "Top 10": case "Top 5": entra=tipo.equals("filme"); break;
                 case "Séries": entra=tipo.equals("serie"); break;
+                case "Games": entra=tipo.equals("game")||c.equals("Games"); break;
                 case "Lançamentos": entra=c.equals("Filmes no cinema")||c.equals("Chegou essa semana"); break;
                 case "Netflix": entra=plat.equals("Netflix"); break;
                 case "Prime Video": entra=plat.equals("Prime Video"); break;
@@ -419,12 +429,12 @@ public class MainActivity extends Activity {
     void abrirItem(JSONObject it){
         jogoMode=false;
         String tipo=it.optString("tipo","filme");
-        String id=tipo.equals("serie")?"serielanc":"filmelanc";
+        String id=tipo.equals("serie")?"serielanc":tipo.equals("game")?"game":"filmelanc";
         for(BannerRenderer.Modelo m: BannerRenderer.MODELOS) if(m.id.equals(id)) modelo=m;
         edTitulo.setText(it.optString("titulo"));
         String plat=it.optString("plataforma");
         edSub.setText(plat.isEmpty()?it.optString("categoria"):it.optString("categoria")+" • "+plat);
-        edSinopse.setHint("Sinopse (vai no texto do WhatsApp)");
+        edSinopse.setHint(tipo.equals("game")?"Texto do jogo (vai no WhatsApp)":"Sinopse (vai no texto do WhatsApp)");
         edSinopse.setText(it.optString("sinopse"));
         edPreco.setText("");
         aplicarArteCatalogo(it);
@@ -437,8 +447,10 @@ public class MainActivity extends Activity {
         if(jogosJson!=null){
             for(int i=0;i<jogosJson.length();i++){
                 JSONObject j=jogosJson.optJSONObject(i); if(j==null) continue;
+                String canal=j.optString("canal").trim();
                 out.add(new String[]{j.optString("horario"),j.optString("mandante"),
-                    j.optString("visitante"),j.optString("campeonato")});
+                    j.optString("visitante"),j.optString("campeonato"),
+                    canal.isEmpty()?"canal a confirmar":canal});
             }
         }
         if(out.isEmpty() && catalogo!=null){
@@ -449,7 +461,7 @@ public class MainActivity extends Activity {
                         String[] p=linha.split("—",2);
                         if(p.length==2){
                             String[] times=p[1].trim().split(" x ",2);
-                            if(times.length==2) out.add(new String[]{p[0].trim(),times[0].trim(),times[1].trim(),"Futebol"});
+                            if(times.length==2) out.add(new String[]{p[0].trim(),times[0].trim(),times[1].trim(),"Futebol","canal a confirmar"});
                         }
                     }
                 }
@@ -466,7 +478,7 @@ public class MainActivity extends Activity {
         capa.setLayoutParams(new LinearLayout.LayoutParams(-1,dp(430)));
         Bitmap full=BannerRenderer.renderJogos(BannerRenderer.Formato.STATUS,
             "Jogos de hoje",catalogData.isEmpty()?"":dataBonita(catalogData),jogos,
-            marcaNome(),marcaWhats(),marca,premium()?logoBmp:null,premium()?fundoBmp:null,
+            marcaNome(),marcaWhats(),marca,logoEfetiva(),premium()?fundoBmp:null,
             loadCartaz("arte-futebol"));
         capa.setImageBitmap(Bitmap.createScaledBitmap(full,360,640,true));
         capa.setOnClickListener(v->abrirJogos(jogos,"Jogos de hoje"));
@@ -490,6 +502,7 @@ public class MainActivity extends Activity {
             textos.setPadding(dp(12),0,0,0);
             textos.addView(label(j[1]+"  x  "+j[2],15,TXT,true));
             if(j.length>3 && !j[3].isEmpty()) textos.addView(label(j[3],12,0xFF9BE7B0,false));
+            textos.addView(label("📺 "+(j.length>4 && !j[4].isEmpty()?j[4]:"canal a confirmar"),12,GOLD,true));
             card.addView(textos);
             final String[] jogo=j;
             card.setOnClickListener(v->abrirJogos(
@@ -514,7 +527,7 @@ public class MainActivity extends Activity {
             clp.setMargins(0,dp(6),0,dp(6)); capa.setLayoutParams(clp);
             Bitmap full=BannerRenderer.render(m,BannerRenderer.Formato.STATUS,
                 m.titulo,m.subtitulo,m.sinopse,m.preco,false,marcaNome(),marcaWhats(),marca,
-                premium()?logoBmp:null,premium()?fundoBmp:null,loadCartaz(m.cartaz));
+                logoEfetiva(),premium()?fundoBmp:null,loadCartaz(m.cartaz));
             capa.setImageBitmap(Bitmap.createScaledBitmap(full,360,640,true));
             final BannerRenderer.Modelo mm=m;
             capa.setOnClickListener(v->{
@@ -545,12 +558,12 @@ public class MainActivity extends Activity {
     }
 
     String marcaNome(){
-        if(!premium()) return Config.MARCA_GRATIS;
+        if(!premium()) return "Norte TV";
         String n=edNome.getText().toString().trim();
-        return n.isEmpty() && dono() ? "Norte Coders" : n;
+        return n.isEmpty() && dono() ? "Norte TV" : n;
     }
     String marcaWhats(){
-        if(!premium()) return Config.WHATSAPP_GRATIS;
+        if(!premium()) return "93 99208-4808";
         String w=edWhats.getText().toString().trim();
         return w.isEmpty() && dono() ? "93 99208-4808" : w;
     }
@@ -559,12 +572,12 @@ public class MainActivity extends Activity {
         if(jogoMode) return BannerRenderer.renderJogos(formato,
             edTitulo.getText().toString().trim().isEmpty()?jogosTitulo:edTitulo.getText().toString(),
             jogosData,jogosBanner,marcaNome(),marcaWhats(),marca,
-            premium()?logoBmp:null,premium()?fundoBmp:null,loadCartaz("arte-futebol"));
+            logoEfetiva(),premium()?fundoBmp:null,loadCartaz("arte-futebol"));
         return BannerRenderer.render(modelo,formato,
             edTitulo.getText().toString(),edSub.getText().toString(),
             edSinopse.getText().toString(),edPreco.getText().toString(),
             cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca,
-            premium()?logoBmp:null,premium()?fundoBmp:null,arteBmp);
+            logoEfetiva(),premium()?fundoBmp:null,arteBmp);
     }
     void refreshPreview(){
         if(preview==null) return;
@@ -627,7 +640,7 @@ public class MainActivity extends Activity {
         } else if(p){
             java.text.SimpleDateFormat df=new java.text.SimpleDateFormat("dd/MM/yyyy",new Locale("pt","BR"));
             planoTxt.setText("⭐ Plano ativo até "+df.format(new Date(prefs.getLong("premiumUntil",0)))+" — sem anúncios, marca sua");
-        } else planoTxt.setText("Versão grátis com anúncios • marca "+Config.MARCA_GRATIS);
+        } else planoTxt.setText("Versão grátis com anúncios • logo Norte TV já aplicada");
         edNome.setEnabled(p); edWhats.setEnabled(p);
         if(!p){ edNome.setHint("Sua marca (só no plano pago)"); }
         refreshAd();
@@ -670,16 +683,18 @@ public class MainActivity extends Activity {
             for(String[] j: jogosBanner){
                 s.append("\n🕐 ").append(j[0]).append(" — ").append(j[1]).append(" x ").append(j[2]);
                 if(j.length>3 && !j[3].isEmpty()) s.append(" (").append(j[3]).append(")");
+                s.append("\n📺 Onde passa: ").append(j.length>4 && !j[4].isEmpty()?j[4]:"canal a confirmar");
             }
             s.append("\n\n").append(marcaNome());
             if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
             return s.toString();
         }
         StringBuilder s=new StringBuilder();
-        s.append("🎬 *").append(edTitulo.getText().toString().trim()).append("*\n");
+        boolean ehGame=modelo.id.equals("game");
+        s.append(ehGame?"🎮 *":"🎬 *").append(edTitulo.getText().toString().trim()).append("*\n");
         if(!edSub.getText().toString().trim().isEmpty()) s.append(edSub.getText().toString().trim()).append("\n");
         if(!edSinopse.getText().toString().trim().isEmpty())
-            s.append(modelo.lista?"\n📋 ":"\n*Sinopse:* ").append(edSinopse.getText().toString().trim()).append("\n");
+            s.append(modelo.lista?"\n📋 ":ehGame?"\n":"\n*Sinopse:* ").append(edSinopse.getText().toString().trim()).append("\n");
         if(!edPreco.getText().toString().trim().isEmpty())
             s.append("\n💰 ").append(edPreco.getText().toString().trim()).append("\n");
         s.append("\n").append(marcaNome());
@@ -822,7 +837,7 @@ public class MainActivity extends Activity {
     void pickFoto(int req){
         if(!premium()){
             dialog("Recurso do plano pago ⭐",
-                "No plano pago você coloca a foto da sua logo e foto de fundo nos banners, sem propaganda. No grátis, a marca é Norte Banners.",
+                "No plano pago você coloca a foto da sua logo e foto de fundo nos banners, sem propaganda. No grátis, vai a logo Norte TV.",
                 "Ver planos",this::showPlanos,"Continuar grátis",null);
             return;
         }
@@ -861,7 +876,7 @@ public class MainActivity extends Activity {
 
     // ---------- catálogo (filmes/séries/jogos para compartilhar) ----------
     static final String CATALOGO_RESERVA =
-        "{\"atualizadoEm\":\"2026-12-18\",\"jogos\":[{\"horario\":\"14h00\",\"mandante\":\"Kasımpaşa\",\"visitante\":\"Fenerbahçe\",\"campeonato\":\"Campeonato Turco\"},{\"horario\":\"14h30\",\"mandante\":\"Frosinone\",\"visitante\":\"Lazio\",\"campeonato\":\"Serie A\"},{\"horario\":\"16h30\",\"mandante\":\"Bayern de Munique\",\"visitante\":\"Werder Bremen\",\"campeonato\":\"Bundesliga\"},{\"horario\":\"16h45\",\"mandante\":\"Lecce\",\"visitante\":\"Inter de Milão\",\"campeonato\":\"Serie A\"},{\"horario\":\"17h00\",\"mandante\":\"West Bromwich\",\"visitante\":\"Sheffield United\",\"campeonato\":\"Championship\"},{\"horario\":\"23h00\",\"mandante\":\"Vancouver Whitecaps\",\"visitante\":\"New England\",\"campeonato\":\"Final MLS\"}],\"itens\":[{\"categoria\":\"Em alta\",\"titulo\":\"Vingadores: Doutor Destino\",\"sinopse\":\"Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg\",\"reserva\":\"vingadores\"},{\"categoria\":\"Em alta\",\"titulo\":\"Duna: Parte Três\",\"sinopse\":\"Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg\",\"reserva\":\"duna\"},{\"categoria\":\"Em alta\",\"titulo\":\"Homem-Aranha: Brand New Day\",\"sinopse\":\"Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg\",\"reserva\":\"homem-aranha\"},{\"categoria\":\"Em alta\",\"titulo\":\"Meu Malvado Favorito 4\",\"sinopse\":\"Gru, os Minions e a família em uma confusão atrás da outra para toda a família.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg\",\"reserva\":\"malvado-favorito\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Orgulho e Preconceito\",\"sinopse\":\"Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg\",\"reserva\":\"orgulho\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Ray Gunn\",\"sinopse\":\"Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp\",\"reserva\":\"ray-gunn\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Emily em Paris — 6ª temporada\",\"sinopse\":\"Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp\",\"reserva\":\"emily\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"As Novas Desventuras de Cliff Booth\",\"sinopse\":\"Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg\",\"reserva\":\"cliff-booth\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Patrulha Canina: O Filme\",\"sinopse\":\"Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/I/91NsI4pucIL.jpg\",\"reserva\":\"patrulha-canina\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Maxton Hall — 3ª temporada\",\"sinopse\":\"Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg\",\"reserva\":\"maxton-hall\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Missão Resgate de Natal\",\"sinopse\":\"Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg\",\"reserva\":\"missao-natal\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Beast Games — 3ª temporada\",\"sinopse\":\"MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp\",\"reserva\":\"beast-games\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"The Walking Dead: Dead City — 3ª temporada\",\"sinopse\":\"Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp\",\"reserva\":\"dead-city\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Only Murders in the Building — 6ª temporada\",\"sinopse\":\"O trio de detetives vai a Londres investigar um novo mistério, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg\",\"reserva\":\"only-murders\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Bad Monkey — 2ª temporada\",\"sinopse\":\"Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg\",\"reserva\":\"bad-monkey\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Jogos Vorazes: Amanhecer na Colheita\",\"sinopse\":\"A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg\",\"reserva\":\"jogos-vorazes\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Enfeitiçadas: Bem-Vindos a Hexe\",\"sinopse\":\"Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp\",\"reserva\":\"enfeiticadas\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"O Grinch\",\"sinopse\":\"O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg\",\"reserva\":\"grinch\"},{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogos de hoje — sexta, 18/12\",\"sinopse\":\"14h00 — Kasımpaşa x Fenerbahçe\\n14h30 — Frosinone x Lazio\\n16h30 — Bayern de Munique x Werder Bremen\\n16h45 — Lecce x Inter de Milão\\n17h00 — West Bromwich x Sheffield United\\n23h00 — Vancouver Whitecaps x New England (final MLS)\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\",\"imagem\":\"\",\"reserva\":\"arte-futebol\"}]}";
+        "{\"atualizadoEm\":\"2026-12-18\",\"jogos\":[{\"horario\":\"14h00\",\"mandante\":\"Kasımpaşa\",\"visitante\":\"Fenerbahçe\",\"campeonato\":\"Campeonato Turco\",\"canal\":\"Disney+ Premium\"},{\"horario\":\"14h30\",\"mandante\":\"Frosinone\",\"visitante\":\"Lazio\",\"campeonato\":\"Serie A\",\"canal\":\"ESPN e Disney+ Premium\"},{\"horario\":\"16h30\",\"mandante\":\"Bayern de Munique\",\"visitante\":\"Werder Bremen\",\"campeonato\":\"Bundesliga\",\"canal\":\"SporTV, Xsports e CazéTV (YouTube)\"},{\"horario\":\"16h45\",\"mandante\":\"Lecce\",\"visitante\":\"Inter de Milão\",\"campeonato\":\"Serie A\",\"canal\":\"ESPN e Disney+ Premium\"},{\"horario\":\"17h00\",\"mandante\":\"West Bromwich\",\"visitante\":\"Sheffield United\",\"campeonato\":\"Championship\",\"canal\":\"ESPN 4 e Disney+ Premium\"},{\"horario\":\"23h00\",\"mandante\":\"Vancouver Whitecaps\",\"visitante\":\"New England\",\"campeonato\":\"Final MLS\",\"canal\":\"Apple TV\"}],\"itens\":[{\"categoria\":\"Em alta\",\"titulo\":\"Vingadores: Doutor Destino\",\"sinopse\":\"Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg\",\"reserva\":\"vingadores\"},{\"categoria\":\"Em alta\",\"titulo\":\"Duna: Parte Três\",\"sinopse\":\"Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg\",\"reserva\":\"duna\"},{\"categoria\":\"Em alta\",\"titulo\":\"Homem-Aranha: Brand New Day\",\"sinopse\":\"Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg\",\"reserva\":\"homem-aranha\"},{\"categoria\":\"Em alta\",\"titulo\":\"Meu Malvado Favorito 4\",\"sinopse\":\"Gru, os Minions e a família em uma confusão atrás da outra para toda a família.\",\"plataforma\":\"Em alta\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg\",\"reserva\":\"malvado-favorito\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Orgulho e Preconceito\",\"sinopse\":\"Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg\",\"reserva\":\"orgulho\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Ray Gunn\",\"sinopse\":\"Animação de espionagem retrô que estreou hoje, 18 de dezembro, na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp\",\"reserva\":\"ray-gunn\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Emily em Paris — 6ª temporada\",\"sinopse\":\"Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.\",\"plataforma\":\"Netflix\",\"tipo\":\"serie\",\"imagem\":\"https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp\",\"reserva\":\"emily\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"As Novas Desventuras de Cliff Booth\",\"sinopse\":\"Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg\",\"reserva\":\"cliff-booth\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Patrulha Canina: O Filme\",\"sinopse\":\"Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.\",\"plataforma\":\"Netflix\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/I/91NsI4pucIL.jpg\",\"reserva\":\"patrulha-canina\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Maxton Hall — 3ª temporada\",\"sinopse\":\"Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg\",\"reserva\":\"maxton-hall\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Missão Resgate de Natal\",\"sinopse\":\"Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"filme\",\"imagem\":\"https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg\",\"reserva\":\"missao-natal\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Beast Games — 3ª temporada\",\"sinopse\":\"MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp\",\"reserva\":\"beast-games\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"The Walking Dead: Dead City — 3ª temporada\",\"sinopse\":\"Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.\",\"plataforma\":\"Prime Video\",\"tipo\":\"serie\",\"imagem\":\"https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp\",\"reserva\":\"dead-city\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Only Murders in the Building — 6ª temporada\",\"sinopse\":\"O trio de detetives vai a Londres investigar um novo mistério, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg\",\"reserva\":\"only-murders\"},{\"categoria\":\"Chegou essa semana\",\"titulo\":\"Bad Monkey — 2ª temporada\",\"sinopse\":\"Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.\",\"plataforma\":\"Disney+\",\"tipo\":\"serie\",\"imagem\":\"https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg\",\"reserva\":\"bad-monkey\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Jogos Vorazes: Amanhecer na Colheita\",\"sinopse\":\"A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg\",\"reserva\":\"jogos-vorazes\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"Enfeitiçadas: Bem-Vindos a Hexe\",\"sinopse\":\"Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp\",\"reserva\":\"enfeiticadas\"},{\"categoria\":\"Filmes no cinema\",\"titulo\":\"O Grinch\",\"sinopse\":\"O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.\",\"plataforma\":\"Cinema\",\"tipo\":\"filme\",\"imagem\":\"https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg\",\"reserva\":\"grinch\"},{\"categoria\":\"Jogos do dia\",\"titulo\":\"Jogos de hoje — sexta, 18/12\",\"sinopse\":\"14h00 — Kasımpaşa x Fenerbahçe • 📺 Disney+ Premium\\n14h30 — Frosinone x Lazio • 📺 ESPN e Disney+ Premium\\n16h30 — Bayern de Munique x Werder Bremen • 📺 SporTV, Xsports e CazéTV (YouTube)\\n16h45 — Lecce x Inter de Milão • 📺 ESPN e Disney+ Premium\\n17h00 — West Bromwich x Sheffield United • 📺 ESPN 4 e Disney+ Premium\\n23h00 — Vancouver Whitecaps x New England • 📺 Apple TV\",\"plataforma\":\"Futebol\",\"tipo\":\"jogo\",\"imagem\":\"\",\"reserva\":\"arte-futebol\"},{\"categoria\":\"Games\",\"titulo\":\"GTA VI\",\"sinopse\":\"O jogo mais aguardado dos últimos anos, lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.\",\"plataforma\":\"PS5 e Xbox Series X|S\",\"tipo\":\"game\",\"imagem\":\"\",\"reserva\":\"arte-gta-vi\"},{\"categoria\":\"Games\",\"titulo\":\"GTA V e GTA Online\",\"sinopse\":\"Los Santos continua bombando: modo história e GTA Online com a galera, golpes, carros e muita resenha. Arte de divulgação, não é arte oficial.\",\"plataforma\":\"PS5, Xbox e PC\",\"tipo\":\"game\",\"imagem\":\"\",\"reserva\":\"arte-gta-v\"},{\"categoria\":\"Games\",\"titulo\":\"EA Sports FC\",\"sinopse\":\"Futebol no videogame para jogar com os amigos: monte seu time, entre em campo e decida no controle. Arte de divulgação, não é arte oficial.\",\"plataforma\":\"PS5, Xbox e PC\",\"tipo\":\"game\",\"imagem\":\"\",\"reserva\":\"arte-fc\"},{\"categoria\":\"Games\",\"titulo\":\"Minecraft\",\"sinopse\":\"Construa, explore e sobreviva num mundo de blocos sem fim, sozinho ou com a galera. Arte de divulgação, não é arte oficial.\",\"plataforma\":\"Celular, PS5, Xbox e PC\",\"tipo\":\"game\",\"imagem\":\"\",\"reserva\":\"arte-minecraft\"}]}";
 
     Bitmap arteDoItem(JSONObject it){
         String url=it.optString("imagem");

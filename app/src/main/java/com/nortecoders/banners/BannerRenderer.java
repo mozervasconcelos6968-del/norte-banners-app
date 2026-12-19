@@ -25,6 +25,7 @@ public final class BannerRenderer {
         CARTAZES.put("top10","vingadores"); CARTAZES.put("top5","duna");
         CARTAZES.put("jogosdia","arte-futebol"); CARTAZES.put("seriestop","only-murders");
         CARTAZES.put("serielanc","only-murders"); CARTAZES.put("filmelanc","ray-gunn");
+        CARTAZES.put("game","arte-gta-vi");
     }
     public static final Modelo[] MODELOS = {
         new Modelo("filme","Filme mais assistido","MAIS ASSISTIDO","Vingadores: Doutor Destino","O filme mais assistido da semana",
@@ -63,6 +64,9 @@ public final class BannerRenderer {
         new Modelo("filmelanc","Lançamento de Filme","NOVO FILME","Ray Gunn","Acabou de estrear na Netflix",
             "Animação de espionagem retrô dos criadores de Os Incríveis. Prepare a pipoca!","",
             0xFF450A0A,0xFFEA580C,0xFFFFE082,false),
+        new Modelo("game","Games em alta","GAME EM ALTA","GTA VI","Games • PS5 e Xbox Series X|S",
+            "O jogo mais aguardado chegou! Arte de divulgação, não é arte oficial.","",
+            0xFF2A0A4A,0xFFDB2777,0xFF7DD3FC,false),
     };
 
     public enum Formato { STATUS(1080,1920,"Status"), FEED(1080,1350,"Feed"), QUADRADO(1080,1080,"Quadrado");
@@ -167,19 +171,7 @@ public final class BannerRenderer {
             c.drawText(preco.trim(),pad+w/2,y+f.w*0.082f,p); p.setTextAlign(Paint.Align.LEFT);
         }
         // logo do revendedor (só plano pago): canto superior direito
-        if (logo!=null) {
-            float tam=f.w*0.20f, x=f.w-tam-f.w*0.05f, yLogo=f.h*0.035f;
-            p.setColor(0xFFFFFFFF);
-            c.drawRoundRect(new RectF(x-6,yLogo-6,x+tam+6,yLogo+tam+6),36,36,p);
-            c.save();
-            Path clip=new Path();
-            clip.addRoundRect(new RectF(x,yLogo,x+tam,yLogo+tam),32,32,Path.Direction.CW);
-            c.clipPath(clip);
-            float esc=Math.max(tam/logo.getWidth(),tam/logo.getHeight());
-            float dw=logo.getWidth()*esc, dh=logo.getHeight()*esc;
-            c.drawBitmap(logo,null,new RectF(x+(tam-dw)/2,yLogo+(tam-dh)/2,x+(tam+dw)/2,yLogo+(tam+dh)/2),p);
-            c.restore();
-        }
+        if (logo!=null) drawLogo(c,p,f,logo);
         drawMarca(c,f,marcaNome,marcaWhats,marca,m.destaque);
         return bmp;
     }
@@ -187,7 +179,7 @@ public final class BannerRenderer {
 
     /** Banner profissional de Jogos do Dia: estádio ao fundo, cartões de
      *  vidro escuro com horário em selo dourado, times e campeonato.
-     *  jogos: cada linha "HHhMM|Mandante|Visitante|Campeonato". */
+     *  jogos: cada linha {horario, mandante, visitante, campeonato, canal onde passa}. */
     public static Bitmap renderJogos(Formato f, String titulo, String dataTxt,
             java.util.List<String[]> jogos, String marcaNome, String marcaWhats,
             Marca marca, Bitmap logo, Bitmap fundo, Bitmap estadio) {
@@ -233,7 +225,8 @@ public final class BannerRenderer {
         float cardH=max>0?Math.min(f.w*0.185f, area/max - f.w*0.022f):0;
         for(int i=0;i<max;i++){
             String[] j=jogos.get(i);
-            String hora=j.length>0?j[0]:"", casa=j.length>1?j[1]:"", fora=j.length>2?j[2]:"", camp=j.length>3?j[3]:"";
+            String hora=j.length>0?j[0]:"", casa=j.length>1?j[1]:"", fora=j.length>2?j[2]:"", camp=j.length>3?j[3]:"",
+                canal=j.length>4&&!j[4].trim().isEmpty()?j[4].trim():"canal a confirmar";
             // cartão de vidro
             p.setColor(0xB30A1A2E);
             c.drawRoundRect(new RectF(pad,y,f.w-pad,y+cardH),f.w*0.035f,f.w*0.035f,p);
@@ -254,28 +247,37 @@ public final class BannerRenderer {
             float fs=f.w*0.052f; p.setTextSize(fs);
             String linha=casa+"  x  "+fora;
             while(p.measureText(linha)>f.w-pad-tx-f.w*0.03f && fs>20){ fs-=2; p.setTextSize(fs); }
-            c.drawText(linha,tx,y+cardH*0.48f,p);
-            if(!camp.trim().isEmpty()){
-                p.setColor(0xFF9BE7B0); p.setTextSize(f.w*0.036f);
-                p.setTypeface(Typeface.DEFAULT);
-                c.drawText(camp.trim(),tx,y+cardH*0.78f,p);
-            }
+            c.drawText(linha,tx,y+cardH*0.40f,p);
+            p.setColor(0xFF9BE7B0); p.setTextSize(f.w*0.034f);
+            p.setTypeface(Typeface.DEFAULT);
+            if(!camp.trim().isEmpty()) c.drawText(camp.trim(),tx,y+cardH*0.65f,p);
+            p.setColor(0xFFFFD54F); p.setTextSize(f.w*0.036f);
+            p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD));
+            String linhaCanal="📺 "+canal;
+            float fsC=f.w*0.036f;
+            while(p.measureText(linhaCanal)>f.w-pad-tx-f.w*0.03f && fsC>18){ fsC-=2; p.setTextSize(fsC); }
+            c.drawText(linhaCanal,tx,y+cardH*0.88f,p);
             y+=cardH+f.w*0.022f;
         }
-        if(logo!=null){
-            float tam=f.w*0.18f, x=f.w-tam-f.w*0.05f, yLogo=f.h*0.035f;
-            p.setColor(0xFFFFFFFF);
-            c.drawRoundRect(new RectF(x-6,yLogo-6,x+tam+6,yLogo+tam+6),36,36,p);
-            c.save(); Path clip=new Path();
-            clip.addRoundRect(new RectF(x,yLogo,x+tam,yLogo+tam),32,32,Path.Direction.CW);
-            c.clipPath(clip);
-            float esc=Math.max(tam/logo.getWidth(),tam/logo.getHeight());
-            float dw=logo.getWidth()*esc, dh=logo.getHeight()*esc;
-            c.drawBitmap(logo,null,new RectF(x+(tam-dw)/2,yLogo+(tam-dh)/2,x+(tam+dw)/2,yLogo+(tam+dh)/2),p);
-            c.restore();
-        }
+        if(logo!=null) drawLogo(c,p,f,logo);
         drawMarca(c,f,marcaNome,marcaWhats,marca,0xFFFFD54F);
         return bmp;
+    }
+
+    /** Logo no canto superior direito, inteira (sem cortar logo larga),
+     *  sobre cartao branco arredondado. */
+    private static void drawLogo(Canvas c, Paint p, Formato f, Bitmap logo){
+        float boxW=f.w*0.31f, boxH=f.w*0.17f;
+        float x=f.w-boxW-f.w*0.05f, yLogo=f.h*0.030f;
+        p.setColor(0xFFFFFFFF);
+        c.drawRoundRect(new RectF(x,yLogo,x+boxW,yLogo+boxH),36,36,p);
+        float esc=Math.min((boxW-16)/logo.getWidth(),(boxH-16)/logo.getHeight());
+        float dw=logo.getWidth()*esc, dh=logo.getHeight()*esc;
+        c.save(); Path clip=new Path();
+        clip.addRoundRect(new RectF(x,yLogo,x+boxW,yLogo+boxH),36,36,Path.Direction.CW);
+        c.clipPath(clip);
+        c.drawBitmap(logo,null,new RectF(x+(boxW-dw)/2,yLogo+(boxH-dh)/2,x+(boxW+dw)/2,yLogo+(boxH+dh)/2),p);
+        c.restore();
     }
 
     private static void drawMarca(Canvas c, Formato f, String nome, String whats, Marca marca, int destaque){

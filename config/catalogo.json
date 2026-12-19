@@ -1,5 +1,5 @@
 {
- "nota": "Catalogo do Norte Banners atualizado todo dia pela rotina das 07:00 (America/Belem): jogos reais do dia em 'jogos' + filmes/series em 'itens' com cartaz por URL publica e reserva embutida. O app le este arquivo ao abrir; se a rotina falhar, mostra o ultimo catalogo valido com a data. Plataforma so em texto.",
+ "nota": "Catalogo do Norte Banners atualizado todo dia pela rotina das 07:30 (America/Belem): jogos reais do dia em 'jogos' (com 'canal' = onde vai passar; sem confirmacao, 'canal a confirmar') + filmes/series/games em 'itens' com cartaz por URL publica e reserva embutida. O app le este arquivo ao abrir; se a rotina falhar, mostra o ultimo catalogo valido com a data. Plataforma so em texto.",
  "itens": [
   {
    "categoria": "Em alta",
@@ -166,11 +166,47 @@
   {
    "categoria": "Jogos do dia",
    "titulo": "Jogos de hoje — sexta, 18/12",
-   "sinopse": "14h00 — Kasımpaşa x Fenerbahçe\n14h30 — Frosinone x Lazio\n16h30 — Bayern de Munique x Werder Bremen\n16h45 — Lecce x Inter de Milão\n17h00 — West Bromwich x Sheffield United\n23h00 — Vancouver Whitecaps x New England (final MLS)",
+   "sinopse": "14h00 — Kasımpaşa x Fenerbahçe • 📺 Disney+ Premium\n14h30 — Frosinone x Lazio • 📺 ESPN e Disney+ Premium\n16h30 — Bayern de Munique x Werder Bremen • 📺 SporTV, Xsports e CazéTV (YouTube)\n16h45 — Lecce x Inter de Milão • 📺 ESPN e Disney+ Premium\n17h00 — West Bromwich x Sheffield United • 📺 ESPN 4 e Disney+ Premium\n23h00 — Vancouver Whitecaps x New England • 📺 Apple TV",
    "plataforma": "Futebol",
    "tipo": "jogo",
    "imagem": "",
    "reserva": "arte-futebol"
+  },
+  {
+   "categoria": "Games",
+   "titulo": "GTA VI",
+   "sinopse": "O jogo mais aguardado dos últimos anos, lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.",
+   "plataforma": "PS5 e Xbox Series X|S",
+   "tipo": "game",
+   "imagem": "",
+   "reserva": "arte-gta-vi"
+  },
+  {
+   "categoria": "Games",
+   "titulo": "GTA V e GTA Online",
+   "sinopse": "Los Santos continua bombando: modo história e GTA Online com a galera, golpes, carros e muita resenha. Arte de divulgação, não é arte oficial.",
+   "plataforma": "PS5, Xbox e PC",
+   "tipo": "game",
+   "imagem": "",
+   "reserva": "arte-gta-v"
+  },
+  {
+   "categoria": "Games",
+   "titulo": "EA Sports FC",
+   "sinopse": "Futebol no videogame para jogar com os amigos: monte seu time, entre em campo e decida no controle. Arte de divulgação, não é arte oficial.",
+   "plataforma": "PS5, Xbox e PC",
+   "tipo": "game",
+   "imagem": "",
+   "reserva": "arte-fc"
+  },
+  {
+   "categoria": "Games",
+   "titulo": "Minecraft",
+   "sinopse": "Construa, explore e sobreviva num mundo de blocos sem fim, sozinho ou com a galera. Arte de divulgação, não é arte oficial.",
+   "plataforma": "Celular, PS5, Xbox e PC",
+   "tipo": "game",
+   "imagem": "",
+   "reserva": "arte-minecraft"
   }
  ],
  "atualizadoEm": "2026-12-18",
@@ -179,37 +215,43 @@
    "horario": "14h00",
    "mandante": "Kasımpaşa",
    "visitante": "Fenerbahçe",
-   "campeonato": "Campeonato Turco"
+   "campeonato": "Campeonato Turco",
+   "canal": "Disney+ Premium"
   },
   {
    "horario": "14h30",
    "mandante": "Frosinone",
    "visitante": "Lazio",
-   "campeonato": "Serie A"
+   "campeonato": "Serie A",
+   "canal": "ESPN e Disney+ Premium"
   },
   {
    "horario": "16h30",
    "mandante": "Bayern de Munique",
    "visitante": "Werder Bremen",
-   "campeonato": "Bundesliga"
+   "campeonato": "Bundesliga",
+   "canal": "SporTV, Xsports e CazéTV (YouTube)"
   },
   {
    "horario": "16h45",
    "mandante": "Lecce",
    "visitante": "Inter de Milão",
-   "campeonato": "Serie A"
+   "campeonato": "Serie A",
+   "canal": "ESPN e Disney+ Premium"
   },
   {
    "horario": "17h00",
    "mandante": "West Bromwich",
    "visitante": "Sheffield United",
-   "campeonato": "Championship"
+   "campeonato": "Championship",
+   "canal": "ESPN 4 e Disney+ Premium"
   },
   {
    "horario": "23h00",
    "mandante": "Vancouver Whitecaps",
    "visitante": "New England",
-   "campeonato": "Final MLS"
+   "campeonato": "Final MLS",
+   "canal": "Apple TV"
   }
  ]
 }
