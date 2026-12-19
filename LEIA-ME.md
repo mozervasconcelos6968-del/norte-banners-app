@@ -73,3 +73,8 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - **Categoria Games:** GTA VI (lançado em 19/11/2026 para PS5 e Xbox Series X|S), GTA V e GTA Online, EA Sports FC e Minecraft, com arte de divulgação própria (não é arte oficial, dito no texto), nome e texto pronto para WhatsApp igual aos filmes.
 - **Jogos do Dia com canal:** cada jogo mostra onde vai passar (canal/plataforma) no cartão da grade, no banner compartilhável e no texto copiado. `config/catalogo.json` ganhou o campo `canal` em cada jogo e a rotina diária `norte-banners-catalogo-diario` (~07:30 America/Belem) pesquisa e preenche o canal; sem confirmação, escreve "canal a confirmar", nunca inventa.
 - Mesma assinatura permanente da v1.0.7: instala por cima mantendo dados. Aguardando reteste do dono no aparelho.
+
+## v1.0.9 (18/12/2026) — marca Norte Coders no banner padrão
+- Pedido do dono: logo da Norte Coders (não Norte TV), só o nome Norte Coders no banner compartilhado, sem o número de WhatsApp dele — no lugar do número vai o site nortecoders.com.br (banner e legenda).
+- Na versão paga, a pessoa coloca a logo dela, o nome da empresa dela e o WhatsApp dela.
+- Modo dono continua liberando tudo sem propaganda. Mesma assinatura permanente: instala por cima mantendo dados. Aguardando reteste do dono no aparelho.

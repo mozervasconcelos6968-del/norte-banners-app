@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
             return BitmapFactory.decodeStream(in);
         }catch(Exception e){ return null; }
     }
-    // Logo do dono (Norte TV) ja aplicada por padrao em todo banner,
+    // Logo Norte Coders ja aplicada por padrao em todo banner,
     // sem ativar nada nem adicionar foto. No plano pago, a foto da logo
     // do revendedor substitui a padrao; pago sem logo propria fica sem
     // a logo do dono (a marca e a dele, nome/WhatsApp editaveis).
@@ -558,14 +558,14 @@ public class MainActivity extends Activity {
     }
 
     String marcaNome(){
-        if(!premium()) return "Norte TV";
+        if(!premium()) return "Norte Coders";
         String n=edNome.getText().toString().trim();
-        return n.isEmpty() && dono() ? "Norte TV" : n;
+        return dono() && (n.isEmpty() || n.equals("Norte TV")) ? "Norte Coders" : n;
     }
     String marcaWhats(){
-        if(!premium()) return "93 99208-4808";
+        if(!premium()) return "nortecoders.com.br";
         String w=edWhats.getText().toString().trim();
-        return w.isEmpty() && dono() ? "93 99208-4808" : w;
+        return dono() && (w.isEmpty() || w.contains("99208")) ? "nortecoders.com.br" : w;
     }
 
     Bitmap currentBitmap(){
@@ -640,7 +640,7 @@ public class MainActivity extends Activity {
         } else if(p){
             java.text.SimpleDateFormat df=new java.text.SimpleDateFormat("dd/MM/yyyy",new Locale("pt","BR"));
             planoTxt.setText("⭐ Plano ativo até "+df.format(new Date(prefs.getLong("premiumUntil",0)))+" — sem anúncios, marca sua");
-        } else planoTxt.setText("Versão grátis com anúncios • logo Norte TV já aplicada");
+        } else planoTxt.setText("Versão grátis com anúncios • logo Norte Coders já aplicada");
         edNome.setEnabled(p); edWhats.setEnabled(p);
         if(!p){ edNome.setHint("Sua marca (só no plano pago)"); }
         refreshAd();
@@ -686,7 +686,7 @@ public class MainActivity extends Activity {
                 s.append("\n📺 Onde passa: ").append(j.length>4 && !j[4].isEmpty()?j[4]:"canal a confirmar");
             }
             s.append("\n\n").append(marcaNome());
-            if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
+            if(!marcaWhats().isEmpty()) s.append(marcaWhats().contains(".com")?"\n🌐 ":"\n📲 WhatsApp: ").append(marcaWhats());
             return s.toString();
         }
         StringBuilder s=new StringBuilder();
@@ -698,7 +698,7 @@ public class MainActivity extends Activity {
         if(!edPreco.getText().toString().trim().isEmpty())
             s.append("\n💰 ").append(edPreco.getText().toString().trim()).append("\n");
         s.append("\n").append(marcaNome());
-        if(!marcaWhats().isEmpty()) s.append("\n📲 WhatsApp: ").append(marcaWhats());
+        if(!marcaWhats().isEmpty()) s.append(marcaWhats().contains(".com")?"\n🌐 ":"\n📲 WhatsApp: ").append(marcaWhats());
         return s.toString();
     }
     File saveCachePng() throws Exception {
@@ -837,7 +837,7 @@ public class MainActivity extends Activity {
     void pickFoto(int req){
         if(!premium()){
             dialog("Recurso do plano pago ⭐",
-                "No plano pago você coloca a foto da sua logo e foto de fundo nos banners, sem propaganda. No grátis, vai a logo Norte TV.",
+                "No plano pago você coloca a foto da sua logo e foto de fundo nos banners, sem propaganda. No grátis, vai a logo Norte Coders.",
                 "Ver planos",this::showPlanos,"Continuar grátis",null);
             return;
         }
