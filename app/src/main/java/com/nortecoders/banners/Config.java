@@ -42,4 +42,7 @@ public final class Config {
 
     // Limite de frequência do intersticial (política do AdMob).
     public static final long INTERSTITIAL_MIN_INTERVAL_MS = 60_000;
+    // Propaganda própria: intervalo menor para aparecer também ao
+    // compartilhar/baixar logo depois de abrir (pedido do dono).
+    public static final long HOUSE_MIN_INTERVAL_MS = 15_000;
 }

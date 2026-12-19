@@ -40,3 +40,10 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - Troca automática para AdMob sem nova versão: editar `config/ads.json` no repositório mudando `"adsMode": "house"` para `"admob"`; o app lê ao abrir.
 - Atualização automática lê `config/versao.json` no repositório.
 - House ads em rodízio: plano pago do Norte Banners, Norte Gestor e Norte Painel, com botão para o WhatsApp 93 99208-4808. Sem mencionar IPTV.
+
+## Correção v1.0.3 (18/12/2026) — propaganda própria não aparecia
+- Causa: a faixa de propaganda ficava no fim da página que rola (depois de todos os campos e botões), então na tela inicial o dono não via nada; a tela cheia ao abrir também demorava e podia passar despercebida.
+- Correção: faixa FIXA embaixo, fora da área que rola, sempre visível no grátis com rótulo "Propaganda", rodízio a cada 15 segundos (plano pago, Norte Gestor, Norte Painel) e toque abrindo WhatsApp 93 99208-4808 ou os planos. Tela cheia ao abrir em 1,5s, sem fechar sozinha (só sai tocando em "Continuar grátis" ou no botão da propaganda). Ao compartilhar/baixar, propaganda própria respeita intervalo de 15s (AdMob continua 60s).
+- No pago, faixa e tela cheia somem. Troca remota house->admob em `config/ads.json` continua igual; IDs reais do AdMob em `Config.java`.
+- Atualização automática agora compara com a versão instalada (antes era número fixo).
+- Aguardando reteste do dono no aparelho; não afirmar que funciona lá antes disso.

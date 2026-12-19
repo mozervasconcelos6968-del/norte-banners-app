@@ -49,7 +49,9 @@ public class MainActivity extends Activity {
         MobileAds.initialize(this, s -> {});
         buildUi();
         refresh();
-        if (!premium()){ loadAds(); handler.postDelayed(() -> showInterstitial(null), 2500); }
+        if (!premium()){ loadAds(); handler.postDelayed(() -> {
+            if(!isFinishing() && !isDestroyed() && !premium()) showInterstitial(null);
+        }, 1500); }
         checkUpdate(); fetchAdsConfig();
         checkPremiumBackend();
     }
@@ -159,9 +161,17 @@ public class MainActivity extends Activity {
         Button bCopy=btn("📋 Copiar legenda com sinopse",CARD,TXT);
         bCopy.setOnClickListener(v->copyLegenda()); root.addView(bCopy);
 
-        adBox=new LinearLayout(this); adBox.setGravity(Gravity.CENTER);
-        root.addView(adBox);
-        setContentView(scroll);
+        // Faixa de propaganda FIXA embaixo, fora da área que rola:
+        // na v1.0.2 ela ficava no fim do formulário e o dono não via.
+        adBox=new LinearLayout(this); adBox.setOrientation(LinearLayout.VERTICAL);
+        adBox.setGravity(Gravity.CENTER);
+        adBox.setBackgroundColor(0xFF171038);
+        adBox.setPadding(dp(12),dp(8),dp(12),dp(8));
+        LinearLayout tela=new LinearLayout(this); tela.setOrientation(LinearLayout.VERTICAL);
+        tela.setBackgroundColor(BG);
+        tela.addView(scroll,new LinearLayout.LayoutParams(-1,0,1f));
+        tela.addView(adBox,new LinearLayout.LayoutParams(-1,-2));
+        setContentView(tela);
     }
 
     void pickModelo(int i){
@@ -196,21 +206,36 @@ public class MainActivity extends Activity {
         } else planoTxt.setText("Versão grátis com anúncios • marca "+Config.MARCA_GRATIS);
         edNome.setEnabled(p); edWhats.setEnabled(p);
         if(!p){ edNome.setHint("Sua marca (só no plano pago)"); }
-        adBox.removeAllViews();
-        if(!p){
-            if(houseAds){
-                String[] h=HOUSE[houseIdx % HOUSE.length];
-                Button hb=btn(h[0]+("whats".equals(h[2])?" — chamar no WhatsApp":" — toque para assinar"),0xFF2A2160,GOLD);
-                hb.setTextSize(13); hb.setOnClickListener(v->{ if("whats".equals(h[2])) openWhats(); else showPlanos(); });
-                adBox.addView(hb);
-            } else {
-                AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
-                ad.setAdUnitId(Config.ADMOB_BANNER_ID);
-                ad.loadAd(new AdRequest.Builder().build()); adBox.addView(ad);
-            }
-        }
+        refreshAd();
         refreshPreview();
     }
+    // Faixa fixa de baixo: sempre visível no grátis, some no pago.
+    void refreshAd(){
+        if(adBox==null) return;
+        adBox.removeAllViews();
+        if(premium()){ adBox.setVisibility(View.GONE); return; }
+        adBox.setVisibility(View.VISIBLE);
+        if(houseAds){
+            String[] h=HOUSE[houseIdx % HOUSE.length];
+            TextView rotulo=label("Propaganda",10,MUT,true);
+            TextView titulo=label(h[0],16,GOLD,true);
+            TextView chamada=label("whats".equals(h[2])
+                ? "Toque para chamar no WhatsApp 93 99208-4808"
+                : "Toque para assinar e tirar os anúncios",13,TXT,false);
+            adBox.addView(rotulo); adBox.addView(titulo); adBox.addView(chamada);
+            adBox.setOnClickListener(v->{ if("whats".equals(h[2])) openWhats(); else showPlanos(); });
+            handler.removeCallbacks(rodizio);
+            handler.postDelayed(rodizio,15000);
+        } else {
+            adBox.setOnClickListener(null);
+            AdView ad=new AdView(this); ad.setAdSize(AdSize.BANNER);
+            ad.setAdUnitId(Config.ADMOB_BANNER_ID);
+            ad.loadAd(new AdRequest.Builder().build()); adBox.addView(ad);
+        }
+    }
+    final Runnable rodizio=()->{
+        if(!premium() && houseAds){ houseIdx++; refreshAd(); }
+    };
 
     String legenda(){
         StringBuilder s=new StringBuilder();
@@ -281,7 +306,7 @@ public class MainActivity extends Activity {
         if (premium()){ next.run(); return; }
         if (houseAds){
             long now=System.currentTimeMillis();
-            if (now-lastInterstitial < Config.INTERSTITIAL_MIN_INTERVAL_MS){ next.run(); return; }
+            if (now-lastInterstitial < Config.HOUSE_MIN_INTERVAL_MS){ next.run(); return; }
             showHouseInterstitial(next); return;
         }
         if (interstitial==null){ next.run(); return; }
@@ -292,10 +317,11 @@ public class MainActivity extends Activity {
     void showHouseInterstitial(Runnable next){
         lastInterstitial=System.currentTimeMillis();
         String[] h=HOUSE[houseIdx++ % HOUSE.length];
-        dialog(h[0],h[1],"whats".equals(h[2])?"📲 Chamar no WhatsApp":"⭐ Assinar agora",
+        Dialog d=dialog(h[0],h[1],"whats".equals(h[2])?"📲 Chamar no WhatsApp 93 99208-4808":"⭐ Assinar agora",
             ()->{ if("whats".equals(h[2])) openWhats(); else showPlanos(); if(next!=null) next.run(); },
             "Continuar grátis",next);
-        refresh();
+        d.setCancelable(false);
+        refreshAd();
     }
     void openWhats(){
         try{ startActivity(new Intent(Intent.ACTION_VIEW,
@@ -422,7 +448,7 @@ public class MainActivity extends Activity {
     void ativar(int dias){
         long base=Math.max(System.currentTimeMillis(),prefs.getLong("premiumUntil",0));
         prefs.edit().putLong("premiumUntil",base+dias*86400000L).apply();
-        toast("Plano ativado ⭐"); refresh();
+        toast("Plano ativado ⭐"); handler.removeCallbacks(rodizio); refresh();
     }
     JSONObject postBackend(JSONObject body) throws Exception {
         HttpURLConnection c=(HttpURLConnection)new URL(Config.BACKEND_URL).openConnection();
@@ -453,7 +479,8 @@ public class MainActivity extends Activity {
                 JSONObject j=new JSONObject(s.toString());
                 int vc=j.optInt("versionCode",1);
                 String apk=j.optString("apkUrl","");
-                if (vc>3 && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
+                int instalada=1; try{ instalada=(int)getPackageManager().getPackageInfo(getPackageName(),0).getLongVersionCode(); }catch(Exception ignored){}
+                if (vc>instalada && !apk.isEmpty()) handler.post(()->dialog("Atualização disponível",
                     j.optString("novidades","Nova versão do Norte Banners pronta para baixar."),
                     "Baixar agora",()->startActivity(new Intent(Intent.ACTION_VIEW,Uri.parse(apk))),
                     "Depois",null));
@@ -462,7 +489,7 @@ public class MainActivity extends Activity {
     }
 
     // ---------- janelas no estilo do aplicativo ----------
-    void dialog(String titulo,String msg,String b1,Runnable a1,String b2,Runnable a2){
+    Dialog dialog(String titulo,String msg,String b1,Runnable a1,String b2,Runnable a2){
         Dialog d=new Dialog(this);
         LinearLayout box=new LinearLayout(this); box.setOrientation(LinearLayout.VERTICAL);
         box.setPadding(dp(22),dp(20),dp(22),dp(16));
@@ -485,6 +512,7 @@ public class MainActivity extends Activity {
             d.getWindow().setLayout((int)(getResources().getDisplayMetrics().widthPixels*0.9),-2);
         }
         d.show();
+        return d;
     }
     void toast(String t){ Toast.makeText(this,t,Toast.LENGTH_LONG).show(); }
 }
