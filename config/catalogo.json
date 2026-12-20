@@ -22,8 +22,8 @@
   {
    "categoria": "Em alta",
    "titulo": "Homem-Aranha: Brand New Day",
-   "sinopse": "Peter Parker enfrenta novos vilões em Nova York em uma das estreias mais comentadas do ano.",
-   "plataforma": "Em alta",
+   "sinopse": "Versão estendida em cartaz nos cinemas: Peter Parker enfrenta novos vilões em Nova York.",
+   "plataforma": "Cinema",
    "tipo": "filme",
    "imagem": "https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg",
    "reserva": "homem-aranha"
@@ -40,7 +40,7 @@
   {
    "categoria": "Chegou essa semana",
    "titulo": "Um Natal Quase Perfeito",
-   "sinopse": "Chegou hoje, 19 de dezembro, à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
+   "sinopse": "Chegou em 19 de dezembro à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
    "plataforma": "Netflix",
    "tipo": "filme",
    "imagem": "",
@@ -49,11 +49,47 @@
   {
    "categoria": "Chegou essa semana",
    "titulo": "Operação Natal",
-   "sinopse": "Chegou hoje, 19 de dezembro, ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
+   "sinopse": "Chegou em 19 de dezembro ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
    "plataforma": "Prime Video",
    "tipo": "filme",
    "imagem": "https://i0.wp.com/wp.trecobox.com.br/wp-content/uploads/2026/12/Operacao-Natal-Prime-Video.jpg?resize=1280%2C720&ssl=1",
    "reserva": "missao-natal"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Resident Evil",
+   "sinopse": "Chegou em 18 de dezembro à HBO Max: um entregador chega a Raccoon City bem na noite em que um surto transforma a cidade em caos.",
+   "plataforma": "HBO Max",
+   "tipo": "filme",
+   "imagem": "https://gizmodo.com/app/uploads/2026/05/Resident-Evil-teaser-poster-1.jpg",
+   "reserva": "dead-city"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Kung Fu Panda 1, 2 e 3",
+   "sinopse": "A trilogia chegou em 18 de dezembro à Netflix: Po e os Cinco Furiosos em maratona para toda a família nas férias.",
+   "plataforma": "Netflix",
+   "tipo": "filme",
+   "imagem": "https://image.tmdb.org/t/p/w500/uPw1GgVcmDPFIGYefe2F8bZMKhF.jpg",
+   "reserva": "malvado-favorito"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Os Jovens Titãs em Ação! — 9ª temporada",
+   "sinopse": "Novos episódios listados para hoje, 20 de dezembro, na HBO Max: Robin, Estelar, Ravena, Mutano e Ciborgue em confusões de heróis.",
+   "plataforma": "HBO Max",
+   "tipo": "serie",
+   "imagem": "https://holidatabase.com/TitleImages/TeenTitansGo1.png",
+   "reserva": "vingadores"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Percy Jackson e os Olimpianos — 3ª temporada",
+   "sinopse": "Temporada completa no Disney+ desde 11 de dezembro: Percy e os amigos em missão para resgatar Annabeth.",
+   "plataforma": "Disney+",
+   "tipo": "serie",
+   "imagem": "https://lumiere-a.akamaihd.net/v1/images/unknown-1_33e380e8.png?region=0,0,1080,1350",
+   "reserva": "jogos-vorazes"
   },
   {
    "categoria": "Chegou essa semana",
@@ -90,15 +126,6 @@
    "tipo": "filme",
    "imagem": "https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg",
    "reserva": "cliff-booth"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Patrulha Canina: O Filme",
-   "sinopse": "Chegou à Netflix em 11 de dezembro: Ryder e os filhotes em uma grande missão.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "https://m.media-amazon.com/images/I/91NsI4pucIL.jpg",
-   "reserva": "patrulha-canina"
   },
   {
    "categoria": "Chegou essa semana",
@@ -146,15 +173,6 @@
    "reserva": "only-murders"
   },
   {
-   "categoria": "Chegou essa semana",
-   "titulo": "Bad Monkey — 2ª temporada",
-   "sinopse": "Vince Vaughn volta como o detetive Andrew Yancy em novos casos na Flórida, no Disney+.",
-   "plataforma": "Disney+",
-   "tipo": "serie",
-   "imagem": "https://image.tmdb.org/t/p/w1280/oVT1SXNikAcPnRsGN7H9HBCteGc.jpg",
-   "reserva": "bad-monkey"
-  },
-  {
    "categoria": "Filmes no cinema",
    "titulo": "Jogos Vorazes: Amanhecer na Colheita",
    "sinopse": "A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.",
@@ -183,8 +201,8 @@
   },
   {
    "categoria": "Jogos do dia",
-   "titulo": "Jogos de hoje — sábado, 19/12",
-   "sinopse": "11h30 — Bayer Leverkusen x Eintracht Frankfurt • 📺 SporTV, SportyNet e SportyNet (YouTube)\n12h00 — Manchester City x Hull City • 📺 CazéTV (YouTube) e Disney+\n14h00 — Milan x Como • 📺 CazéTV (YouTube) e Disney+\n14h30 — Liverpool x Tottenham • 📺 ESPN e Disney+\n14h30 — RB Leipzig x Borussia Dortmund • 📺 XSports, SportyNet e Romário TV (YouTube)\n16h45 — Roma x Juventus • 📺 ESPN e Disney+\n17h00 — Barcelona x Real Sociedad • 📺 CazéTV (YouTube)",
+   "titulo": "Jogos de hoje — domingo, 20/12",
+   "sinopse": "11h30 — Freiburg x Stuttgart • 📺 SportyNet e Jovem Pan Esportes\n12h15 — Celta de Vigo x Atlético de Madrid • 📺 CazéTV (YouTube)\n13h00 — Al-Nassr x Al-Kholood • 📺 Band, SporTV, XSports e Canal GOAT\n13h30 — Arsenal x Manchester United • 📺 ESPN e Disney+ Premium\n15h30 — Ferroviária x Palmeiras • 📺 Globo (SP), SporTV, CazéTV e HBO Max\n16h45 — Atalanta x Napoli • 📺 SportyNet e SportyNet (YouTube)\n17h00 — Deportivo La Coruña x Real Madrid • 📺 CazéTV (YouTube)",
    "plataforma": "Futebol",
    "tipo": "jogo",
    "imagem": "",
@@ -227,54 +245,54 @@
    "reserva": "arte-minecraft"
   }
  ],
- "atualizadoEm": "2026-12-19",
+ "atualizadoEm": "2026-12-20",
  "jogos": [
   {
    "horario": "11h30",
-   "mandante": "Bayer Leverkusen",
-   "visitante": "Eintracht Frankfurt",
+   "mandante": "Freiburg",
+   "visitante": "Stuttgart",
    "campeonato": "Bundesliga",
-   "canal": "SporTV, SportyNet e SportyNet (YouTube)"
+   "canal": "SportyNet e Jovem Pan Esportes"
   },
   {
-   "horario": "12h00",
-   "mandante": "Manchester City",
-   "visitante": "Hull City",
+   "horario": "12h15",
+   "mandante": "Celta de Vigo",
+   "visitante": "Atlético de Madrid",
+   "campeonato": "La Liga",
+   "canal": "CazéTV (YouTube)"
+  },
+  {
+   "horario": "13h00",
+   "mandante": "Al-Nassr",
+   "visitante": "Al-Kholood",
+   "campeonato": "Supercopa Saudita",
+   "canal": "Band, SporTV, XSports e Canal GOAT"
+  },
+  {
+   "horario": "13h30",
+   "mandante": "Arsenal",
+   "visitante": "Manchester United",
    "campeonato": "Premier League",
-   "canal": "CazéTV (YouTube) e Disney+"
+   "canal": "ESPN e Disney+ Premium"
   },
   {
-   "horario": "14h00",
-   "mandante": "Milan",
-   "visitante": "Como",
-   "campeonato": "Serie A",
-   "canal": "CazéTV (YouTube) e Disney+"
-  },
-  {
-   "horario": "14h30",
-   "mandante": "Liverpool",
-   "visitante": "Tottenham",
-   "campeonato": "Premier League",
-   "canal": "ESPN e Disney+"
-  },
-  {
-   "horario": "14h30",
-   "mandante": "RB Leipzig",
-   "visitante": "Borussia Dortmund",
-   "campeonato": "Bundesliga",
-   "canal": "XSports, SportyNet e Romário TV (YouTube)"
+   "horario": "15h30",
+   "mandante": "Ferroviária",
+   "visitante": "Palmeiras",
+   "campeonato": "Paulistão Feminino (final)",
+   "canal": "Globo (SP), SporTV, CazéTV e HBO Max"
   },
   {
    "horario": "16h45",
-   "mandante": "Roma",
-   "visitante": "Juventus",
+   "mandante": "Atalanta",
+   "visitante": "Napoli",
    "campeonato": "Serie A",
-   "canal": "ESPN e Disney+"
+   "canal": "SportyNet e SportyNet (YouTube)"
   },
   {
    "horario": "17h00",
-   "mandante": "Barcelona",
-   "visitante": "Real Sociedad",
+   "mandante": "Deportivo La Coruña",
+   "visitante": "Real Madrid",
    "campeonato": "La Liga",
    "canal": "CazéTV (YouTube)"
   }
