@@ -18,12 +18,14 @@ import java.net.*;
 import java.util.*;
 
 public class MainActivity extends Activity {
-    static final int BG=0xFF0B0820, CARD=0xFF1B1440, ACCENT=0xFF00E5FF, GOLD=0xFFFFD54F, TXT=0xFFF5F3FF, MUT=0xFFB8B2D9;
+    static final int BG=0xFF050B18, CARD=0xFF0D1B33, ACCENT=0xFF2196F3, GOLD=0xFFFFD54F, TXT=0xFFF2F7FF, MUT=0xFF9FB6D8;
     SharedPreferences prefs;
     BannerRenderer.Modelo modelo = BannerRenderer.MODELOS[0];
     BannerRenderer.Formato formato = BannerRenderer.Formato.STATUS;
     BannerRenderer.Marca marca = BannerRenderer.Marca.RODAPE;
-    ImageView preview; TextView planoTxt, dataTxt; Button updateBar; LinearLayout adBox, contentBox, detailBox, editorBox, chipsBox;
+    ImageView preview; TextView planoTxt, dataTxt, legendaTxt, legendaCount, tituloPctTxt, escurecerTxt;
+    int tituloPct=100, escurecerPct=15, etapaAtual=0;
+    LinearLayout[] etapas=new LinearLayout[5]; Button[] etapaBtns=new Button[5]; Button proximoBtn; Button updateBar; LinearLayout adBox, contentBox, detailBox, editorBox, chipsBox;
     JSONArray catalogo; JSONArray jogosJson; String catalogData="";
     String categoriaAtual="Em alta"; boolean detalheAberto=false, jogoMode=false;
     java.util.List<String[]> jogosBanner=new ArrayList<>(); String jogosTitulo="Jogos de hoje", jogosData="";
@@ -211,53 +213,107 @@ public class MainActivity extends Activity {
         detailBox.setVisibility(View.GONE);
         Button bVoltar=btn("← Voltar para as categorias",CARD,TXT);
         bVoltar.setOnClickListener(v->voltar()); detailBox.addView(bVoltar);
+        // Previa ao vivo em moldura (fica visivel enquanto edita nas etapas)
         preview=new ImageView(this); preview.setAdjustViewBounds(true);
-        preview.setBackground(round(CARD,18,0xFF342A6B));
-        LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(430)); pp.setMargins(0,dp(8),0,dp(8));
+        preview.setBackground(round(0xFF000000,22,ACCENT));
+        LinearLayout.LayoutParams pp=new LinearLayout.LayoutParams(-1,dp(380)); pp.setMargins(dp(6),dp(8),dp(6),dp(8));
         preview.setLayoutParams(pp); preview.setScaleType(ImageView.ScaleType.FIT_CENTER);
         detailBox.addView(preview);
-        detailBox.addView(rowBtns(new String[]{"Status","Feed","Quadrado"},
-            i->{formato=BannerRenderer.Formato.values()[i];refreshPreview();}));
-        Button bShare=btn("📲 Compartilhar imagem + texto no WhatsApp",0xFF25D366,0xFF06281A);
-        bShare.setOnClickListener(v->withInterstitial(this::shareWhats)); detailBox.addView(bShare);
-        LinearLayout linhaAcoes=new LinearLayout(this); linhaAcoes.setOrientation(LinearLayout.HORIZONTAL);
-        Button bDown=btn("⬇ Baixar imagem",ACCENT,0xFF062A33);
+        // Barra de acoes: Baixar / Legenda / WhatsApp
+        LinearLayout barra=new LinearLayout(this); barra.setOrientation(LinearLayout.HORIZONTAL);
+        Button bDown=btn("⬇ Baixar",ACCENT,0xFFFFFFFF);
         bDown.setOnClickListener(v->withInterstitial(this::downloadPng));
-        Button bCopy=btn("📋 Copiar texto",CARD,TXT);
+        Button bCopy=btn("📋 Legenda",CARD,TXT);
         bCopy.setOnClickListener(v->copyLegenda());
-        for(Button b:new Button[]{bDown,bCopy}){
+        Button bShare=btn("📲 WhatsApp",0xFF25D366,0xFF06281A);
+        bShare.setOnClickListener(v->withInterstitial(this::shareWhats));
+        for(Button b:new Button[]{bDown,bCopy,bShare}){
             LinearLayout.LayoutParams blp=new LinearLayout.LayoutParams(0,-2,1f);
-            blp.setMargins(dp(3),dp(6),dp(3),dp(6)); b.setLayoutParams(blp); linhaAcoes.addView(b);
+            blp.setMargins(dp(3),dp(6),dp(3),dp(6)); b.setLayoutParams(blp); barra.addView(b);
         }
-        detailBox.addView(linhaAcoes);
-        Button bEditar=btn("✏️ Editar textos e marca (opcional)",CARD,GOLD);
-        bEditar.setOnClickListener(v->editorBox.setVisibility(
-            editorBox.getVisibility()==View.VISIBLE?View.GONE:View.VISIBLE));
-        detailBox.addView(bEditar);
-
+        detailBox.addView(barra);
+        // Editor em 5 etapas (modelo aprovado): Modelo, Textos, Marca, Estilo, Legenda
         editorBox=new LinearLayout(this); editorBox.setOrientation(LinearLayout.VERTICAL);
-        editorBox.setVisibility(View.GONE);
-        edTitulo=field("Título",modelo.titulo); editorBox.addView(edTitulo);
-        edSub=field("Subtítulo",modelo.subtitulo); editorBox.addView(edSub);
+        HorizontalScrollView hsEtapas=new HorizontalScrollView(this); hsEtapas.setHorizontalScrollBarEnabled(false);
+        LinearLayout abas=new LinearLayout(this); abas.setOrientation(LinearLayout.HORIZONTAL);
+        String[] nomesEtapas={"1 Modelo","2 Textos","3 Marca","4 Estilo","5 Legenda"};
+        for(int i=0;i<5;i++){
+            final int idx=i;
+            etapaBtns[i]=btn(nomesEtapas[i],CARD,TXT);
+            LinearLayout.LayoutParams alp=new LinearLayout.LayoutParams(-2,-2);
+            alp.setMargins(dp(3),dp(6),dp(3),dp(6)); etapaBtns[i].setLayoutParams(alp);
+            etapaBtns[i].setTextSize(13); etapaBtns[i].setPadding(dp(14),dp(10),dp(14),dp(10));
+            etapaBtns[i].setOnClickListener(v->mostrarEtapa(idx));
+            abas.addView(etapaBtns[i]);
+        }
+        hsEtapas.addView(abas); editorBox.addView(hsEtapas);
+        for(int i=0;i<5;i++){ etapas[i]=new LinearLayout(this); etapas[i].setOrientation(LinearLayout.VERTICAL); editorBox.addView(etapas[i]); }
+        // 1 Modelo: grade com selo de selecionado
+        etapas[0].addView(label("Escolha o modelo do banner",15,TXT,true));
+        for(int i=0;i<BannerRenderer.MODELOS.length;i+=2){
+            LinearLayout linhaM=new LinearLayout(this); linhaM.setOrientation(LinearLayout.HORIZONTAL);
+            for(int k=0;k<2;k++){
+                int idx=i+k; if(idx>=BannerRenderer.MODELOS.length) break;
+                BannerRenderer.Modelo mm=BannerRenderer.MODELOS[idx];
+                Button bm=btn((mm==modelo?"✓ ":"")+mm.nome+(mm.especial?" ⭐":""),mm==modelo?ACCENT:CARD,0xFFFFFFFF);
+                LinearLayout.LayoutParams mlp=new LinearLayout.LayoutParams(0,-2,1f);
+                mlp.setMargins(dp(3),dp(4),dp(3),dp(4)); bm.setLayoutParams(mlp); bm.setTextSize(12);
+                final int fi=idx; bm.setOnClickListener(v->pickModelo(fi));
+                linhaM.addView(bm);
+            }
+            etapas[0].addView(linhaM);
+        }
+        // 2 Textos
+        edTitulo=field("Título",modelo.titulo); etapas[1].addView(edTitulo);
+        edSub=field("Subtítulo",modelo.subtitulo); etapas[1].addView(edSub);
         edSinopse=field("Sinopse (vai no texto do WhatsApp)",modelo.sinopse);
-        edSinopse.setMinLines(2); editorBox.addView(edSinopse);
+        edSinopse.setMinLines(2); etapas[1].addView(edSinopse);
         cbSinopseBanner=new CheckBox(this);
         cbSinopseBanner.setText("Mostrar a sinopse também escrita no banner");
         cbSinopseBanner.setTextColor(TXT);
         cbSinopseBanner.setOnCheckedChangeListener((v,c)->refreshPreview());
-        editorBox.addView(cbSinopseBanner);
-        edPreco=field("Preço (opcional)",modelo.preco); editorBox.addView(edPreco);
-        editorBox.addView(label("Sua marca d'água",15,TXT,true));
+        etapas[1].addView(cbSinopseBanner);
+        edPreco=field("Preço (opcional)",modelo.preco); etapas[1].addView(edPreco);
+        // 3 Marca
+        etapas[2].addView(label("Sua marca d'água",15,TXT,true));
         edNome=field("Seu nome ou nome da sua loja",prefs.getString("marcaNome",""));
         edWhats=field("Seu WhatsApp",prefs.getString("marcaWhats",""));
-        editorBox.addView(edNome); editorBox.addView(edWhats);
-        editorBox.addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
+        etapas[2].addView(edNome); etapas[2].addView(edWhats);
+        etapas[2].addView(rowBtns(new String[]{"Rodapé","Diagonal","Canto","Rodapé+diag."},
             i->{marca=BannerRenderer.Marca.values()[i];refreshPreview();}));
         Button bLogo=btn("🖼 Adicionar foto da minha logo (plano pago)",CARD,GOLD);
-        bLogo.setOnClickListener(v->pickFoto(PICK_LOGO)); editorBox.addView(bLogo);
+        bLogo.setOnClickListener(v->pickFoto(PICK_LOGO)); etapas[2].addView(bLogo);
         Button bFundo=btn("🌄 Foto de fundo do banner (plano pago)",CARD,GOLD);
-        bFundo.setOnClickListener(v->pickFoto(PICK_FUNDO)); editorBox.addView(bFundo);
+        bFundo.setOnClickListener(v->pickFoto(PICK_FUNDO)); etapas[2].addView(bFundo);
+        // 4 Estilo: formato com proporcao + sliders
+        etapas[3].addView(label("Formato",15,TXT,true));
+        etapas[3].addView(rowBtns(new String[]{"▯ Status 9:16","▭ Feed 4:5","▢ Quadrado 1:1"},
+            i->{formato=BannerRenderer.Formato.values()[i];refreshPreview();}));
+        tituloPctTxt=label("Tamanho do título: 100%",14,TXT,true); etapas[3].addView(tituloPctTxt);
+        SeekBar sbTitulo=new SeekBar(this); sbTitulo.setMax(80); sbTitulo.setProgress(40);
+        sbTitulo.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+            public void onProgressChanged(SeekBar b,int prog,boolean user){ tituloPct=60+prog; tituloPctTxt.setText("Tamanho do título: "+tituloPct+"%"); refreshPreview(); }
+            public void onStartTrackingTouch(SeekBar b){} public void onStopTrackingTouch(SeekBar b){}
+        }); etapas[3].addView(sbTitulo);
+        escurecerTxt=label("Escurecer fundo: 15%",14,TXT,true); etapas[3].addView(escurecerTxt);
+        SeekBar sbEsc=new SeekBar(this); sbEsc.setMax(80); sbEsc.setProgress(15);
+        sbEsc.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener(){
+            public void onProgressChanged(SeekBar b,int prog,boolean user){ escurecerPct=prog; escurecerTxt.setText("Escurecer fundo: "+escurecerPct+"%"); refreshPreview(); }
+            public void onStartTrackingTouch(SeekBar b){} public void onStopTrackingTouch(SeekBar b){}
+        }); etapas[3].addView(sbEsc);
+        // 5 Legenda pronta + contador
+        etapas[4].addView(label("Legenda pronta para o WhatsApp",15,TXT,true));
+        legendaTxt=label("",14,TXT,false);
+        legendaTxt.setBackground(round(CARD,14,0xFF1E3A5F)); legendaTxt.setPadding(dp(14),dp(12),dp(14),dp(12));
+        etapas[4].addView(legendaTxt);
+        legendaCount=label("",12,MUT,false); etapas[4].addView(legendaCount);
+        Button bCopy2=btn("📋 Copiar legenda",ACCENT,0xFFFFFFFF);
+        bCopy2.setOnClickListener(v->copyLegenda()); etapas[4].addView(bCopy2);
+        proximoBtn=btn("Próximo →",ACCENT,0xFFFFFFFF);
+        proximoBtn.setOnClickListener(v->mostrarEtapa(Math.min(4,etapaAtual+1)));
+        editorBox.addView(proximoBtn);
         detailBox.addView(editorBox);
+        mostrarEtapa(1);
         root.addView(detailBox);
 
         // Faixa de propaganda FIXA embaixo, sempre visivel no gratis.
@@ -295,10 +351,20 @@ public class MainActivity extends Activity {
     @Override public void onBackPressed(){
         if(detalheAberto) voltar(); else super.onBackPressed();
     }
+    void mostrarEtapa(int idx){
+        etapaAtual=idx;
+        for(int i=0;i<5;i++){
+            if(etapas[i]!=null) etapas[i].setVisibility(i==idx?View.VISIBLE:View.GONE);
+            if(etapaBtns[i]!=null){ etapaBtns[i].setBackground(round(i==idx?ACCENT:CARD,16,0)); etapaBtns[i].setTextColor(0xFFFFFFFF); }
+        }
+        if(proximoBtn!=null) proximoBtn.setVisibility(idx>=4?View.GONE:View.VISIBLE);
+        refreshPreview();
+    }
     void mostrarDetalhe(){
         detalheAberto=true;
         contentBox.setVisibility(View.GONE); detailBox.setVisibility(View.VISIBLE);
-        editorBox.setVisibility(View.GONE);
+        editorBox.setVisibility(View.VISIBLE);
+        mostrarEtapa(1);
         refreshPreview();
     }
 
@@ -572,19 +638,21 @@ public class MainActivity extends Activity {
         if(jogoMode) return BannerRenderer.renderJogos(formato,
             edTitulo.getText().toString().trim().isEmpty()?jogosTitulo:edTitulo.getText().toString(),
             jogosData,jogosBanner,marcaNome(),marcaWhats(),marca,
-            logoEfetiva(),premium()?fundoBmp:null,loadCartaz("arte-futebol"));
+            logoEfetiva(),premium()?fundoBmp:null,loadCartaz("arte-futebol"),tituloPct,escurecerPct);
         return BannerRenderer.render(modelo,formato,
             edTitulo.getText().toString(),edSub.getText().toString(),
             edSinopse.getText().toString(),edPreco.getText().toString(),
             cbSinopseBanner.isChecked(),marcaNome(),marcaWhats(),marca,
-            logoEfetiva(),premium()?fundoBmp:null,arteBmp);
+            logoEfetiva(),premium()?fundoBmp:null,arteBmp,tituloPct,escurecerPct);
     }
     void refreshPreview(){
-        if(preview==null) return;
+        if(preview==null || edTitulo==null) return;
+        if(legendaTxt!=null){ String lg=legenda(); legendaTxt.setText(lg);
+            if(legendaCount!=null) legendaCount.setText(lg.length()+" caracteres"); }
         preview.setImageBitmap(currentBitmap());
         preview.post(()->{
             int w=preview.getWidth(); if(w<=0) return;
-            int h=Math.min(dp(620),(int)((float)w*formato.h/formato.w));
+            int h=Math.min(dp(460),(int)((float)w*formato.h/formato.w));
             LinearLayout.LayoutParams pp=(LinearLayout.LayoutParams)preview.getLayoutParams();
             if(pp.height!=h){ pp.height=h; preview.setLayoutParams(pp); }
         });

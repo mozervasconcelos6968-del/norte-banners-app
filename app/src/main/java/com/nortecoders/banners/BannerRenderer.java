@@ -84,11 +84,23 @@ public final class BannerRenderer {
             String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo) {
         return render(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,logo,fundo,null);
     }
+    public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
+            String sinopse, String preco, boolean sinopseNoBanner,
+            String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo, Bitmap arte,
+            int tituloPct, int escurecerPct) {
+        return renderInterno(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,logo,fundo,arte,tituloPct,escurecerPct);
+    }
     /** arte = cartaz do filme/série ou arte do tema (automática, embutida ou
      *  baixada do catálogo). Foto de fundo do plano pago substitui a arte. */
     public static Bitmap render(Modelo m, Formato f, String titulo, String subtitulo,
             String sinopse, String preco, boolean sinopseNoBanner,
             String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo, Bitmap arte) {
+        return renderInterno(m,f,titulo,subtitulo,sinopse,preco,sinopseNoBanner,marcaNome,marcaWhats,marca,logo,fundo,arte,100,0);
+    }
+    private static Bitmap renderInterno(Modelo m, Formato f, String titulo, String subtitulo,
+            String sinopse, String preco, boolean sinopseNoBanner,
+            String marcaNome, String marcaWhats, Marca marca, Bitmap logo, Bitmap fundo, Bitmap arte,
+            int tituloPct, int escurecerPct) {
         Bitmap bmp = Bitmap.createBitmap(f.w, f.h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -109,6 +121,7 @@ public final class BannerRenderer {
             p.setShader(new LinearGradient(0,f.h*0.45f,0,f.h,0x00000000,0xD9000000,Shader.TileMode.CLAMP));
             c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
         }
+        if (escurecerPct>0){ p.setColor(Color.argb(Math.min(200,escurecerPct*2),0,0,0)); c.drawRect(0,0,f.w,f.h,p); }
         // brilhos decorativos
         p.setColor(0x22FFFFFF);
         c.drawCircle(f.w*0.88f,f.h*0.10f,f.w*0.34f,p);
@@ -126,9 +139,9 @@ public final class BannerRenderer {
         c.drawText(selo,pad+seloW/2,y+f.w*0.062f,p); p.setTextAlign(Paint.Align.LEFT);
         y += f.h*0.11f;
         // título
-        p.setColor(Color.WHITE); p.setTextSize(f.w*0.105f);
+        p.setColor(Color.WHITE); p.setTextSize(f.w*0.105f*Math.max(60,Math.min(140,tituloPct))/100f);
         p.setShadowLayer(14,0,4,0xCC000000);
-        y = drawWrapped(c,p,titulo,pad,y,f.w-pad*2,f.w*0.125f,3);
+        y = drawWrapped(c,p,titulo,pad,y,f.w-pad*2,f.w*0.125f*Math.max(60,Math.min(140,tituloPct))/100f,3);
         // subtítulo
         p.setColor(m.destaque); p.setTextSize(f.w*0.055f);
         p.setTypeface(Typeface.create(Typeface.DEFAULT,Typeface.BOLD_ITALIC));
@@ -183,6 +196,11 @@ public final class BannerRenderer {
     public static Bitmap renderJogos(Formato f, String titulo, String dataTxt,
             java.util.List<String[]> jogos, String marcaNome, String marcaWhats,
             Marca marca, Bitmap logo, Bitmap fundo, Bitmap estadio) {
+        return renderJogos(f,titulo,dataTxt,jogos,marcaNome,marcaWhats,marca,logo,fundo,estadio,100,0);
+    }
+    public static Bitmap renderJogos(Formato f, String titulo, String dataTxt,
+            java.util.List<String[]> jogos, String marcaNome, String marcaWhats,
+            Marca marca, Bitmap logo, Bitmap fundo, Bitmap estadio, int tituloPct, int escurecerPct) {
         Bitmap bmp = Bitmap.createBitmap(f.w, f.h, Bitmap.Config.ARGB_8888);
         Canvas c = new Canvas(bmp);
         Paint p = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -198,6 +216,7 @@ public final class BannerRenderer {
         p.setShader(new LinearGradient(0,0,0,f.h,new int[]{0xE604101F,0x5904101F,0xB304101F},
             new float[]{0f,0.45f,1f},Shader.TileMode.CLAMP));
         c.drawRect(0,0,f.w,f.h,p); p.setShader(null);
+        if (escurecerPct>0){ p.setColor(Color.argb(Math.min(200,escurecerPct*2),0,0,0)); c.drawRect(0,0,f.w,f.h,p); }
         float pad=f.w*0.07f;
         // selo
         float y=f.h*0.055f;
@@ -210,7 +229,7 @@ public final class BannerRenderer {
         p.setColor(0xFF0B1F14); p.setTextAlign(Paint.Align.CENTER);
         c.drawText(selo,pad+seloW/2,y+f.w*0.062f,p); p.setTextAlign(Paint.Align.LEFT);
         y+=f.w*0.13f;
-        p.setColor(Color.WHITE); p.setTextSize(f.w*0.088f);
+        p.setColor(Color.WHITE); p.setTextSize(f.w*0.088f*Math.max(60,Math.min(140,tituloPct))/100f);
         p.setShadowLayer(16,0,4,0xCC000000);
         y=drawWrapped(c,p,titulo,pad,y,f.w-pad*2,f.w*0.105f,2);
         p.clearShadowLayer();

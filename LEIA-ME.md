@@ -78,3 +78,7 @@ Aplicativo Android de banners de filmes e jogos (nome neutro, sem mencionar IPTV
 - Pedido do dono: logo da Norte Coders (não Norte TV), só o nome Norte Coders no banner compartilhado, sem o número de WhatsApp dele — no lugar do número vai o site nortecoders.com.br (banner e legenda).
 - Na versão paga, a pessoa coloca a logo dela, o nome da empresa dela e o WhatsApp dela.
 - Modo dono continua liberando tudo sem propaganda. Mesma assinatura permanente: instala por cima mantendo dados. Aguardando reteste do dono no aparelho.
+
+## v1.1.0 (20/12/2026) — interface nova aprovada pelo dono
+- Modelo aprovado pelo dono aplicado no app: padrão azul/preto Norte Coders, prévia ao vivo em moldura visível enquanto edita, editor em 5 etapas com abas numeradas (Modelo, Textos, Marca, Estilo, Legenda) e botão Próximo, modelos com selo ✓ de selecionado, formato com proporção (Status 9:16, Feed 4:5, Quadrado 1:1), sliders de tamanho do título e escurecer fundo (valem no banner gerado, inclusive Jogos do Dia), legenda pronta com contador de caracteres e barra de ações Baixar / Legenda / WhatsApp.
+- Todas as funções anteriores mantidas: catálogo, jogos com canal, sinopse, marca d'água, logo/foto de fundo no pago, preços R$ 9,90/mês e R$ 49,90/ano, house ads no grátis. Mesma assinatura: instala por cima mantendo dados. Aguardando teste do dono no aparelho.
