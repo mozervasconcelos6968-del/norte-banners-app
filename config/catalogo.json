@@ -39,6 +39,69 @@
   },
   {
    "categoria": "Chegou essa semana",
+   "titulo": "Alien: Romulus",
+   "sinopse": "Chegou hoje, 21 de dezembro, à HBO Max: jovens exploram uma estação espacial abandonada e encontram uma ameaça mortal.",
+   "plataforma": "HBO Max",
+   "tipo": "filme",
+   "imagem": "https://revistaamiga.com.br/wp-content/uploads/2026/12/027f3fee86fae163452d2a7847c0e65e_4096x2140_2d5f9876-1024x576.jpeg",
+   "reserva": "dead-city"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Harry Potter e a Pedra Filosofal",
+   "sinopse": "A nova série estreia em 25 de dezembro na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
+   "plataforma": "HBO Max",
+   "tipo": "serie",
+   "imagem": "",
+   "reserva": "jogos-vorazes"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Se Eu Fosse Você 3",
+   "sinopse": "Chega em 23 de dezembro ao Disney+: Cláudio e Helena voltam em mais uma troca de corpos para rir com a família.",
+   "plataforma": "Disney+",
+   "tipo": "filme",
+   "imagem": "",
+   "reserva": "orgulho"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Amigas Sem Filtro",
+   "sinopse": "Comédia que chega em 23 de dezembro ao Prime Video, para quem quer uma história leve na semana do Natal.",
+   "plataforma": "Prime Video",
+   "tipo": "filme",
+   "imagem": "",
+   "reserva": "emily"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Top Gun: Maverick",
+   "sinopse": "Entra em 24 de dezembro no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
+   "plataforma": "Netflix",
+   "tipo": "filme",
+   "imagem": "",
+   "reserva": "vingadores"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Missão Cruzada 2",
+   "sinopse": "Estreia em 25 de dezembro na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
+   "plataforma": "Netflix",
+   "tipo": "filme",
+   "imagem": "",
+   "reserva": "cliff-booth"
+  },
+  {
+   "categoria": "Chegou essa semana",
+   "titulo": "Galileo — 1ª e 2ª temporadas",
+   "sinopse": "Chegaram hoje, 21 de dezembro, ao Disney+: investigações que misturam ciência e mistério.",
+   "plataforma": "Disney+",
+   "tipo": "serie",
+   "imagem": "",
+   "reserva": "only-murders"
+  },
+  {
+   "categoria": "Chegou essa semana",
    "titulo": "Um Natal Quase Perfeito",
    "sinopse": "Chegou em 19 de dezembro à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
    "plataforma": "Netflix",
@@ -76,7 +139,7 @@
   {
    "categoria": "Chegou essa semana",
    "titulo": "Os Jovens Titãs em Ação! — 9ª temporada",
-   "sinopse": "Novos episódios listados para hoje, 20 de dezembro, na HBO Max: Robin, Estelar, Ravena, Mutano e Ciborgue em confusões de heróis.",
+   "sinopse": "Novos episódios que chegaram em 20 de dezembro à HBO Max: Robin, Estelar, Ravena, Mutano e Ciborgue em confusões de heróis.",
    "plataforma": "HBO Max",
    "tipo": "serie",
    "imagem": "https://holidatabase.com/TitleImages/TeenTitansGo1.png",
@@ -201,8 +264,8 @@
   },
   {
    "categoria": "Jogos do dia",
-   "titulo": "Jogos de hoje — domingo, 20/12",
-   "sinopse": "11h30 — Freiburg x Stuttgart • 📺 SportyNet e Jovem Pan Esportes\n12h15 — Celta de Vigo x Atlético de Madrid • 📺 CazéTV (YouTube)\n13h00 — Al-Nassr x Al-Kholood • 📺 Band, SporTV, XSports e Canal GOAT\n13h30 — Arsenal x Manchester United • 📺 ESPN e Disney+ Premium\n15h30 — Ferroviária x Palmeiras • 📺 Globo (SP), SporTV, CazéTV e HBO Max\n16h45 — Atalanta x Napoli • 📺 SportyNet e SportyNet (YouTube)\n17h00 — Deportivo La Coruña x Real Madrid • 📺 CazéTV (YouTube)",
+   "titulo": "Jogos de hoje — segunda, 21/12",
+   "sinopse": "11h45 — Al Riyadh x Al Hilal • 📺 BandSports e Canal GOAT (YouTube)\n14h00 — Al Ittihad x Al Shabab • 📺 XSports, SporTV 2 e Canal GOAT (YouTube)\n15h30 — Sport x Sampaio Corrêa • 📺 TV Globo (PE) e Canal GOAT\n15h45 — Rio Ave x Benfica • 📺 ESPN 4 e Disney+\n17h00 — Chelsea x Aston Villa • 📺 ESPN e Disney+\n17h00 — Athletic Bilbao x Betis • 📺 SportyNet e SportyNet (YouTube)\n17h45 — Famalicão x Porto • 📺 ESPN 4 e Disney+",
    "plataforma": "Futebol",
    "tipo": "jogo",
    "imagem": "",
@@ -245,56 +308,56 @@
    "reserva": "arte-minecraft"
   }
  ],
- "atualizadoEm": "2026-12-20",
+ "atualizadoEm": "2026-12-21",
  "jogos": [
   {
-   "horario": "11h30",
-   "mandante": "Freiburg",
-   "visitante": "Stuttgart",
-   "campeonato": "Bundesliga",
-   "canal": "SportyNet e Jovem Pan Esportes"
+   "horario": "11h45",
+   "mandante": "Al Riyadh",
+   "visitante": "Al Hilal",
+   "campeonato": "Campeonato Saudita",
+   "canal": "BandSports e Canal GOAT (YouTube)"
   },
   {
-   "horario": "12h15",
-   "mandante": "Celta de Vigo",
-   "visitante": "Atlético de Madrid",
-   "campeonato": "La Liga",
-   "canal": "CazéTV (YouTube)"
-  },
-  {
-   "horario": "13h00",
-   "mandante": "Al-Nassr",
-   "visitante": "Al-Kholood",
-   "campeonato": "Supercopa Saudita",
-   "canal": "Band, SporTV, XSports e Canal GOAT"
-  },
-  {
-   "horario": "13h30",
-   "mandante": "Arsenal",
-   "visitante": "Manchester United",
-   "campeonato": "Premier League",
-   "canal": "ESPN e Disney+ Premium"
+   "horario": "14h00",
+   "mandante": "Al Ittihad",
+   "visitante": "Al Shabab",
+   "campeonato": "Campeonato Saudita",
+   "canal": "XSports, SporTV 2 e Canal GOAT (YouTube)"
   },
   {
    "horario": "15h30",
-   "mandante": "Ferroviária",
-   "visitante": "Palmeiras",
-   "campeonato": "Paulistão Feminino (final)",
-   "canal": "Globo (SP), SporTV, CazéTV e HBO Max"
+   "mandante": "Sport",
+   "visitante": "Sampaio Corrêa",
+   "campeonato": "Copa Maria Bonita",
+   "canal": "TV Globo (PE) e Canal GOAT"
   },
   {
-   "horario": "16h45",
-   "mandante": "Atalanta",
-   "visitante": "Napoli",
-   "campeonato": "Serie A",
-   "canal": "SportyNet e SportyNet (YouTube)"
+   "horario": "15h45",
+   "mandante": "Rio Ave",
+   "visitante": "Benfica",
+   "campeonato": "Liga Portugal",
+   "canal": "ESPN 4 e Disney+"
   },
   {
    "horario": "17h00",
-   "mandante": "Deportivo La Coruña",
-   "visitante": "Real Madrid",
+   "mandante": "Chelsea",
+   "visitante": "Aston Villa",
+   "campeonato": "Premier League",
+   "canal": "ESPN e Disney+"
+  },
+  {
+   "horario": "17h00",
+   "mandante": "Athletic Bilbao",
+   "visitante": "Betis",
    "campeonato": "La Liga",
-   "canal": "CazéTV (YouTube)"
+   "canal": "SportyNet e SportyNet (YouTube)"
+  },
+  {
+   "horario": "17h45",
+   "mandante": "Famalicão",
+   "visitante": "Porto",
+   "campeonato": "Liga Portugal",
+   "canal": "ESPN 4 e Disney+"
   }
  ]
 }
