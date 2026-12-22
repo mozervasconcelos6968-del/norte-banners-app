@@ -1,363 +1,371 @@
 {
- "nota": "Catalogo do Norte Banners atualizado todo dia pela rotina das 07:30 (America/Belem): jogos reais do dia em 'jogos' (com 'canal' = onde vai passar; sem confirmacao, 'canal a confirmar') + filmes/series/games em 'itens' com cartaz por URL publica e reserva embutida. O app le este arquivo ao abrir; se a rotina falhar, mostra o ultimo catalogo valido com a data. Plataforma so em texto.",
- "itens": [
-  {
-   "categoria": "Em alta",
-   "titulo": "Vingadores: Doutor Destino",
-   "sinopse": "Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg",
-   "reserva": "vingadores"
-  },
-  {
-   "categoria": "Em alta",
-   "titulo": "Duna: Parte Três",
-   "sinopse": "Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg",
-   "reserva": "duna"
-  },
-  {
-   "categoria": "Em alta",
-   "titulo": "Homem-Aranha: Brand New Day",
-   "sinopse": "Versão estendida em cartaz nos cinemas: Peter Parker enfrenta novos vilões em Nova York.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg",
-   "reserva": "homem-aranha"
-  },
-  {
-   "categoria": "Em alta",
-   "titulo": "Meu Malvado Favorito 4",
-   "sinopse": "Gru, os Minions e a família em uma confusão atrás da outra para toda a família.",
-   "plataforma": "Em alta",
-   "tipo": "filme",
-   "imagem": "https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
-   "reserva": "malvado-favorito"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Alien: Romulus",
-   "sinopse": "Chegou hoje, 21 de dezembro, à HBO Max: jovens exploram uma estação espacial abandonada e encontram uma ameaça mortal.",
-   "plataforma": "HBO Max",
-   "tipo": "filme",
-   "imagem": "https://revistaamiga.com.br/wp-content/uploads/2026/12/027f3fee86fae163452d2a7847c0e65e_4096x2140_2d5f9876-1024x576.jpeg",
-   "reserva": "dead-city"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Harry Potter e a Pedra Filosofal",
-   "sinopse": "A nova série estreia em 25 de dezembro na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
-   "plataforma": "HBO Max",
-   "tipo": "serie",
-   "imagem": "",
-   "reserva": "jogos-vorazes"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Se Eu Fosse Você 3",
-   "sinopse": "Chega em 23 de dezembro ao Disney+: Cláudio e Helena voltam em mais uma troca de corpos para rir com a família.",
-   "plataforma": "Disney+",
-   "tipo": "filme",
-   "imagem": "",
-   "reserva": "orgulho"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Amigas Sem Filtro",
-   "sinopse": "Comédia que chega em 23 de dezembro ao Prime Video, para quem quer uma história leve na semana do Natal.",
-   "plataforma": "Prime Video",
-   "tipo": "filme",
-   "imagem": "",
-   "reserva": "emily"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Top Gun: Maverick",
-   "sinopse": "Entra em 24 de dezembro no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "",
-   "reserva": "vingadores"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Missão Cruzada 2",
-   "sinopse": "Estreia em 25 de dezembro na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "",
-   "reserva": "cliff-booth"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Galileo — 1ª e 2ª temporadas",
-   "sinopse": "Chegaram hoje, 21 de dezembro, ao Disney+: investigações que misturam ciência e mistério.",
-   "plataforma": "Disney+",
-   "tipo": "serie",
-   "imagem": "",
-   "reserva": "only-murders"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Um Natal Quase Perfeito",
-   "sinopse": "Chegou em 19 de dezembro à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "",
-   "reserva": "grinch"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Operação Natal",
-   "sinopse": "Chegou em 19 de dezembro ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
-   "plataforma": "Prime Video",
-   "tipo": "filme",
-   "imagem": "https://i0.wp.com/wp.trecobox.com.br/wp-content/uploads/2026/12/Operacao-Natal-Prime-Video.jpg?resize=1280%2C720&ssl=1",
-   "reserva": "missao-natal"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Resident Evil",
-   "sinopse": "Chegou em 18 de dezembro à HBO Max: um entregador chega a Raccoon City bem na noite em que um surto transforma a cidade em caos.",
-   "plataforma": "HBO Max",
-   "tipo": "filme",
-   "imagem": "https://gizmodo.com/app/uploads/2026/05/Resident-Evil-teaser-poster-1.jpg",
-   "reserva": "dead-city"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Kung Fu Panda 1, 2 e 3",
-   "sinopse": "A trilogia chegou em 18 de dezembro à Netflix: Po e os Cinco Furiosos em maratona para toda a família nas férias.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "https://image.tmdb.org/t/p/w500/uPw1GgVcmDPFIGYefe2F8bZMKhF.jpg",
-   "reserva": "malvado-favorito"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Os Jovens Titãs em Ação! — 9ª temporada",
-   "sinopse": "Novos episódios que chegaram em 20 de dezembro à HBO Max: Robin, Estelar, Ravena, Mutano e Ciborgue em confusões de heróis.",
-   "plataforma": "HBO Max",
-   "tipo": "serie",
-   "imagem": "https://holidatabase.com/TitleImages/TeenTitansGo1.png",
-   "reserva": "vingadores"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Percy Jackson e os Olimpianos — 3ª temporada",
-   "sinopse": "Temporada completa no Disney+ desde 11 de dezembro: Percy e os amigos em missão para resgatar Annabeth.",
-   "plataforma": "Disney+",
-   "tipo": "serie",
-   "imagem": "https://lumiere-a.akamaihd.net/v1/images/unknown-1_33e380e8.png?region=0,0,1080,1350",
-   "reserva": "jogos-vorazes"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Orgulho e Preconceito",
-   "sinopse": "Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.",
-   "plataforma": "Netflix",
-   "tipo": "serie",
-   "imagem": "https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg",
-   "reserva": "orgulho"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Ray Gunn",
-   "sinopse": "Animação de espionagem retrô que estreou em 18 de dezembro na Netflix.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp",
-   "reserva": "ray-gunn"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Emily em Paris — 6ª temporada",
-   "sinopse": "Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.",
-   "plataforma": "Netflix",
-   "tipo": "serie",
-   "imagem": "https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp",
-   "reserva": "emily"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "As Novas Desventuras de Cliff Booth",
-   "sinopse": "Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.",
-   "plataforma": "Netflix",
-   "tipo": "filme",
-   "imagem": "https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg",
-   "reserva": "cliff-booth"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Maxton Hall — 3ª temporada",
-   "sinopse": "Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.",
-   "plataforma": "Prime Video",
-   "tipo": "serie",
-   "imagem": "https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg",
-   "reserva": "maxton-hall"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Missão Resgate de Natal",
-   "sinopse": "Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.",
-   "plataforma": "Prime Video",
-   "tipo": "filme",
-   "imagem": "https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg",
-   "reserva": "missao-natal"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Beast Games — 3ª temporada",
-   "sinopse": "MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.",
-   "plataforma": "Prime Video",
-   "tipo": "serie",
-   "imagem": "https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp",
-   "reserva": "beast-games"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "The Walking Dead: Dead City — 3ª temporada",
-   "sinopse": "Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.",
-   "plataforma": "Prime Video",
-   "tipo": "serie",
-   "imagem": "https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp",
-   "reserva": "dead-city"
-  },
-  {
-   "categoria": "Chegou essa semana",
-   "titulo": "Only Murders in the Building — 6ª temporada",
-   "sinopse": "O trio de detetives vai a Londres investigar um novo mistério, no Disney+.",
-   "plataforma": "Disney+",
-   "tipo": "serie",
-   "imagem": "https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg",
-   "reserva": "only-murders"
-  },
-  {
-   "categoria": "Filmes no cinema",
-   "titulo": "Jogos Vorazes: Amanhecer na Colheita",
-   "sinopse": "A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg",
-   "reserva": "jogos-vorazes"
-  },
-  {
-   "categoria": "Filmes no cinema",
-   "titulo": "Enfeitiçadas: Bem-Vindos a Hexe",
-   "sinopse": "Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp",
-   "reserva": "enfeiticadas"
-  },
-  {
-   "categoria": "Filmes no cinema",
-   "titulo": "O Grinch",
-   "sinopse": "O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.",
-   "plataforma": "Cinema",
-   "tipo": "filme",
-   "imagem": "https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg",
-   "reserva": "grinch"
-  },
-  {
-   "categoria": "Jogos do dia",
-   "titulo": "Jogos de hoje — segunda, 21/12",
-   "sinopse": "11h45 — Al Riyadh x Al Hilal • 📺 BandSports e Canal GOAT (YouTube)\n14h00 — Al Ittihad x Al Shabab • 📺 XSports, SporTV 2 e Canal GOAT (YouTube)\n15h30 — Sport x Sampaio Corrêa • 📺 TV Globo (PE) e Canal GOAT\n15h45 — Rio Ave x Benfica • 📺 ESPN 4 e Disney+\n17h00 — Chelsea x Aston Villa • 📺 ESPN e Disney+\n17h00 — Athletic Bilbao x Betis • 📺 SportyNet e SportyNet (YouTube)\n17h45 — Famalicão x Porto • 📺 ESPN 4 e Disney+",
-   "plataforma": "Futebol",
-   "tipo": "jogo",
-   "imagem": "",
-   "reserva": "arte-futebol"
-  },
-  {
-   "categoria": "Games",
-   "titulo": "GTA VI",
-   "sinopse": "O jogo mais aguardado dos últimos anos, lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.",
-   "plataforma": "PS5 e Xbox Series X|S",
-   "tipo": "game",
-   "imagem": "",
-   "reserva": "arte-gta-vi"
-  },
-  {
-   "categoria": "Games",
-   "titulo": "GTA V e GTA Online",
-   "sinopse": "Los Santos continua bombando: modo história e GTA Online com a galera, golpes, carros e muita resenha. Arte de divulgação, não é arte oficial.",
-   "plataforma": "PS5, Xbox e PC",
-   "tipo": "game",
-   "imagem": "",
-   "reserva": "arte-gta-v"
-  },
-  {
-   "categoria": "Games",
-   "titulo": "EA Sports FC",
-   "sinopse": "Futebol no videogame para jogar com os amigos: monte seu time, entre em campo e decida no controle. Arte de divulgação, não é arte oficial.",
-   "plataforma": "PS5, Xbox e PC",
-   "tipo": "game",
-   "imagem": "",
-   "reserva": "arte-fc"
-  },
-  {
-   "categoria": "Games",
-   "titulo": "Minecraft",
-   "sinopse": "Construa, explore e sobreviva num mundo de blocos sem fim, sozinho ou com a galera. Arte de divulgação, não é arte oficial.",
-   "plataforma": "Celular, PS5, Xbox e PC",
-   "tipo": "game",
-   "imagem": "",
-   "reserva": "arte-minecraft"
-  }
- ],
- "atualizadoEm": "2026-12-21",
- "jogos": [
-  {
-   "horario": "11h45",
-   "mandante": "Al Riyadh",
-   "visitante": "Al Hilal",
-   "campeonato": "Campeonato Saudita",
-   "canal": "BandSports e Canal GOAT (YouTube)"
-  },
-  {
-   "horario": "14h00",
-   "mandante": "Al Ittihad",
-   "visitante": "Al Shabab",
-   "campeonato": "Campeonato Saudita",
-   "canal": "XSports, SporTV 2 e Canal GOAT (YouTube)"
-  },
-  {
-   "horario": "15h30",
-   "mandante": "Sport",
-   "visitante": "Sampaio Corrêa",
-   "campeonato": "Copa Maria Bonita",
-   "canal": "TV Globo (PE) e Canal GOAT"
-  },
-  {
-   "horario": "15h45",
-   "mandante": "Rio Ave",
-   "visitante": "Benfica",
-   "campeonato": "Liga Portugal",
-   "canal": "ESPN 4 e Disney+"
-  },
-  {
-   "horario": "17h00",
-   "mandante": "Chelsea",
-   "visitante": "Aston Villa",
-   "campeonato": "Premier League",
-   "canal": "ESPN e Disney+"
-  },
-  {
-   "horario": "17h00",
-   "mandante": "Athletic Bilbao",
-   "visitante": "Betis",
-   "campeonato": "La Liga",
-   "canal": "SportyNet e SportyNet (YouTube)"
-  },
-  {
-   "horario": "17h45",
-   "mandante": "Famalicão",
-   "visitante": "Porto",
-   "campeonato": "Liga Portugal",
-   "canal": "ESPN 4 e Disney+"
-  }
- ]
+  "nota": "Catalogo do Norte Banners atualizado todo dia pela rotina das 07:30 (America/Belem): jogos reais do dia em 'jogos' (com 'canal' = onde vai passar; sem confirmacao, 'canal a confirmar') + filmes/series/games em 'itens' com cartaz por URL publica e reserva embutida. O app le este arquivo ao abrir; se a rotina falhar, mostra o ultimo catalogo valido com a data. Plataforma so em texto.",
+  "itens": [
+    {
+      "categoria": "Em alta",
+      "titulo": "Vingadores: Doutor Destino",
+      "sinopse": "Os heróis se unem contra o Doutor Destino na estreia que lotou os cinemas nesta semana.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://www.varmland.bio/wp-content/uploads/2026/09/Avangers-Doomsday-Poster-1200x1800.jpg",
+      "reserva": "vingadores"
+    },
+    {
+      "categoria": "Em alta",
+      "titulo": "Duna: Parte Três",
+      "sinopse": "Paul Atreides volta a Arrakis na conclusão épica da trilogia, já nos cinemas.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://cdn.district.in/movies-assets/images/cinema/dune3_Poster-24db1fe0-7b4b-11f1-aa84-7776ffb05935.jpg",
+      "reserva": "duna"
+    },
+    {
+      "categoria": "Em alta",
+      "titulo": "Homem-Aranha: Brand New Day",
+      "sinopse": "Versão estendida em cartaz nos cinemas: Peter Parker enfrenta novos vilões em Nova York.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://image.tmdb.org/t/p/w500/7steiEh64eOOVfe2O1lgpHafb84.jpg",
+      "reserva": "homem-aranha"
+    },
+    {
+      "categoria": "Em alta",
+      "titulo": "Meu Malvado Favorito 4",
+      "sinopse": "Gru, os Minions e a família em uma confusão atrás da outra para toda a família.",
+      "plataforma": "Em alta",
+      "tipo": "filme",
+      "imagem": "https://m.media-amazon.com/images/M/MV5BODlhNjE1NjUtNjZiNi00MDBmLWJmYWEtNTEyZjEyYzg5MTcxXkEyXkFqcGc@._V1_FMjpg_UX1000_.jpg",
+      "reserva": "malvado-favorito"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Marcha das Onças",
+      "sinopse": "Estreia hoje, 22 de dezembro, na Netflix: documentário brasileiro acompanha uma família de onças-pintadas no Pantanal.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "duna"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Oz Pearlman: Magic of the Mind",
+      "sinopse": "Estreia hoje, 22 de dezembro, na Netflix: especial do mentalista Oz Pearlman com truques de leitura da mente.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Protocolo de Extermínio",
+      "sinopse": "Estreia hoje, 22 de dezembro, na HBO Max: atiradora de elite protege a filha de supersoldados modificados.",
+      "plataforma": "HBO Max",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "A Grande Aposta",
+      "sinopse": "Chega hoje, 22 de dezembro, ao Prime Video: investidores apostam contra o mercado imobiliário americano.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Alien: Romulus",
+      "sinopse": "Chegou hoje, 21 de dezembro, à HBO Max: jovens exploram uma estação espacial abandonada e encontram uma ameaça mortal.",
+      "plataforma": "HBO Max",
+      "tipo": "filme",
+      "imagem": "https://revistaamiga.com.br/wp-content/uploads/2026/12/027f3fee86fae163452d2a7847c0e65e_4096x2140_2d5f9876-1024x576.jpeg",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Harry Potter e a Pedra Filosofal",
+      "sinopse": "A nova série estreia em 25 de dezembro na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "jogos-vorazes"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Se Eu Fosse Você 3",
+      "sinopse": "Chega em 23 de dezembro ao Disney+: Cláudio e Helena voltam em mais uma troca de corpos para rir com a família.",
+      "plataforma": "Disney+",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Amigas Sem Filtro",
+      "sinopse": "Comédia que chega em 23 de dezembro ao Prime Video, para quem quer uma história leve na semana do Natal.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "emily"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Top Gun: Maverick",
+      "sinopse": "Entra em 24 de dezembro no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "vingadores"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Missão Cruzada 2",
+      "sinopse": "Estreia em 25 de dezembro na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Galileo — 1ª e 2ª temporadas",
+      "sinopse": "Chegaram hoje, 21 de dezembro, ao Disney+: investigações que misturam ciência e mistério.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Um Natal Quase Perfeito",
+      "sinopse": "Chegou em 19 de dezembro à Netflix: um pai reúne os quatro filhos adultos para o primeiro Natal da família sem a mãe.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "grinch"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Operação Natal",
+      "sinopse": "Chegou em 19 de dezembro ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "https://i0.wp.com/wp.trecobox.com.br/wp-content/uploads/2026/12/Operacao-Natal-Prime-Video.jpg?resize=1280%2C720&ssl=1",
+      "reserva": "missao-natal"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Resident Evil",
+      "sinopse": "Chegou em 18 de dezembro à HBO Max: um entregador chega a Raccoon City bem na noite em que um surto transforma a cidade em caos.",
+      "plataforma": "HBO Max",
+      "tipo": "filme",
+      "imagem": "https://gizmodo.com/app/uploads/2026/05/Resident-Evil-teaser-poster-1.jpg",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Kung Fu Panda 1, 2 e 3",
+      "sinopse": "A trilogia chegou em 18 de dezembro à Netflix: Po e os Cinco Furiosos em maratona para toda a família nas férias.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "https://image.tmdb.org/t/p/w500/uPw1GgVcmDPFIGYefe2F8bZMKhF.jpg",
+      "reserva": "malvado-favorito"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Os Jovens Titãs em Ação! — 9ª temporada",
+      "sinopse": "Novos episódios que chegaram em 20 de dezembro à HBO Max: Robin, Estelar, Ravena, Mutano e Ciborgue em confusões de heróis.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "https://holidatabase.com/TitleImages/TeenTitansGo1.png",
+      "reserva": "vingadores"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Percy Jackson e os Olimpianos — 3ª temporada",
+      "sinopse": "Temporada completa no Disney+ desde 11 de dezembro: Percy e os amigos em missão para resgatar Annabeth.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "https://lumiere-a.akamaihd.net/v1/images/unknown-1_33e380e8.png?region=0,0,1080,1350",
+      "reserva": "jogos-vorazes"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Orgulho e Preconceito",
+      "sinopse": "Nova série da Netflix que estreou em 3 de dezembro: Elizabeth Bennet e o Sr. Darcy em um romance de época.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "https://media.thecherrypicks.com/images/CHERRYPICKS-PRIDE-AND-PREJUDICE-2026-POSTER.max-800x1200.jpg",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Ray Gunn",
+      "sinopse": "Animação de espionagem retrô que estreou em 18 de dezembro na Netflix.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "https://criticasfrikis.com/wp-content/uploads/2026/11/Ray-Gunn-Poster.webp",
+      "reserva": "ray-gunn"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Emily em Paris — 6ª temporada",
+      "sinopse": "Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp",
+      "reserva": "emily"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "As Novas Desventuras de Cliff Booth",
+      "sinopse": "Brad Pitt volta como Cliff Booth no filme que estreia 23 de dezembro na Netflix.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Maxton Hall — 3ª temporada",
+      "sinopse": "Temporada final que chegou ao Prime Video em 9 de dezembro: Ruby e James no desfecho da história.",
+      "plataforma": "Prime Video",
+      "tipo": "serie",
+      "imagem": "https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg",
+      "reserva": "maxton-hall"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Missão Resgate de Natal",
+      "sinopse": "Arnold Schwarzenegger é o Papai Noel em uma comédia de assalto natalina do Prime Video.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "https://m.media-amazon.com/images/S/pv-target-images/0b5f11c1952e07f675949ee940f22ba95ae6b663db2ae3990a5623983786a611.jpg",
+      "reserva": "missao-natal"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Beast Games — 3ª temporada",
+      "sinopse": "MrBeast volta com desafios gigantes e prêmio milionário, desde 16 de dezembro no Prime Video.",
+      "plataforma": "Prime Video",
+      "tipo": "serie",
+      "imagem": "https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp",
+      "reserva": "beast-games"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "The Walking Dead: Dead City — 3ª temporada",
+      "sinopse": "Maggie e Negan seguem lutando para sobreviver em Nova York tomada pelos mortos-vivos.",
+      "plataforma": "Prime Video",
+      "tipo": "serie",
+      "imagem": "https://cdn.moviefone.com/admin-uploads/highlights/images/the-walking-dead-dead-city-season-3-official-poster_1781897225.webp",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Only Murders in the Building — 6ª temporada",
+      "sinopse": "O trio de detetives vai a Londres investigar um novo mistério, no Disney+.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "https://i.gazetepencere.com/2/800/1000/storage/files/images/2026/11/18/1795001064-disney-only-murders-in-y4jk.jpg",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Filmes no cinema",
+      "titulo": "Jogos Vorazes: Amanhecer na Colheita",
+      "sinopse": "A história de Haymitch nos 50º Jogos Vorazes, em cartaz nos cinemas.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://image.tmdb.org/t/p/w500/ehXvZFlTvNHXSrlrZA8b9hIJjMi.jpg",
+      "reserva": "jogos-vorazes"
+    },
+    {
+      "categoria": "Filmes no cinema",
+      "titulo": "Enfeitiçadas: Bem-Vindos a Hexe",
+      "sinopse": "Animação da Disney em cartaz: duas irmãs descobrem um mundo de magia.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://ingresso-a.akamaihd.net/prd/img/movie/enfeiticadas-bem-vindos-a-hexe/32420f84-f27f-486e-88f0-2f9ce20e2b56.webp",
+      "reserva": "enfeiticadas"
+    },
+    {
+      "categoria": "Filmes no cinema",
+      "titulo": "O Grinch",
+      "sinopse": "O clássico de Natal para assistir com a família: o Grinch quer roubar o Natal de Quemlândia.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "https://www.geekalerts.com/u/The-Grinch-2018-Movie-Poster.jpg",
+      "reserva": "grinch"
+    },
+    {
+      "categoria": "Jogos do dia",
+      "titulo": "Jogos de hoje — terça, 22/12",
+      "sinopse": "15h45 Braga x Académico de Viseu (ESPN 4 e Disney+ Premium) • 17h00 Inter de Milão x Lazio, final da Supercopa da Itália (SportyNet e YouTube) • 17h45 Sporting x Estoril (ESPN e Disney+ Premium).",
+      "plataforma": "Jogos do dia",
+      "tipo": "jogo",
+      "imagem": "",
+      "reserva": "arte-futebol"
+    },
+    {
+      "categoria": "Games",
+      "titulo": "GTA VI",
+      "sinopse": "O jogo mais aguardado dos últimos anos, lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.",
+      "plataforma": "PS5 e Xbox Series X|S",
+      "tipo": "game",
+      "imagem": "",
+      "reserva": "arte-gta-vi"
+    },
+    {
+      "categoria": "Games",
+      "titulo": "GTA V e GTA Online",
+      "sinopse": "Los Santos continua bombando: modo história e GTA Online com a galera, golpes, carros e muita resenha. Arte de divulgação, não é arte oficial.",
+      "plataforma": "PS5, Xbox e PC",
+      "tipo": "game",
+      "imagem": "",
+      "reserva": "arte-gta-v"
+    },
+    {
+      "categoria": "Games",
+      "titulo": "EA Sports FC",
+      "sinopse": "Futebol no videogame para jogar com os amigos: monte seu time, entre em campo e decida no controle. Arte de divulgação, não é arte oficial.",
+      "plataforma": "PS5, Xbox e PC",
+      "tipo": "game",
+      "imagem": "",
+      "reserva": "arte-fc"
+    },
+    {
+      "categoria": "Games",
+      "titulo": "Minecraft",
+      "sinopse": "Construa, explore e sobreviva num mundo de blocos sem fim, sozinho ou com a galera. Arte de divulgação, não é arte oficial.",
+      "plataforma": "Celular, PS5, Xbox e PC",
+      "tipo": "game",
+      "imagem": "",
+      "reserva": "arte-minecraft"
+    }
+  ],
+  "atualizadoEm": "2026-12-22",
+  "jogos": [
+    {
+      "horario": "15h45",
+      "mandante": "Braga",
+      "visitante": "Académico de Viseu",
+      "campeonato": "Liga Portugal",
+      "canal": "ESPN 4 e Disney+ Premium"
+    },
+    {
+      "horario": "17h00",
+      "mandante": "Inter de Milão",
+      "visitante": "Lazio",
+      "campeonato": "Supercopa da Itália — Final",
+      "canal": "SportyNet e YouTube da SportyNet"
+    },
+    {
+      "horario": "17h45",
+      "mandante": "Sporting",
+      "visitante": "Estoril",
+      "campeonato": "Liga Portugal",
+      "canal": "ESPN e Disney+ Premium"
+    }
+  ]
 }
