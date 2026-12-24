@@ -94,7 +94,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Se Eu Fosse Você 3",
-      "sinopse": "Estreia hoje, 23 de dezembro, no Disney+: Cláudio e Helena voltam em mais uma troca de corpos para rir com a família.",
+      "sinopse": "Estreou em 23 de dezembro no Disney+: Cláudio e Helena voltam em mais uma troca de corpos para rir com a família.",
       "plataforma": "Disney+",
       "tipo": "filme",
       "imagem": "",
@@ -103,7 +103,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Amigas Sem Filtro",
-      "sinopse": "Comédia que estreia hoje, 23 de dezembro, no Prime Video: amigas, reencontros e situações inesperadas na véspera do Natal.",
+      "sinopse": "Comédia que estreou em 23 de dezembro no Prime Video: amigas, reencontros e situações inesperadas na véspera do Natal.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -112,7 +112,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Top Gun: Maverick",
-      "sinopse": "Entra em 24 de dezembro no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
+      "sinopse": "Entrou hoje, 24 de dezembro, no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -211,7 +211,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Emily em Paris — 6ª temporada",
-      "sinopse": "Estreia 24 de dezembro na Netflix: Emily volta com novos romances e confusões em Paris.",
+      "sinopse": "Estreou hoje, 24 de dezembro, na Netflix: a temporada final de Emily, com novos romances e confusões em Paris.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp",
@@ -220,7 +220,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "As Novas Desventuras de Cliff Booth",
-      "sinopse": "Brad Pitt volta como Cliff Booth no filme que estreia hoje, 23 de dezembro, na Netflix.",
+      "sinopse": "Brad Pitt volta como Cliff Booth no filme que estreou em 23 de dezembro na Netflix.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "https://dx35vtwkllhj9.cloudfront.net/netflix-theatrical/the-further-mis-adventures-of-cliff-booth/images/regions/gb/onesheet.jpg",
@@ -229,7 +229,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Maxton Hall — 3ª temporada",
-      "sinopse": "Episódios finais (5 e 6) hoje, 23 de dezembro, no Prime Video: Ruby e James no desfecho da história.",
+      "sinopse": "Episódios finais (5 e 6) lançados em 23 de dezembro no Prime Video: Ruby e James no desfecho da história.",
       "plataforma": "Prime Video",
       "tipo": "serie",
       "imagem": "https://tecnoduna.com/wp-content/uploads/2026/12/01-maxton-hall-destacada.jpg",
@@ -247,7 +247,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Beast Games — 3ª temporada",
-      "sinopse": "Novos episódios hoje, 23 de dezembro, no Prime Video: MrBeast volta com desafios gigantes e prêmio milionário.",
+      "sinopse": "Novos episódios lançados em 23 de dezembro no Prime Video: MrBeast volta com desafios gigantes e prêmio milionário.",
       "plataforma": "Prime Video",
       "tipo": "serie",
       "imagem": "https://blog.desarrollotp.com/assets/images/blogs/beast-games-temporada-3-cover-2fe8b4e9.webp",
@@ -301,7 +301,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Dando o Troco",
-      "sinopse": "Estreia hoje, 23 de dezembro, na Netflix: duas mulheres se juntam depois de descobrir a mesma traição.",
+      "sinopse": "Estreou em 23 de dezembro na Netflix: duas mulheres se juntam depois de descobrir a mesma traição.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -310,7 +310,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "O Último Refúgio",
-      "sinopse": "Filme que chega hoje, 23 de dezembro, ao Prime Video, na leva de estreias da véspera do Natal.",
+      "sinopse": "Filme que chegou em 23 de dezembro ao Prime Video, na leva de estreias da véspera do Natal.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -319,16 +319,79 @@
     {
       "categoria": "Filmes no cinema",
       "titulo": "Cinco Júlias",
-      "sinopse": "Drama brasileiro que estreia em 24 de dezembro nos cinemas, com Jade Picon no elenco.",
+      "sinopse": "Drama brasileiro que estreia hoje, 24 de dezembro, nos cinemas, com Jade Picon no elenco.",
       "plataforma": "Cinema",
       "tipo": "filme",
       "imagem": "",
       "reserva": "orgulho"
     },
     {
+      "categoria": "Chegou essa semana",
+      "titulo": "Incompletos",
+      "sinopse": "Chegou hoje, 24 de dezembro, à Netflix, na leva de estreias da véspera de Natal.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Gabriel Iglesias: Lone Star Fluffy",
+      "sinopse": "Especial de stand-up que estreou hoje, 24 de dezembro, na Netflix: Gabriel Iglesias em show novo.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Made in Korea — 2ª temporada",
+      "sinopse": "Novos episódios hoje, 24 de dezembro, no Disney+, para maratonar na véspera de Natal.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Filmes no cinema",
+      "titulo": "Victor, como Hugo",
+      "sinopse": "Comédia dramática francesa que estreia hoje, 24 de dezembro, nos cinemas.",
+      "plataforma": "Cinema",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Três Horas Para Viver",
+      "sinopse": "Estreia em 25 de dezembro no Prime Video: filme de ação com Alan Ritchson para o feriado de Natal.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Frutas Proibidas",
+      "sinopse": "Estreia em 25 de dezembro na HBO Max: terror com Lili Reinhart e Victoria Pedretti para a sessão do Natal.",
+      "plataforma": "HBO Max",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Quando o Mundo Para",
+      "sinopse": "Estreia em 25 de dezembro no Disney+: documentário que revisita a Copa do Mundo de 2026 e seu impacto dentro e fora dos gramados.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "arte-futebol"
+    },
+    {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — quarta, 23/12",
-      "sinopse": "13h00 Al-Ahli x Al-Nassr, final da Supercopa Saudita (Band, BandSports, sportv e Canal GOAT) • 15h00 Olympiacos x AEK Atenas (SportyNet) • 15h30 Sport x Piripiri-PI, final da Copa Maria Bonita (Globo Nordeste, sportv, ge tv e Canal GOAT) • 19h00 Modena x Palermo (SportyNet).",
+      "titulo": "Jogos de hoje — quinta, 24/12",
+      "sinopse": "Véspera de Natal, grade enxuta: 14h30 Dinamo City x Tirana (DAZN) • 14h30 Teuta x Egnatia (DAZN) • 14h30 Beşiktaş x Eskişehirspor (canal a confirmar) • 15h00 Raja Casablanca x Wydad Casablanca (canal a confirmar) • 15h00 Ceramica Cleopatra x Al Ahly (canal a confirmar).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -371,35 +434,42 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2026-12-23",
+  "atualizadoEm": "2026-12-24",
   "jogos": [
     {
-      "horario": "13h00",
-      "mandante": "Al-Ahli",
-      "visitante": "Al-Nassr",
-      "campeonato": "Supercopa Saudita — Final",
-      "canal": "Band, sportv e Canal GOAT (YouTube)"
+      "horario": "14h30",
+      "mandante": "Dinamo City",
+      "visitante": "Tirana",
+      "campeonato": "Campeonato Albanês",
+      "canal": "DAZN"
+    },
+    {
+      "horario": "14h30",
+      "mandante": "Teuta",
+      "visitante": "Egnatia",
+      "campeonato": "Campeonato Albanês",
+      "canal": "DAZN"
+    },
+    {
+      "horario": "14h30",
+      "mandante": "Beşiktaş",
+      "visitante": "Eskişehirspor",
+      "campeonato": "Copa da Turquia",
+      "canal": "canal a confirmar"
     },
     {
       "horario": "15h00",
-      "mandante": "Olympiacos",
-      "visitante": "AEK Atenas",
-      "campeonato": "Campeonato Grego",
-      "canal": "SportyNet e YouTube da SportyNet"
+      "mandante": "Raja Casablanca",
+      "visitante": "Wydad Casablanca",
+      "campeonato": "Campeonato Marroquino",
+      "canal": "canal a confirmar"
     },
     {
-      "horario": "15h30",
-      "mandante": "Sport",
-      "visitante": "Piripiri-PI",
-      "campeonato": "Copa Maria Bonita — Final",
-      "canal": "Globo (Nordeste), sportv e ge tv"
-    },
-    {
-      "horario": "19h00",
-      "mandante": "Modena",
-      "visitante": "Palermo",
-      "campeonato": "Série B Italiana",
-      "canal": "SportyNet e YouTube da SportyNet"
+      "horario": "15h00",
+      "mandante": "Ceramica Cleopatra",
+      "visitante": "Al Ahly",
+      "campeonato": "Campeonato Egípcio",
+      "canal": "canal a confirmar"
     }
   ]
 }
