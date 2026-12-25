@@ -85,7 +85,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Harry Potter e a Pedra Filosofal",
-      "sinopse": "A nova série estreia em 25 de dezembro na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
+      "sinopse": "A nova série estreou hoje, 25 de dezembro, na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
       "plataforma": "HBO Max",
       "tipo": "serie",
       "imagem": "",
@@ -112,7 +112,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Top Gun: Maverick",
-      "sinopse": "Entrou hoje, 24 de dezembro, no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
+      "sinopse": "Entrou em 24 de dezembro no catálogo da Netflix: Maverick treina uma nova geração de pilotos para uma missão de alto risco.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -121,7 +121,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Missão Cruzada 2",
-      "sinopse": "Estreia em 25 de dezembro na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
+      "sinopse": "Estreou hoje, 25 de dezembro, na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -211,7 +211,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Emily em Paris — 6ª temporada",
-      "sinopse": "Estreou hoje, 24 de dezembro, na Netflix: a temporada final de Emily, com novos romances e confusões em Paris.",
+      "sinopse": "Estreou em 24 de dezembro na Netflix: a temporada final de Emily, com novos romances e confusões em Paris.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "https://screenrealm.com/wp-content/uploads/2026/11/emily-in-paris-season-6-poster-netflix.webp",
@@ -319,7 +319,7 @@
     {
       "categoria": "Filmes no cinema",
       "titulo": "Cinco Júlias",
-      "sinopse": "Drama brasileiro que estreia hoje, 24 de dezembro, nos cinemas, com Jade Picon no elenco.",
+      "sinopse": "Drama brasileiro que estreou em 24 de dezembro nos cinemas, com Jade Picon no elenco.",
       "plataforma": "Cinema",
       "tipo": "filme",
       "imagem": "",
@@ -328,7 +328,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Incompletos",
-      "sinopse": "Chegou hoje, 24 de dezembro, à Netflix, na leva de estreias da véspera de Natal.",
+      "sinopse": "Chegou em 24 de dezembro à Netflix, na leva de estreias da véspera de Natal.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -337,7 +337,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Gabriel Iglesias: Lone Star Fluffy",
-      "sinopse": "Especial de stand-up que estreou hoje, 24 de dezembro, na Netflix: Gabriel Iglesias em show novo.",
+      "sinopse": "Especial de stand-up que estreou em 24 de dezembro na Netflix: Gabriel Iglesias em show novo.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -346,7 +346,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Made in Korea — 2ª temporada",
-      "sinopse": "Novos episódios hoje, 24 de dezembro, no Disney+, para maratonar na véspera de Natal.",
+      "sinopse": "Novos episódios desde 24 de dezembro no Disney+, para maratonar no feriado.",
       "plataforma": "Disney+",
       "tipo": "serie",
       "imagem": "",
@@ -355,7 +355,7 @@
     {
       "categoria": "Filmes no cinema",
       "titulo": "Victor, como Hugo",
-      "sinopse": "Comédia dramática francesa que estreia hoje, 24 de dezembro, nos cinemas.",
+      "sinopse": "Comédia dramática francesa que estreou em 24 de dezembro nos cinemas.",
       "plataforma": "Cinema",
       "tipo": "filme",
       "imagem": "",
@@ -364,7 +364,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Três Horas Para Viver",
-      "sinopse": "Estreia em 25 de dezembro no Prime Video: filme de ação com Alan Ritchson para o feriado de Natal.",
+      "sinopse": "Estreou hoje, 25 de dezembro, no Prime Video: filme de ação com Alan Ritchson para o feriado de Natal.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -373,7 +373,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Frutas Proibidas",
-      "sinopse": "Estreia em 25 de dezembro na HBO Max: terror com Lili Reinhart e Victoria Pedretti para a sessão do Natal.",
+      "sinopse": "Estreou hoje, 25 de dezembro, na HBO Max: terror com Lili Reinhart e Victoria Pedretti para a sessão do Natal.",
       "plataforma": "HBO Max",
       "tipo": "filme",
       "imagem": "",
@@ -382,16 +382,25 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Quando o Mundo Para",
-      "sinopse": "Estreia em 25 de dezembro no Disney+: documentário que revisita a Copa do Mundo de 2026 e seu impacto dentro e fora dos gramados.",
+      "sinopse": "Estreou hoje, 25 de dezembro, no Disney+: documentário que revisita a Copa do Mundo de 2026 e seu impacto dentro e fora dos gramados.",
       "plataforma": "Disney+",
       "tipo": "serie",
       "imagem": "",
       "reserva": "arte-futebol"
     },
     {
+      "categoria": "Chegou essa semana",
+      "titulo": "Blue Exorcist — 4ª temporada",
+      "sinopse": "Novos episódios que chegaram hoje, 25 de dezembro, à Netflix: Rin e os exorcistas em nova batalha.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "jogos-vorazes"
+    },
+    {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — quinta, 24/12",
-      "sinopse": "Véspera de Natal, grade enxuta: 14h30 Dinamo City x Tirana (DAZN) • 14h30 Teuta x Egnatia (DAZN) • 14h30 Beşiktaş x Eskişehirspor (canal a confirmar) • 15h00 Raja Casablanca x Wydad Casablanca (canal a confirmar) • 15h00 Ceramica Cleopatra x Al Ahly (canal a confirmar).",
+      "titulo": "Jogos de hoje — sexta, 25/12",
+      "sinopse": "Natal, grade enxuta sem grandes ligas: 09h00 Maccabi Netanya x Hapoel Kfar Saba (canal a confirmar) • 09h45 Persepolis x Chadormalu (canal a confirmar) • 09h50 Al Jazira x Al Dhafra (canal a confirmar) • 10h30 Foolad x Gol Gohar (canal a confirmar) • 12h35 Shabab Al Ahli x Al Wahda (canal a confirmar) • 14h00 USM Alger x MC Alger (canal a confirmar) • 17h00 Kawkab Marrakech x FUS Rabat (canal a confirmar).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -434,41 +443,55 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2026-12-24",
+  "atualizadoEm": "2026-12-25",
   "jogos": [
     {
-      "horario": "14h30",
-      "mandante": "Dinamo City",
-      "visitante": "Tirana",
-      "campeonato": "Campeonato Albanês",
-      "canal": "DAZN"
-    },
-    {
-      "horario": "14h30",
-      "mandante": "Teuta",
-      "visitante": "Egnatia",
-      "campeonato": "Campeonato Albanês",
-      "canal": "DAZN"
-    },
-    {
-      "horario": "14h30",
-      "mandante": "Beşiktaş",
-      "visitante": "Eskişehirspor",
-      "campeonato": "Copa da Turquia",
+      "horario": "09h00",
+      "mandante": "Maccabi Netanya",
+      "visitante": "Hapoel Kfar Saba",
+      "campeonato": "Copa de Israel",
       "canal": "canal a confirmar"
     },
     {
-      "horario": "15h00",
-      "mandante": "Raja Casablanca",
-      "visitante": "Wydad Casablanca",
+      "horario": "09h45",
+      "mandante": "Persepolis",
+      "visitante": "Chadormalu",
+      "campeonato": "Campeonato Iraniano",
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "09h50",
+      "mandante": "Al Jazira",
+      "visitante": "Al Dhafra",
+      "campeonato": "Campeonato dos Emirados Árabes",
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "10h30",
+      "mandante": "Foolad",
+      "visitante": "Gol Gohar",
+      "campeonato": "Campeonato Iraniano",
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "12h35",
+      "mandante": "Shabab Al Ahli",
+      "visitante": "Al Wahda",
+      "campeonato": "Campeonato dos Emirados Árabes",
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "14h00",
+      "mandante": "USM Alger",
+      "visitante": "MC Alger",
+      "campeonato": "Campeonato Argelino",
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "17h00",
+      "mandante": "Kawkab Marrakech",
+      "visitante": "FUS Rabat",
       "campeonato": "Campeonato Marroquino",
-      "canal": "canal a confirmar"
-    },
-    {
-      "horario": "15h00",
-      "mandante": "Ceramica Cleopatra",
-      "visitante": "Al Ahly",
-      "campeonato": "Campeonato Egípcio",
       "canal": "canal a confirmar"
     }
   ]
