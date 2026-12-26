@@ -39,6 +39,51 @@
     },
     {
       "categoria": "Chegou essa semana",
+      "titulo": "The King's Trust",
+      "sinopse": "Chegou hoje, 26 de dezembro, à Netflix: documentário com Idris Elba e o rei Charles III sobre os 50 anos da fundação criada por ele.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Só Acontece na Flórida — 3ª temporada",
+      "sinopse": "Novo episódio (4) hoje, 26 de dezembro, na HBO Max: comédia inspirada em casos reais inusitados da Flórida.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Animais Excêntricos",
+      "sinopse": "Chegou hoje, 26 de dezembro, ao Disney+: série da National Geographic narrada por Ryan Reynolds, com três episódios sobre animais bem diferentes.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "duna"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Zona de Risco",
+      "sinopse": "Filme que chegou hoje, 26 de dezembro, ao Disney+, na leva de estreias do fim de semana.",
+      "plataforma": "Disney+",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "A Dália Roxa",
+      "sinopse": "Episódio 6 chegou hoje, 26 de dezembro, à Netflix, com o episódio 7 no domingo: suspense para maratonar no fim de semana.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
       "titulo": "Marcha das Onças",
       "sinopse": "Chegou em 22 de dezembro à Netflix: documentário brasileiro acompanha uma família de onças-pintadas no Pantanal.",
       "plataforma": "Netflix",
@@ -85,7 +130,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Harry Potter e a Pedra Filosofal",
-      "sinopse": "A nova série estreou hoje, 25 de dezembro, na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
+      "sinopse": "A nova série estreou em 25 de dezembro, na HBO Max, com os dois primeiros episódios: Harry descobre o mundo bruxo e chega a Hogwarts.",
       "plataforma": "HBO Max",
       "tipo": "serie",
       "imagem": "",
@@ -121,7 +166,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Missão Cruzada 2",
-      "sinopse": "Estreou hoje, 25 de dezembro, na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
+      "sinopse": "Estreou em 25 de dezembro, na Netflix: o casal de ex-agente e detetive volta em ação e comédia sul-coreana.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -148,7 +193,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Operação Natal",
-      "sinopse": "Chegou em 19 de dezembro ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
+      "sinopse": "Chegou hoje, 26 de dezembro, ao Prime Video: Dwayne Johnson e Chris Evans se unem para resgatar o Papai Noel sequestrado.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "https://i0.wp.com/wp.trecobox.com.br/wp-content/uploads/2026/12/Operacao-Natal-Prime-Video.jpg?resize=1280%2C720&ssl=1",
@@ -364,7 +409,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Três Horas Para Viver",
-      "sinopse": "Estreou hoje, 25 de dezembro, no Prime Video: filme de ação com Alan Ritchson para o feriado de Natal.",
+      "sinopse": "Estreou em 25 de dezembro, no Prime Video: filme de ação com Alan Ritchson para o feriado de Natal.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -373,7 +418,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Frutas Proibidas",
-      "sinopse": "Estreou hoje, 25 de dezembro, na HBO Max: terror com Lili Reinhart e Victoria Pedretti para a sessão do Natal.",
+      "sinopse": "Estreou em 25 de dezembro, na HBO Max: terror com Lili Reinhart e Victoria Pedretti para a sessão do Natal.",
       "plataforma": "HBO Max",
       "tipo": "filme",
       "imagem": "",
@@ -382,7 +427,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Quando o Mundo Para",
-      "sinopse": "Estreou hoje, 25 de dezembro, no Disney+: documentário que revisita a Copa do Mundo de 2026 e seu impacto dentro e fora dos gramados.",
+      "sinopse": "Estreou em 25 de dezembro, no Disney+: documentário que revisita a Copa do Mundo de 2026 e seu impacto dentro e fora dos gramados.",
       "plataforma": "Disney+",
       "tipo": "serie",
       "imagem": "",
@@ -391,7 +436,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Blue Exorcist — 4ª temporada",
-      "sinopse": "Novos episódios que chegaram hoje, 25 de dezembro, à Netflix: Rin e os exorcistas em nova batalha.",
+      "sinopse": "Novos episódios que chegaram em 25 de dezembro, à Netflix: Rin e os exorcistas em nova batalha.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -399,8 +444,8 @@
     },
     {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — sexta, 25/12",
-      "sinopse": "Natal, grade enxuta sem grandes ligas: 09h00 Maccabi Netanya x Hapoel Kfar Saba (canal a confirmar) • 09h45 Persepolis x Chadormalu (canal a confirmar) • 09h50 Al Jazira x Al Dhafra (canal a confirmar) • 10h30 Foolad x Gol Gohar (canal a confirmar) • 12h35 Shabab Al Ahli x Al Wahda (canal a confirmar) • 14h00 USM Alger x MC Alger (canal a confirmar) • 17h00 Kawkab Marrakech x FUS Rabat (canal a confirmar).",
+      "titulo": "Jogos de hoje — sábado, 26/12",
+      "sinopse": "Boxing Day da Premier League: 09h30 Aston Villa x Leeds United (ESPN e Disney+ Premium) • 12h00 Everton x Sunderland (ESPN Brasil (YouTube) e Disney+ Premium) • 12h00 Fulham x Brighton (ESPN e Disney+ Premium) • 12h00 Ipswich Town x Brentford (ESPN 4 e Disney+ Premium) • 12h00 Tottenham x Bournemouth (Disney+ Premium) • 14h30 Hull City x Liverpool (ESPN e Disney+ Premium) • 17h00 Newcastle x Manchester City (ESPN e Disney+ Premium).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -409,7 +454,7 @@
     {
       "categoria": "Games",
       "titulo": "GTA VI",
-      "sinopse": "Líder do ranking de Natal e lançado em 19 de novembro de 2026 para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.",
+      "sinopse": "O jogo mais vendido de 2026, lançado em 19 de novembro para PS5 e Xbox Series X|S: volte a Vice City, em Leonida, com Lucia e Jason. Arte de divulgação, não é arte oficial.",
       "plataforma": "PS5 e Xbox Series X|S",
       "tipo": "game",
       "imagem": "",
@@ -443,56 +488,56 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2026-12-25",
+  "atualizadoEm": "2026-12-26",
   "jogos": [
     {
-      "horario": "09h00",
-      "mandante": "Maccabi Netanya",
-      "visitante": "Hapoel Kfar Saba",
-      "campeonato": "Copa de Israel",
-      "canal": "canal a confirmar"
+      "horario": "09h30",
+      "mandante": "Aston Villa",
+      "visitante": "Leeds United",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+ Premium"
     },
     {
-      "horario": "09h45",
-      "mandante": "Persepolis",
-      "visitante": "Chadormalu",
-      "campeonato": "Campeonato Iraniano",
-      "canal": "canal a confirmar"
+      "horario": "12h00",
+      "mandante": "Everton",
+      "visitante": "Sunderland",
+      "campeonato": "Premier League",
+      "canal": "ESPN Brasil (YouTube) e Disney+ Premium"
     },
     {
-      "horario": "09h50",
-      "mandante": "Al Jazira",
-      "visitante": "Al Dhafra",
-      "campeonato": "Campeonato dos Emirados Árabes",
-      "canal": "canal a confirmar"
+      "horario": "12h00",
+      "mandante": "Fulham",
+      "visitante": "Brighton",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+ Premium"
     },
     {
-      "horario": "10h30",
-      "mandante": "Foolad",
-      "visitante": "Gol Gohar",
-      "campeonato": "Campeonato Iraniano",
-      "canal": "canal a confirmar"
+      "horario": "12h00",
+      "mandante": "Ipswich Town",
+      "visitante": "Brentford",
+      "campeonato": "Premier League",
+      "canal": "ESPN 4 e Disney+ Premium"
     },
     {
-      "horario": "12h35",
-      "mandante": "Shabab Al Ahli",
-      "visitante": "Al Wahda",
-      "campeonato": "Campeonato dos Emirados Árabes",
-      "canal": "canal a confirmar"
+      "horario": "12h00",
+      "mandante": "Tottenham",
+      "visitante": "Bournemouth",
+      "campeonato": "Premier League",
+      "canal": "Disney+ Premium"
     },
     {
-      "horario": "14h00",
-      "mandante": "USM Alger",
-      "visitante": "MC Alger",
-      "campeonato": "Campeonato Argelino",
-      "canal": "canal a confirmar"
+      "horario": "14h30",
+      "mandante": "Hull City",
+      "visitante": "Liverpool",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+ Premium"
     },
     {
       "horario": "17h00",
-      "mandante": "Kawkab Marrakech",
-      "visitante": "FUS Rabat",
-      "campeonato": "Campeonato Marroquino",
-      "canal": "canal a confirmar"
+      "mandante": "Newcastle",
+      "visitante": "Manchester City",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+ Premium"
     }
   ]
 }
