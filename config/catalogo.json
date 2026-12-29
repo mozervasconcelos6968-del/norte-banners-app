@@ -39,8 +39,62 @@
     },
     {
       "categoria": "Chegou essa semana",
+      "titulo": "A Origem do Medo",
+      "sinopse": "Chegou hoje, 29 de dezembro, à Netflix: terror pré-histórico ambientado há 45 mil anos.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Sob Influência: A Coreia das Drogas",
+      "sinopse": "Chegou hoje, 29 de dezembro, à Netflix: série documental em sete episódios sobre o avanço das drogas na Coreia do Sul.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Fable",
+      "sinopse": "Chegou hoje, 29 de dezembro, à Netflix: anime do matador profissional proibido de matar por um ano.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "jogos-vorazes"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Only Murders in London — episódio 6",
+      "sinopse": "Episódio 6 da 6ª temporada chegou hoje, 29 de dezembro, ao Disney+: o trio investiga um assassinato em Londres.",
+      "plataforma": "Disney+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Beat Bobby Flay — 44ª temporada",
+      "sinopse": "Nova temporada chegou hoje, 29 de dezembro, à HBO Max: chefs desafiam Bobby Flay na cozinha.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Entre Fãs com Tiago Abravanel — episódio 6",
+      "sinopse": "Episódio 6 chegou hoje, 29 de dezembro, à HBO Max.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
       "titulo": "Mortal Kombat 2",
-      "sinopse": "Chegou hoje, 28 de dezembro, ao Prime Video: Johnny Cage entra no torneio para defender a Terra, com Kitana e muita pancadaria.",
+      "sinopse": "Chegou ontem, 28 de dezembro, ao Prime Video: Johnny Cage entra no torneio para defender a Terra, com Kitana e muita pancadaria.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -49,7 +103,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Uma Noite em Idaho: Caçando um Assassino — 2ª temporada",
-      "sinopse": "Chegou hoje, 28 de dezembro, ao Prime Video: três episódios de true crime sobre a investigação dos assassinatos de Idaho, pelo lado da polícia.",
+      "sinopse": "Chegou ontem, 28 de dezembro, ao Prime Video: três episódios de true crime sobre a investigação dos assassinatos de Idaho, pelo lado da polícia.",
       "plataforma": "Prime Video",
       "tipo": "serie",
       "imagem": "",
@@ -58,7 +112,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Zoe, Minha Amiga Morta",
-      "sinopse": "Chegou hoje, 28 de dezembro, à Netflix: drama com Sonequa Martin-Green, Natalie Morales e Ed Harris.",
+      "sinopse": "Chegou ontem, 28 de dezembro, à Netflix: drama com Sonequa Martin-Green, Natalie Morales e Ed Harris.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -67,7 +121,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Meu Encontro com Golfinhos",
-      "sinopse": "Chegou hoje, 28 de dezembro, à Netflix: documentário com imagens raras de golfinhos selvagens e suas famílias no Mar Vermelho.",
+      "sinopse": "Chegou ontem, 28 de dezembro, à Netflix: documentário com imagens raras de golfinhos selvagens e suas famílias no Mar Vermelho.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -76,7 +130,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "CoComelon — 16ª temporada",
-      "sinopse": "Nova temporada chegou hoje, 28 de dezembro, à Netflix: músicas e historinhas para os pequenos nas férias.",
+      "sinopse": "Nova temporada chegou ontem, 28 de dezembro, à Netflix: músicas e historinhas para os pequenos nas férias.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -85,7 +139,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Os Assassinatos de Åre — 2ª temporada",
-      "sinopse": "Chegou ontem, 27 de dezembro, à Netflix: seis episódios de uma vez do suspense policial sueco para maratonar.",
+      "sinopse": "Chegou em 27 de dezembro, à Netflix: seis episódios de uma vez do suspense policial sueco para maratonar.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -130,7 +184,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "A Dália Roxa",
-      "sinopse": "Episódio 7 chegou ontem, 27 de dezembro, à Netflix: suspense para maratonar.",
+      "sinopse": "Episódio 7 chegou em 27 de dezembro, à Netflix: suspense para maratonar.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -498,8 +552,8 @@
     },
     {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — segunda, 28/12",
-      "sinopse": "03h00 Western Sydney Wanderers x Canberra United (YouTube (A-Leagues)) • 06h00 Sydney FC x Macarthur FC (YouTube (A-Leagues)) • 11h00 Union Touarga x ASFAR (DAZN) • 15h00 Marítimo x Braga (ESPN e Disney+) • 15h00 Al Ahly x Al Ittihad Alexandria (canal a confirmar) • 15h45 Gil Vicente x Arouca (Disney+) • 17h45 Porto x Nacional da Madeira (ESPN e Disney+).",
+      "titulo": "Jogos de hoje — terça, 29/12",
+      "sinopse": "15h00 Wrexham x Blackburn Rovers (ESPN e Disney+) • 15h45 Casa Pia x Famalicão (canal a confirmar) • 16h30 Hull City x Leeds United (Disney+ Premium) • 16h30 Tottenham x Brighton (ESPN 4 e Disney+) • 17h15 Everton x Manchester City (ESPN e Disney+) • 17h15 Southampton x West Ham (Disney+ Premium) • 17h45 Benfica x Sporting (ESPN 3 e Disney+).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -542,56 +596,56 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2026-12-28",
+  "atualizadoEm": "2026-12-29",
   "jogos": [
     {
-      "horario": "03h00",
-      "mandante": "Western Sydney Wanderers",
-      "visitante": "Canberra United",
-      "campeonato": "Australiano Feminino",
-      "canal": "YouTube (A-Leagues)"
-    },
-    {
-      "horario": "06h00",
-      "mandante": "Sydney FC",
-      "visitante": "Macarthur FC",
-      "campeonato": "Campeonato Australiano",
-      "canal": "YouTube (A-Leagues)"
-    },
-    {
-      "horario": "11h00",
-      "mandante": "Union Touarga",
-      "visitante": "ASFAR",
-      "campeonato": "Marroquino Feminino",
-      "canal": "DAZN"
-    },
-    {
       "horario": "15h00",
-      "mandante": "Marítimo",
-      "visitante": "Braga",
-      "campeonato": "Liga Portugal",
+      "mandante": "Wrexham",
+      "visitante": "Blackburn Rovers",
+      "campeonato": "Championship",
       "canal": "ESPN e Disney+"
-    },
-    {
-      "horario": "15h00",
-      "mandante": "Al Ahly",
-      "visitante": "Al Ittihad Alexandria",
-      "campeonato": "Campeonato Egípcio",
-      "canal": "canal a confirmar"
     },
     {
       "horario": "15h45",
-      "mandante": "Gil Vicente",
-      "visitante": "Arouca",
+      "mandante": "Casa Pia",
+      "visitante": "Famalicão",
       "campeonato": "Liga Portugal",
-      "canal": "Disney+"
+      "canal": "canal a confirmar"
+    },
+    {
+      "horario": "16h30",
+      "mandante": "Hull City",
+      "visitante": "Leeds United",
+      "campeonato": "Premier League",
+      "canal": "Disney+ Premium"
+    },
+    {
+      "horario": "16h30",
+      "mandante": "Tottenham",
+      "visitante": "Brighton",
+      "campeonato": "Premier League",
+      "canal": "ESPN 4 e Disney+"
+    },
+    {
+      "horario": "17h15",
+      "mandante": "Everton",
+      "visitante": "Manchester City",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+"
+    },
+    {
+      "horario": "17h15",
+      "mandante": "Southampton",
+      "visitante": "West Ham",
+      "campeonato": "Championship",
+      "canal": "Disney+ Premium"
     },
     {
       "horario": "17h45",
-      "mandante": "Porto",
-      "visitante": "Nacional da Madeira",
+      "mandante": "Benfica",
+      "visitante": "Sporting",
       "campeonato": "Liga Portugal",
-      "canal": "ESPN e Disney+"
+      "canal": "ESPN 3 e Disney+"
     }
   ]
 }
