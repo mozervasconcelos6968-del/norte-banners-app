@@ -39,8 +39,71 @@
     },
     {
       "categoria": "Chegou essa semana",
+      "titulo": "Sonic 2: O Filme",
+      "sinopse": "Chegou hoje, 31 de dezembro, à Netflix: Sonic e Tails enfrentam o Dr. Robotnik e Knuckles em aventura para toda a família antes da ceia.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "malvado-favorito"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Rick and Morty — 9ª temporada",
+      "sinopse": "Nova temporada chegou hoje, 31 de dezembro, à Netflix: os 10 episódios de uma vez para maratonar no feriado.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "ray-gunn"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Hospital New Amsterdam — 5ª temporada",
+      "sinopse": "A temporada final chegou hoje, 31 de dezembro, à Netflix: a despedida da equipe do hospital mais antigo dos Estados Unidos.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "O Dia",
+      "sinopse": "Chegou hoje, 31 de dezembro, ao Paramount+: série de suspense com Minnie Driver para fechar o ano.",
+      "plataforma": "Paramount+",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Hasan vs Ronny",
+      "sinopse": "Especial de comédia que chegou hoje, 31 de dezembro, à Netflix.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Save My Skin — 8ª temporada",
+      "sinopse": "Nova temporada chegou hoje, 31 de dezembro, à HBO Max.",
+      "plataforma": "HBO Max",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Nossa Vida em Nanquim — novo episódio",
+      "sinopse": "Novo episódio chegou hoje, 31 de dezembro, à Netflix.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "orgulho"
+    },
+    {
+      "categoria": "Chegou essa semana",
       "titulo": "Sacrifício",
-      "sinopse": "Chegou hoje, 30 de dezembro, ao Prime Video: astro de cinema é sequestrado por grupo radical que quer sacrificar três pessoas a um vulcão para evitar o fim do mundo, com Chris Evans e Anya Taylor-Joy.",
+      "sinopse": "Chegou ontem, 30 de dezembro, ao Prime Video: astro de cinema é sequestrado por grupo radical que quer sacrificar três pessoas a um vulcão para evitar o fim do mundo, com Chris Evans e Anya Taylor-Joy.",
       "plataforma": "Prime Video",
       "tipo": "filme",
       "imagem": "",
@@ -49,7 +112,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Tá Dando Onda 2",
-      "sinopse": "Chegou hoje, 30 de dezembro, à Netflix: animação de surfe para assistir com a família nas férias.",
+      "sinopse": "Chegou ontem, 30 de dezembro, à Netflix: animação de surfe para assistir com a família nas férias.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -58,7 +121,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Patrulha Canina: Uma Aventura Dino",
-      "sinopse": "Chegou hoje, 30 de dezembro, ao Paramount+: os filhotes em uma aventura com dinossauros para os pequenos.",
+      "sinopse": "Chegou ontem, 30 de dezembro, ao Paramount+: os filhotes em uma aventura com dinossauros para os pequenos.",
       "plataforma": "Paramount+",
       "tipo": "filme",
       "imagem": "",
@@ -67,7 +130,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Amor sem Idade — 2ª temporada",
-      "sinopse": "Nova temporada chegou hoje, 30 de dezembro, à Netflix: reality de namoro sem limite de idade.",
+      "sinopse": "Nova temporada chegou ontem, 30 de dezembro, à Netflix: reality de namoro sem limite de idade.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -76,7 +139,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Brincando com Fogo: Alemanha — 3ª temporada",
-      "sinopse": "Nova temporada chegou hoje, 30 de dezembro, à Netflix: solteiros em retiro para resistir à tentação e levar o prêmio.",
+      "sinopse": "Nova temporada chegou ontem, 30 de dezembro, à Netflix: solteiros em retiro para resistir à tentação e levar o prêmio.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -85,7 +148,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Disney Twisted-Wonderland: A Série — episódio 2",
-      "sinopse": "Episódio 2 da 2ª temporada chegou hoje, 30 de dezembro, ao Disney+: anime na escola de magia inspirada nos vilões da Disney.",
+      "sinopse": "Episódio 2 da 2ª temporada chegou ontem, 30 de dezembro, ao Disney+: anime na escola de magia inspirada nos vilões da Disney.",
       "plataforma": "Disney+",
       "tipo": "serie",
       "imagem": "",
@@ -94,7 +157,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Beast Games — episódios 6 e 7",
-      "sinopse": "Episódios 6 e 7 da 3ª temporada chegaram hoje, 30 de dezembro, ao Prime Video: MrBeast com desafios gigantes e prêmio milionário.",
+      "sinopse": "Episódios 6 e 7 da 3ª temporada chegaram ontem, 30 de dezembro, ao Prime Video: MrBeast com desafios gigantes e prêmio milionário.",
       "plataforma": "Prime Video",
       "tipo": "serie",
       "imagem": "",
@@ -103,7 +166,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Enforcados 4",
-      "sinopse": "Chegou hoje, 30 de dezembro, à Netflix, na leva de filmes do dia.",
+      "sinopse": "Chegou ontem, 30 de dezembro, à Netflix, na leva de filmes do dia.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -624,8 +687,8 @@
     },
     {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — quarta, 30/12",
-      "sinopse": "16h30 Fulham x Arsenal (ESPN e Disney+) • 16h30 Manchester United x Sunderland (ESPN 2 e Disney+) • 16h30 Newcastle x Nottingham Forest (Disney+) • 16h30 Coventry City x Brentford (Disney+) • 16h30 Crystal Palace x Bournemouth (YouTube da ESPN Brasil e Disney+) • 17h15 Aston Villa x Liverpool (ESPN 4 e Disney+) • 17h15 Ipswich Town x Chelsea (CazéTV (YouTube) e Disney+).",
+      "titulo": "Jogos de hoje — quinta, 31/12",
+      "sinopse": "10h10 Al Ettifaq x Al Fayha (Canal GOAT (YouTube)) • 14h00 Al Ittihad x Al Taawoun (SporTV e Canal GOAT (YouTube)).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -668,56 +731,21 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2026-12-30",
+  "atualizadoEm": "2026-12-31",
   "jogos": [
     {
-      "horario": "16h30",
-      "mandante": "Fulham",
-      "visitante": "Arsenal",
-      "campeonato": "Premier League",
-      "canal": "ESPN e Disney+"
+      "horario": "10h10",
+      "mandante": "Al Ettifaq",
+      "visitante": "Al Fayha",
+      "campeonato": "Campeonato Saudita",
+      "canal": "Canal GOAT (YouTube)"
     },
     {
-      "horario": "16h30",
-      "mandante": "Manchester United",
-      "visitante": "Sunderland",
-      "campeonato": "Premier League",
-      "canal": "ESPN 2 e Disney+"
-    },
-    {
-      "horario": "16h30",
-      "mandante": "Newcastle",
-      "visitante": "Nottingham Forest",
-      "campeonato": "Premier League",
-      "canal": "Disney+"
-    },
-    {
-      "horario": "16h30",
-      "mandante": "Coventry City",
-      "visitante": "Brentford",
-      "campeonato": "Premier League",
-      "canal": "Disney+"
-    },
-    {
-      "horario": "16h30",
-      "mandante": "Crystal Palace",
-      "visitante": "Bournemouth",
-      "campeonato": "Premier League",
-      "canal": "YouTube da ESPN Brasil e Disney+"
-    },
-    {
-      "horario": "17h15",
-      "mandante": "Aston Villa",
-      "visitante": "Liverpool",
-      "campeonato": "Premier League",
-      "canal": "ESPN 4 e Disney+"
-    },
-    {
-      "horario": "17h15",
-      "mandante": "Ipswich Town",
-      "visitante": "Chelsea",
-      "campeonato": "Premier League",
-      "canal": "CazéTV (YouTube) e Disney+"
+      "horario": "14h00",
+      "mandante": "Al Ittihad",
+      "visitante": "Al Taawoun",
+      "campeonato": "Campeonato Saudita",
+      "canal": "SporTV e Canal GOAT (YouTube)"
     }
   ]
 }
