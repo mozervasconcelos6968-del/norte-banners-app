@@ -39,8 +39,71 @@
     },
     {
       "categoria": "Chegou essa semana",
+      "titulo": "Puella Magi Madoka Magica — três filmes",
+      "sinopse": "Chegaram hoje, 2 de janeiro, à Netflix: os três primeiros filmes do anime, para maratonar no sábado.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "jogos-vorazes"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Frankie e os Monstros",
+      "sinopse": "Chegou hoje, 2 de janeiro, ao Prime Video: animação para assistir com a família no fim de semana.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "malvado-favorito"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "The Kevin Langue Show — novo episódio",
+      "sinopse": "Novo episódio chegou hoje, 2 de janeiro, à Netflix.",
+      "plataforma": "Netflix",
+      "tipo": "serie",
+      "imagem": "",
+      "reserva": "only-murders"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Sua Mãe, Sua Mãe, Sua Mãe",
+      "sinopse": "Chegou neste fim de semana ao Prime Video: filme brasileiro sobre um assassino de aluguel religioso que tenta conciliar a profissão, a fé e a criação dos filhos.",
+      "plataforma": "Prime Video",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "13 Horas: Os Soldados Secretos de Benghazi",
+      "sinopse": "Chegou neste fim de semana ao Disney+: ação de Michael Bay com John Krasinski, inspirada no ataque de 2012 em Benghazi.",
+      "plataforma": "Disney+",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "cliff-booth"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Eu Ainda Sei o que Vocês Fizeram no Verão Passado",
+      "sinopse": "Chegou ontem, 1º de janeiro, à Netflix: suspense para quem gosta de terror no fim de semana.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "dead-city"
+    },
+    {
+      "categoria": "Chegou essa semana",
+      "titulo": "Soul",
+      "sinopse": "Chegou ontem, 1º de janeiro, à Netflix: animação da Pixar para toda a família nas férias.",
+      "plataforma": "Netflix",
+      "tipo": "filme",
+      "imagem": "",
+      "reserva": "malvado-favorito"
+    },
+    {
+      "categoria": "Chegou essa semana",
       "titulo": "O Gêmeo",
-      "sinopse": "Estreou hoje, 1º de janeiro, na Netflix: minissérie britânica em seis episódios, com Jamie Dornan como irmãos gêmeos idênticos e Mackenzie Davis.",
+      "sinopse": "Estreou ontem, 1º de janeiro, na Netflix: minissérie britânica em seis episódios, com Jamie Dornan como irmãos gêmeos idênticos e Mackenzie Davis.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -49,7 +112,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Minions & Monstros",
-      "sinopse": "Chegou hoje, 1º de janeiro, à HBO Max: nova animação dos Minions, agora misturados com monstros, para toda a família.",
+      "sinopse": "Chegou ontem, 1º de janeiro, à HBO Max: nova animação dos Minions, agora misturados com monstros, para toda a família.",
       "plataforma": "HBO Max",
       "tipo": "filme",
       "imagem": "",
@@ -58,7 +121,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Frankenstein: Renascimento — versão estendida",
-      "sinopse": "Chegou hoje, 1º de janeiro, à Netflix: a versão estendida do filme de Guillermo del Toro, com minutos a mais da história do cientista e sua criação.",
+      "sinopse": "Chegou ontem, 1º de janeiro, à Netflix: a versão estendida do filme de Guillermo del Toro, com minutos a mais da história do cientista e sua criação.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -67,7 +130,7 @@
     {
       "categoria": "Filmes no cinema",
       "titulo": "Angry Birds 3: O Filme",
-      "sinopse": "Estreou hoje, 1º de janeiro, nos cinemas brasileiros: Red agora é pai de três filhotes e volta à missão para salvar a Ilha dos Pássaros.",
+      "sinopse": "Estreou ontem, 1º de janeiro, nos cinemas brasileiros: Red agora é pai de três filhotes e volta à missão para salvar a Ilha dos Pássaros.",
       "plataforma": "Cinema",
       "tipo": "filme",
       "imagem": "",
@@ -76,7 +139,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "The Five Star Weekend — 1ª temporada",
-      "sinopse": "Estreou hoje, 1º de janeiro, no Prime Video: Jennifer Garner reúne quatro amigas de fases diferentes da vida para um fim de semana em Nantucket, e segredos vêm à tona.",
+      "sinopse": "Estreou ontem, 1º de janeiro, no Prime Video: Jennifer Garner reúne quatro amigas de fases diferentes da vida para um fim de semana em Nantucket, e segredos vêm à tona.",
       "plataforma": "Prime Video",
       "tipo": "serie",
       "imagem": "",
@@ -85,7 +148,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Animal — 2ª temporada",
-      "sinopse": "Nova temporada chegou hoje, 1º de janeiro, à Netflix: comédia espanhola do veterinário Antón, agora dividindo o trabalho com a sobrinha Uxía.",
+      "sinopse": "Nova temporada chegou ontem, 1º de janeiro, à Netflix: comédia espanhola do veterinário Antón, agora dividindo o trabalho com a sobrinha Uxía.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -94,7 +157,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Como Perder Tudo",
-      "sinopse": "Minissérie colombiana que chegou hoje, 1º de janeiro, à Netflix: um professor vê a vida virar do avesso depois de uma publicação nas redes sociais.",
+      "sinopse": "Minissérie colombiana que chegou ontem, 1º de janeiro, à Netflix: um professor vê a vida virar do avesso depois de uma publicação nas redes sociais.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -103,7 +166,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Mark Rober: Escola de Inventores",
-      "sinopse": "Chegou hoje, 1º de janeiro, à Netflix: Mark Rober transforma invenções, pegadinhas e explosões em aulas de engenharia.",
+      "sinopse": "Chegou ontem, 1º de janeiro, à Netflix: Mark Rober transforma invenções, pegadinhas e explosões em aulas de engenharia.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -112,7 +175,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Brincando com Fogo: Itália — 2ª temporada",
-      "sinopse": "Nova temporada chegou hoje, 1º de janeiro, à Netflix: solteiros em retiro para resistir à tentação e levar o prêmio.",
+      "sinopse": "Nova temporada chegou ontem, 1º de janeiro, à Netflix: solteiros em retiro para resistir à tentação e levar o prêmio.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -121,7 +184,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Patrulha Canina — 4ª e 5ª temporadas",
-      "sinopse": "As temporadas 4 e 5 chegaram hoje, 1º de janeiro, à Netflix: os filhotes em novas missões para os pequenos nas férias.",
+      "sinopse": "As temporadas 4 e 5 chegaram ontem, 1º de janeiro, à Netflix: os filhotes em novas missões para os pequenos nas férias.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -130,7 +193,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Sonic 2: O Filme",
-      "sinopse": "Chegou ontem, 31 de dezembro, à Netflix: Sonic e Tails enfrentam o Dr. Robotnik e Knuckles em aventura para toda a família antes da ceia.",
+      "sinopse": "Chegou em 31 de dezembro, à Netflix: Sonic e Tails enfrentam o Dr. Robotnik e Knuckles em aventura para toda a família antes da ceia.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -139,7 +202,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Rick and Morty — 9ª temporada",
-      "sinopse": "Nova temporada chegou ontem, 31 de dezembro, à Netflix: os 10 episódios de uma vez para maratonar no feriado.",
+      "sinopse": "Nova temporada chegou em 31 de dezembro, à Netflix: os 10 episódios de uma vez para maratonar no feriado.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -148,7 +211,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Hospital New Amsterdam — 5ª temporada",
-      "sinopse": "A temporada final chegou ontem, 31 de dezembro, à Netflix: a despedida da equipe do hospital mais antigo dos Estados Unidos.",
+      "sinopse": "A temporada final chegou em 31 de dezembro, à Netflix: a despedida da equipe do hospital mais antigo dos Estados Unidos.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -157,7 +220,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "O Dia",
-      "sinopse": "Chegou ontem, 31 de dezembro, ao Paramount+: série de suspense com Minnie Driver para fechar o ano.",
+      "sinopse": "Chegou em 31 de dezembro, ao Paramount+: série de suspense com Minnie Driver para fechar o ano.",
       "plataforma": "Paramount+",
       "tipo": "serie",
       "imagem": "",
@@ -166,7 +229,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Hasan vs Ronny",
-      "sinopse": "Especial de comédia que chegou ontem, 31 de dezembro, à Netflix.",
+      "sinopse": "Especial de comédia que chegou em 31 de dezembro, à Netflix.",
       "plataforma": "Netflix",
       "tipo": "filme",
       "imagem": "",
@@ -175,7 +238,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Save My Skin — 8ª temporada",
-      "sinopse": "Nova temporada chegou ontem, 31 de dezembro, à HBO Max.",
+      "sinopse": "Nova temporada chegou em 31 de dezembro, à HBO Max.",
       "plataforma": "HBO Max",
       "tipo": "serie",
       "imagem": "",
@@ -184,7 +247,7 @@
     {
       "categoria": "Chegou essa semana",
       "titulo": "Nossa Vida em Nanquim — novo episódio",
-      "sinopse": "Novo episódio chegou ontem, 31 de dezembro, à Netflix.",
+      "sinopse": "Novo episódio chegou em 31 de dezembro, à Netflix.",
       "plataforma": "Netflix",
       "tipo": "serie",
       "imagem": "",
@@ -777,8 +840,8 @@
     },
     {
       "categoria": "Jogos do dia",
-      "titulo": "Jogos de hoje — sexta, 01/01",
-      "sinopse": "09h30 Millwall x Wolverhampton (Disney+) • 09h50 Abha x Al-Fateh (canal a confirmar) • 11h00 NEOM x Al-Ahli (Canal GOAT (YouTube) e XSports) • 13h30 Al-Nassr x Al-Hilal (Band e Canal GOAT (YouTube)) • 14h30 Burnley x Sheffield United (ESPN e Disney+ Premium) • 17h00 Leeds United x Everton (ESPN e Disney+ Premium).",
+      "titulo": "Jogos de hoje — sábado, 02/01",
+      "sinopse": "09h30 Brighton x Manchester United (ESPN e Disney+) • 10h00 Rayo Vallecano x Atlético de Madrid (CazéTV (YouTube)) • 12h00 Arsenal x Ipswich Town (CazéTV (YouTube) e Disney+) • 15h00 Grêmio x Araucária (YouTube Paulistão) • 16h45 Monza x Milan (SportyNet e Disney+) • 17h00 Espanyol x Barcelona (CazéTV (YouTube)) • 19h00 Atlético-MG x Ponte Preta (CazéTV (YouTube)).",
       "plataforma": "Jogos do dia",
       "tipo": "jogo",
       "imagem": "",
@@ -821,49 +884,56 @@
       "reserva": "arte-minecraft"
     }
   ],
-  "atualizadoEm": "2027-01-01",
+  "atualizadoEm": "2027-01-02",
   "jogos": [
     {
       "horario": "09h30",
-      "mandante": "Millwall",
-      "visitante": "Wolverhampton",
-      "campeonato": "Championship (Inglaterra)",
-      "canal": "Disney+"
+      "mandante": "Brighton",
+      "visitante": "Manchester United",
+      "campeonato": "Premier League",
+      "canal": "ESPN e Disney+"
     },
     {
-      "horario": "09h50",
-      "mandante": "Abha",
-      "visitante": "Al-Fateh",
-      "campeonato": "Campeonato Saudita",
-      "canal": "canal a confirmar"
+      "horario": "10h00",
+      "mandante": "Rayo Vallecano",
+      "visitante": "Atlético de Madrid",
+      "campeonato": "La Liga",
+      "canal": "CazéTV (YouTube)"
     },
     {
-      "horario": "11h00",
-      "mandante": "NEOM",
-      "visitante": "Al-Ahli",
-      "campeonato": "Campeonato Saudita",
-      "canal": "Canal GOAT (YouTube) e XSports"
+      "horario": "12h00",
+      "mandante": "Arsenal",
+      "visitante": "Ipswich Town",
+      "campeonato": "Premier League",
+      "canal": "CazéTV (YouTube) e Disney+"
     },
     {
-      "horario": "13h30",
-      "mandante": "Al-Nassr",
-      "visitante": "Al-Hilal",
-      "campeonato": "Campeonato Saudita",
-      "canal": "Band e Canal GOAT (YouTube)"
+      "horario": "15h00",
+      "mandante": "Grêmio",
+      "visitante": "Araucária",
+      "campeonato": "Copa São Paulo de Futebol Júnior",
+      "canal": "YouTube Paulistão"
     },
     {
-      "horario": "14h30",
-      "mandante": "Burnley",
-      "visitante": "Sheffield United",
-      "campeonato": "Championship (Inglaterra)",
-      "canal": "ESPN e Disney+ Premium"
+      "horario": "16h45",
+      "mandante": "Monza",
+      "visitante": "Milan",
+      "campeonato": "Serie A (Itália)",
+      "canal": "SportyNet e Disney+"
     },
     {
       "horario": "17h00",
-      "mandante": "Leeds United",
-      "visitante": "Everton",
-      "campeonato": "Premier League",
-      "canal": "ESPN e Disney+ Premium"
+      "mandante": "Espanyol",
+      "visitante": "Barcelona",
+      "campeonato": "La Liga",
+      "canal": "CazéTV (YouTube)"
+    },
+    {
+      "horario": "19h00",
+      "mandante": "Atlético-MG",
+      "visitante": "Ponte Preta",
+      "campeonato": "Copa São Paulo de Futebol Júnior",
+      "canal": "CazéTV (YouTube)"
     }
   ]
 }
